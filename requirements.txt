@@ -1,0 +1,5 @@
+httpx>=0.27,<1.0
+pyproj>=3.6,<4.0
+
+# Dev / typing
+mypy>=1.8

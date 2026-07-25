@@ -1,0 +1,66 @@
+{
+  "toilets": {
+    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/Parks/MapServer/5/query?where=1%3D1&outFields=*&f=geojson",
+    "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/PublicAssets/PublicAssets/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
+    "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/MapServer/7/query?where=1%3D1&outFields=*&f=geojson",
+    "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Parks/MapServer/1/query?where=1%3D1&outFields=*&f=geojson",
+    "marlborough": "https://gis.marlborough.govt.nz/server/rest/services/OpenData/OpenData3/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
+    "environment_canterbury": "https://gis.ecan.govt.nz/arcgis/rest/services/Public/Canterbury_Maps/MapServer/12/query?where=1%3D1&outFields=*&f=geojson",
+    "gisborne": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/public_toilets/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "taupo": "https://maps.taupodc.govt.nz/server/rest/services/operations/Public_Toilet_Location/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "drinking_fountains": {
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/WaterSupply/FeatureServer/1/query?where=1%3D1&outFields=*&f=geojson",
+    "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Open_Data/MapServer/21/query?where=1%3D1&outFields=*&f=geojson",
+    "taupo": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Water_Fountain/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "playgrounds": {
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/26/query?where=1%3D1&outFields=*&f=geojson",
+    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/Parks/MapServer/49/query?where=1%3D1&outFields=*&f=geojson",
+    "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/Parks/Parks/MapServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Parks/MapServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "marlborough": "https://gis.marlborough.govt.nz/server/rest/services/OpenData/OpenData2/MapServer/17/query?where=1%3D1&outFields=*&f=geojson",
+    "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Infrastructure_Parks/FeatureServer/7/query?where=1%3D1&outFields=*&f=geojson",
+    "taupo": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Playground1/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "south_waikato": "https://services9.arcgis.com/pQ2VGNXWHZ4WkdmW/arcgis/rest/services/Playgrounds/FeatureServer/11/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "bbqs": {
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson",
+    "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/MapServer/1/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "libraries": {
+    "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/PublicAssets/PublicAssets/MapServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "environment_canterbury": "https://gis.ecan.govt.nz/arcgis/rest/services/Public/Canterbury_Maps/MapServer/9/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "dog_offleash": {
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Recreation/FeatureServer/1/query?where=1%3D1&outFields=*&f=geojson",
+    "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Parks/MapServer/6/query?where=1%3D1&outFields=*&f=geojson",
+    "gisborne": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/Dog_Exercise_Areas/FeatureServer/2/query?where=1%3D1&outFields=*&f=geojson",
+    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/BCC/Dog_Exercise_Restriction_Layer/MapServer/0/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "public_art": {
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "skate_parks": {
+    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/Parks/MapServer/72/query?where=1%3D1&outFields=*&f=geojson",
+    "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/Parks/Parks/MapServer/1/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "sports_fields": {
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Recreation/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson",
+    "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/Parks/Parks/MapServer/5/query?where=1%3D1&outFields=*&f=geojson",
+    "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/MapServer/35/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "community_gardens": {
+    "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Community_Information/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "park_facilities": {
+    "auckland": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Park_Asset_Location/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/Parks/Parks/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
+    "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/MapServer/11/query?where=1%3D1&outFields=*&f=geojson"
+  },
+  "parking": {
+    "auckland": "https://services2.arcgis.com/JkPEgZJGxhSjYOo0/arcgis/rest/services/ParkingService/FeatureServer/5/query?where=1%3D1&outFields=*&f=geojson",
+    "greater_wellington": "https://mapping.gw.govt.nz/arcgis/rest/services/GW/Parks_P/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
+    "environment_canterbury": "https://gis.ecan.govt.nz/arcgis/rest/services/Public/Canterbury_Maps/MapServer/5/query?where=1%3D1&outFields=*&f=geojson"
+  }
+}
