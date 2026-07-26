@@ -97,7 +97,7 @@ Every output feature is a WGS84 `Point`:
 ## Coverage
 
 Discovered and **verified** (each URL confirmed to return a GeoJSON
-`FeatureCollection`) across **13 councils**, **12 categories**, **40 layers**.
+`FeatureCollection`) across **15 councils**, **12 categories**, **56 layers**.
 
 | Council | Toi | Drink | Play | BBQ | Lib | Dog | Art | Skate | Sport | Grdn | ParkF | Prk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -106,28 +106,33 @@ Discovered and **verified** (each URL confirmed to return a GeoJSON
 | environment_canterbury | ✅ |  |  |  | ✅ |  |  |  |  |  |  | ✅ |
 | gisborne | ✅ |  |  |  |  | ✅ |  |  |  |  |  |  |
 | greater_wellington |  |  |  |  |  |  |  |  |  |  |  | ✅ |
-| marlborough | ✅ |  | ✅ |  |  |  |  |  |  |  |  |  |
-| new_plymouth |  |  | ✅ |  |  |  |  |  |  |  |  |  |
-| palmerston_north | ✅ | ✅ | ✅ |  |  | ✅ |  |  |  |  |  |  |
+| hastings |  |  |  |  |  |  |  |  | ✅ |  |  |  |
+| marlborough | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |
+| nelson |  | ✅ |  |  |  | ✅ |  |  |  |  |  |  |
+| palmerston_north | ✅ | ✅ | ✅ |  | ✅ | ✅ |  |  |  |  |  |  |
 | porirua | ✅ |  | ✅ |  | ✅ |  |  | ✅ | ✅ |  | ✅ |  |
-| south_waikato |  |  | ✅ |  |  |  |  |  |  |  |  |  |
-| taupo | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |
+| south_waikato | ✅ |  | ✅ |  | ✅ |  |  |  |  |  |  |  |
+| taupo | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  | ✅ |
 | upper_hutt | ✅ |  |  | ✅ |  |  |  |  | ✅ | ✅ | ✅ |  |
-| wellington | ✅ |  | ✅ |  |  | ✅ |  | ✅ |  |  |  |  |
+| wellington | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |
+| whakatane | ✅ |  | ✅ |  |  |  |  | ✅ |  |  |  |  |
 
 Legend: **Toi** toilets · **Drink** drinking_fountains · **Play** playgrounds ·
 **BBQ** bbqs · **Lib** libraries · **Dog** dog_offleash · **Art** public_art ·
 **Skate** skate_parks · **Sport** sports_fields · **Grdn** community_gardens ·
 **ParkF** park_facilities · **Prk** parking (free / park-and-ride).
 
-Regions represented: Auckland, Waikato, Gisborne, Taranaki, Manawatū-Whanganui,
-Wellington, Marlborough, Canterbury.
+Regions represented: Auckland, Waikato, Bay of Plenty, Gisborne, Hawke's Bay,
+Manawatū-Whanganui, Wellington, Marlborough, Nelson, Canterbury.
 
 > Coverage reflects what each council actually publishes as open data. A blank
 > cell just means that council doesn't publish that layer (or not in a directly
-> queryable GeoJSON form). It's fine for a council to lack a category.
+> queryable GeoJSON form). It's fine for a council to lack a category. Auckland
+> looks sparse here because its per-amenity layers (toilets, fountains, …) are
+> spread across separate portals; its `Park_Asset_Location` layer alone still
+> contributes ~1,900 points.
 
-A typical run yields **~7,700 points** after de-duplication.
+A typical run yields **~9,700 points** after de-duplication.
 
 ---
 
@@ -161,7 +166,8 @@ A typical run yields **~7,700 points** after de-duplication.
 
 ### Rediscovering layers automatically
 
-The tooling in [`scripts/`](scripts/) is how `fetch_urls.json` was built:
+The tooling in [`scripts/`](scripts/) is how `fetch_urls.json` was built, as a
+pipeline of three discovery passes feeding one curation step:
 
 - **`scripts/discover.py`** — queries
   `https://catalogue.data.govt.nz/api/3/action/package_search?q=<term>&rows=100`
@@ -169,17 +175,29 @@ The tooling in [`scripts/`](scripts/) is how `fetch_urls.json` was built:
   them to GeoJSON query endpoints, and **verifies each** returns a
   `FeatureCollection`. It only keeps a candidate when the *layer name* matches the
   category (so a "toilets" search doesn't drag in a rubbish-bins layer).
-- **`scripts/enumerate_services.py`** — walks the full layer list of known rich
-  council services (Christchurch, Wellington, Porirua, Upper Hutt, …) and
-  auto-assigns every layer whose name matches a category.
+- **`scripts/enumerate_services.py`** — walks the full layer list of a hand-picked
+  set of rich council services and auto-assigns matching layers.
+- **`scripts/crawl_arcgis.py`** — the exhaustive pass. Lists every council
+  organization in the catalogue, derives each one's ArcGIS **REST host roots**
+  from its dataset resources, then crawls each host's whole services directory
+  (root + folders), matching every layer name to a category and verifying it.
+  This is what lifted coverage from a handful of councils to nationwide (56 host
+  roots crawled).
+- **`scripts/curate.py`** — merges the raw candidates from all three passes,
+  applies per-category **ACCEPT/REJECT** rules (e.g. drop regional water-supply
+  layers that falsely match "drinking fountains"; keep only free / park-and-ride
+  for parking), picks the best real layer per `(category, council)`, re-verifies,
+  and writes the final `fetch_urls.json`.
 
 ```bash
-python scripts/discover.py            # prints a draft config + writes raw candidates
-python scripts/enumerate_services.py  # second pass over multi-layer services
+python scripts/discover.py            # pass 1: catalogue full-text
+python scripts/enumerate_services.py  # pass 2: known multi-layer services
+python scripts/crawl_arcgis.py        # pass 3: crawl every council's REST directory
+python scripts/curate.py              # merge + filter + verify -> fetch_urls.json
 ```
 
-These emit `scripts/_*.json` / `scripts/_*.txt` (git-ignored) plus a draft
-`category → council → url` block to curate into `fetch_urls.json`.
+These emit `scripts/_*.json` / `scripts/_*.txt` (git-ignored). To add a council
+by hand instead, just edit `fetch_urls.json` directly (see above).
 
 ---
 
@@ -209,6 +227,10 @@ src/free_near_by_fetcher/
   dedupe.py         # ~5 m spatial de-duplication
   models.py         # @dataclass models (Source, NormalizedFeature, …)
 scripts/            # discovery tooling (how fetch_urls.json was compiled)
+  discover.py            # pass 1: national catalogue full-text search
+  enumerate_services.py  # pass 2: known rich multi-layer services
+  crawl_arcgis.py        # pass 3: crawl every council's ArcGIS REST directory
+  curate.py              # merge + ACCEPT/REJECT filter + verify -> fetch_urls.json
 ```
 
 ## Development
