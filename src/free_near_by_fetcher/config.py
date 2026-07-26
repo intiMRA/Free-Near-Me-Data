@@ -43,6 +43,8 @@ COUNCIL_REGIONS: dict[str, str] = {
     "tauranga": "Bay of Plenty",
     "rotorua": "Bay of Plenty",
     "western_bay_of_plenty": "Bay of Plenty",
+    "whakatane": "Bay of Plenty",
+    "bay_of_plenty": "Bay of Plenty",
     "whangarei": "Northland",
     "far_north": "Northland",
     "dunedin": "Otago",
