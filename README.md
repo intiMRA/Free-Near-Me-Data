@@ -147,10 +147,13 @@ alongside the point.
 > low count just means that council doesn't publish that layer (or not in a
 > directly queryable GeoJSON form). It's fine for a council to lack a category.
 
-> **Note:** the generated `amenities.json` (~160 MB at full national coverage) is
-> a build artifact and is **git-ignored** — it exceeds GitHub's 100 MB file limit.
-> Regenerate it with `python -m free_near_by_fetcher`, and split/compress per
-> region before shipping it to a client app.
+> **Note:** the run writes two files. The raw `amenities.json` (~160 MB at full
+> national coverage) is **git-ignored** — it exceeds GitHub's 100 MB file limit.
+> Alongside it the run also writes **`amenities.json.gz`** (~14 MB, ~8% of the
+> raw size) — this *is* committed and is the GitHub-hostable delivery artifact the
+> client app fetches from `raw.githubusercontent.com`. It's byte-reproducible
+> (`mtime=0`), so unchanged data produces an identical file. Regenerate both with
+> `python -m free_near_by_fetcher`.
 
 ---
 
