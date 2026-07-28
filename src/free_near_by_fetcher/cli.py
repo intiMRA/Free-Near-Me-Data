@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import logging
 import sys
@@ -89,16 +90,25 @@ def _print_summary(summary: RunSummary, n_sources: int) -> None:
     print(line)
 
 
-def _write_output(path: Path, features: list[NormalizedFeature]) -> None:
+def _write_output(path: Path, features: list[NormalizedFeature]) -> Path:
+    """Write the FeatureCollection as raw JSON plus a gzipped copy.
+
+    The raw ``.json`` (160MB+) is kept for local inspection but is too large for
+    GitHub (100MB/file). The ``.json.gz`` sibling (~8% of the size) is the
+    compact, GitHub-hostable delivery artifact the app fetches. ``mtime=0`` makes
+    the gzip byte-reproducible so unchanged data yields an identical file (no
+    noisy git diffs). Returns the gzip path.
+    """
     collection: dict[str, Any] = {
         "type": "FeatureCollection",
         "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
         "features": [f.to_geojson() for f in features],
     }
-    path.write_text(
-        json.dumps(collection, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
+    payload = json.dumps(collection, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    path.write_bytes(payload)
+    gz_path = path.with_name(path.name + ".gz")
+    gz_path.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
+    return gz_path
 
 
 def run(argv: list[str] | None = None) -> int:
@@ -126,11 +136,11 @@ def run(argv: list[str] | None = None) -> int:
             all_features.extend(res.features)
 
     kept, removed = dedupe(all_features, args.dedupe_metres)
-    _write_output(args.out, kept)
+    gz_path = _write_output(args.out, kept)
 
     summary = _build_summary(kept, results, removed)
     _print_summary(summary, len(sources))
-    print(f"\nWrote {len(kept)} features -> {args.out}")
+    print(f"\nWrote {len(kept)} features -> {args.out} (+ {gz_path})")
     return 0
 
 
