@@ -64,3 +64,6 @@ dmypy.json
 # Discovery artefacts (raw, uncurated candidate dumps + run logs)
 scripts/_*.json
 scripts/_*.txt
+
+# Large regenerable build artifact (160MB+, exceeds GitHub 100MB limit)
+amenities.json

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .categories import Category
 from .models import Source
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
@@ -31,26 +32,63 @@ COUNCIL_REGIONS: dict[str, str] = {
     "nelson": "Nelson",
     "tasman": "Tasman",
     "gisborne": "Gisborne",
+    "kaikoura": "Canterbury",
+    "mackenzie": "Canterbury",
+    "waimate": "Canterbury",
+    "hurunui": "Canterbury",
     "napier": "Hawke's Bay",
     "hastings": "Hawke's Bay",
+    "central_hawkes_bay": "Hawke's Bay",
+    "wairoa": "Hawke's Bay",
+    "hawkes_bay_regional": "Hawke's Bay",
     "new_plymouth": "Taranaki",
     "south_taranaki": "Taranaki",
+    "stratford": "Taranaki",
+    "taranaki_regional": "Taranaki",
     "taupo": "Waikato",
     "south_waikato": "Waikato",
     "hamilton": "Waikato",
     "waikato": "Waikato",
+    "waikato_regional": "Waikato",
     "waipa": "Waikato",
+    "matamata_piako": "Waikato",
+    "thames_coromandel": "Waikato",
+    "hauraki": "Waikato",
+    "otorohanga": "Waikato",
+    "waitomo": "Waikato",
     "tauranga": "Bay of Plenty",
     "rotorua": "Bay of Plenty",
     "western_bay_of_plenty": "Bay of Plenty",
     "whakatane": "Bay of Plenty",
+    "kawerau": "Bay of Plenty",
+    "opotiki": "Bay of Plenty",
     "bay_of_plenty": "Bay of Plenty",
     "whangarei": "Northland",
     "far_north": "Northland",
+    "kaipara": "Northland",
+    "northland_regional": "Northland",
     "dunedin": "Otago",
     "queenstown_lakes": "Otago",
     "central_otago": "Otago",
+    "clutha": "Otago",
+    "waitaki": "Otago",
+    "otago_regional": "Otago",
     "invercargill": "Southland",
+    "gore": "Southland",
+    "southland": "Southland",
+    "southland_regional": "Southland",
+    "carterton": "Wellington",
+    "masterton": "Wellington",
+    "south_wairarapa": "Wellington",
+    "rangitikei": "Manawatu-Whanganui",
+    "ruapehu": "Manawatu-Whanganui",
+    "tararua": "Manawatu-Whanganui",
+    "manawatu_whanganui": "Manawatu-Whanganui",
+    "west_coast_regional": "West Coast",
+    "buller": "West Coast",
+    "grey": "West Coast",
+    "westland": "West Coast",
+    "chatham_islands": "Chatham Islands",
 }
 
 
@@ -68,12 +106,16 @@ def load_sources(config_path: Path) -> list[Source]:
     for category, councils in raw.items():
         if not isinstance(councils, dict):
             raise ValueError(f"category {category!r} must map to an object")
+        try:
+            cat = Category(category)
+        except ValueError as exc:
+            raise ValueError(f"unknown category {category!r} in {config_path}") from exc
         for council, url in councils.items():
             if not isinstance(url, str):
                 raise ValueError(f"{category}.{council} url must be a string")
             sources.append(
                 Source(
-                    category=category,
+                    category=cat,
                     council=council,
                     region=region_for(council),
                     url=url,

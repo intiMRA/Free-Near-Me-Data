@@ -3,7 +3,10 @@
 ArcGIS ``f=geojson`` normally returns WGS84 already, but some servers emit
 NZTM (EPSG:2193) coordinates or advertise a non-4326 CRS. We detect that and
 reproject. Every non-point geometry is reduced to a single representative
-point (the mean of its vertices) so the app can drop a pin.
+point so the app can drop one pin: the area-weighted centroid for polygons
+(parks, reserves, sports fields, dog off-leash areas) and the along-line
+midpoint for lines (walking/cycle tracks) — not a naive vertex mean, which
+would drift toward wherever the vertices happen to be densest.
 """
 
 from __future__ import annotations
@@ -64,23 +67,166 @@ def _iter_positions(geom: Any) -> list[Coord]:
     return out
 
 
+def _ring_positions(ring: Any) -> list[Coord]:
+    """Coordinates of a single ring/line as ``[(x, y), ...]`` (drops z/m)."""
+    out: list[Coord] = []
+    if not isinstance(ring, (list, tuple)):
+        return out
+    for node in ring:
+        if (
+            isinstance(node, (list, tuple))
+            and len(node) >= 2
+            and isinstance(node[0], (int, float))
+            and isinstance(node[1], (int, float))
+        ):
+            out.append((float(node[0]), float(node[1])))
+    return out
+
+
+def _mean(pts: list[Coord]) -> Coord | None:
+    if not pts:
+        return None
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+
+
+def _polygon_centroid(rings: Any) -> Coord | None:
+    """Area-weighted (shoelace) centroid of one polygon; ring 0 is the outer.
+
+    Falls back to the ring's vertex mean for a degenerate (zero-area) ring.
+    """
+    if not isinstance(rings, (list, tuple)) or not rings:
+        return None
+    outer = _ring_positions(rings[0])
+    if len(outer) < 3:
+        return _mean(outer)
+    area2 = 0.0
+    cx = 0.0
+    cy = 0.0
+    for i in range(len(outer) - 1):
+        x0, y0 = outer[i]
+        x1, y1 = outer[i + 1]
+        cross = x0 * y1 - x1 * y0
+        area2 += cross
+        cx += (x0 + x1) * cross
+        cy += (y0 + y1) * cross
+    if abs(area2) < 1e-12:
+        return _mean(outer)
+    return (cx / (3.0 * area2), cy / (3.0 * area2))
+
+
+def _line_midpoint(line: Any) -> Coord | None:
+    """Point at half the total length along a (multi-segment) line."""
+    pts = _ring_positions(line)
+    if not pts:
+        return None
+    if len(pts) == 1:
+        return pts[0]
+    seg_len = [
+        math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
+        for i in range(len(pts) - 1)
+    ]
+    total = sum(seg_len)
+    if total <= 0:
+        return _mean(pts)
+    half = total / 2.0
+    acc = 0.0
+    for i, length in enumerate(seg_len):
+        if acc + length >= half:
+            t = 0.0 if length == 0 else (half - acc) / length
+            x = pts[i][0] + t * (pts[i + 1][0] - pts[i][0])
+            y = pts[i][1] + t * (pts[i + 1][1] - pts[i][1])
+            return (x, y)
+        acc += length
+    return pts[-1]
+
+
+def _largest_by_extent(parts: list[list[Coord]]) -> list[Coord]:
+    """The part with the largest bounding-box area (proxy for the biggest part)."""
+    best: list[Coord] = []
+    best_area = -1.0
+    for part in parts:
+        if not part:
+            continue
+        xs = [p[0] for p in part]
+        ys = [p[1] for p in part]
+        area = (max(xs) - min(xs)) * (max(ys) - min(ys))
+        if area > best_area:
+            best_area = area
+            best = part
+    return best
+
+
+def _raw_representative(geom: dict[str, Any]) -> Coord | None:
+    """Representative point in the geometry's *own* CRS, chosen by type.
+
+    Point -> the point; (Multi)Polygon -> area centroid of the largest ring;
+    (Multi)LineString -> midpoint of the longest part; anything unexpected ->
+    mean of all vertices (the previous behaviour, kept as a safety net).
+    """
+    gtype = geom.get("type")
+    coords = geom.get("coordinates")
+
+    if gtype == "Point":
+        pos = _ring_positions([coords])
+        return pos[0] if pos else None
+    if gtype == "MultiPoint":
+        return _mean(_ring_positions(coords))
+    if gtype == "Polygon":
+        return _polygon_centroid(coords)
+    if gtype == "MultiPolygon":
+        if not isinstance(coords, (list, tuple)):
+            return None
+        outers = [
+            _ring_positions(poly[0])
+            if isinstance(poly, (list, tuple)) and poly
+            else []
+            for poly in coords
+        ]
+        biggest = _largest_by_extent(outers)
+        for poly in coords:
+            if (
+                isinstance(poly, (list, tuple))
+                and poly
+                and _ring_positions(poly[0]) == biggest
+            ):
+                return _polygon_centroid(poly)
+        return _mean(_iter_positions(geom))
+    if gtype == "LineString":
+        return _line_midpoint(coords)
+    if gtype == "MultiLineString":
+        if not isinstance(coords, (list, tuple)):
+            return None
+        return _line_midpoint(_largest_by_extent([_ring_positions(ln) for ln in coords]))
+    if gtype == "GeometryCollection":
+        for g in geom.get("geometries") or []:
+            pt = _raw_representative(g) if isinstance(g, dict) else None
+            if pt is not None:
+                return pt
+        return None
+    return _mean(_iter_positions(geom))
+
+
 def representative_point(
     geom: dict[str, Any] | None, collection_epsg: int | None
 ) -> Coord | None:
     """Return a single (lon, lat) WGS84 point for any geometry, or None.
 
+    Derives a *representative* point per geometry type: the point itself for
+    points, the area-weighted centroid for polygons, and the along-line
+    midpoint for lines — so parks, reserves, sports fields, dog off-leash
+    areas, and walking/cycle tracks all drop a sensible pin instead of being
+    discarded.
+
     ``collection_epsg`` is the CRS declared by the FeatureCollection (if any).
     We reproject when the source is NZTM, either because the CRS says so or
     because the raw coordinates clearly look like NZTM metres.
     """
-    positions = _iter_positions(geom or {})
-    if not positions:
+    if not isinstance(geom, dict):
         return None
-
-    xs = [p[0] for p in positions]
-    ys = [p[1] for p in positions]
-    x = sum(xs) / len(xs)
-    y = sum(ys) / len(ys)
+    point = _raw_representative(geom)
+    if point is None:
+        return None
+    x, y = point
 
     is_nztm = collection_epsg == 2193 or (
         collection_epsg is None and _looks_like_nztm(x, y)

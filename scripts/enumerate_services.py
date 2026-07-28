@@ -4,7 +4,7 @@ Many councils publish a single multi-layer FeatureServer/MapServer that holds
 lots of amenity layers (BBQs, playgrounds, drinking fountains, skate parks,
 dog areas, ...). The catalogue full-text pass only surfaces some of these; here
 we walk each service's full layer list and auto-assign every layer whose name
-matches a category (reusing ``CATEGORY_MATCH`` from discover.py), verifying the
+matches a category (reusing ``CATEGORY_SPECS`` name_match patterns), verifying the
 GeoJSON output and total count.
 
 Run:  .venv/bin/python scripts/enumerate_services.py
@@ -16,7 +16,8 @@ from __future__ import annotations
 import json
 
 import httpx
-from discover import CATEGORY_MATCH, Candidate, Discovery
+from discover import Candidate, Discovery
+from free_near_by_fetcher.categories import CATEGORY_SPECS
 
 # root -> council slug. Only point/small-polygon amenity services.
 SERVICE_ROOTS: dict[str, str] = {
@@ -57,7 +58,8 @@ def main() -> None:
             print(f"\n== {council}: {root.split('/services/')[-1]} ({len(layers)} layers)")
             for lyr in layers:
                 name = lyr["name"]
-                for category, pat in CATEGORY_MATCH.items():
+                for category, spec in CATEGORY_SPECS.items():
+                    pat = spec.name_match
                     if not pat.search(name):
                         continue
                     url = disc._query_url(root, lyr["id"])

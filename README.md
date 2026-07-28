@@ -76,7 +76,7 @@ Every output feature is a WGS84 `Point`:
 | Property | Type | Notes |
 |---|---|---|
 | `id` | `string` | `council:category:<source id>`; hashed from coords if the source has no id. |
-| `category` | `string` | One of the 12 categories below. |
+| `category` | `string` | One of the 32 categories below (a `Category` enum value). |
 | `name` | `string \| null` | Found heuristically (`name`/`site_name`/`location`/… — case-insensitive). |
 | `source` | `string` | Council slug (also the key used in `fetch_urls.json`). |
 | `region` | `string` | NZ region derived from the council. |
@@ -97,42 +97,60 @@ Every output feature is a WGS84 `Point`:
 ## Coverage
 
 Discovered and **verified** (each URL confirmed to return a GeoJSON
-`FeatureCollection`) across **15 councils**, **12 categories**, **56 layers**.
+`FeatureCollection`) across **28 councils**, **32 categories**, **169 layers** —
+yielding **~204,700 points** after de-duplication.
 
-| Council | Toi | Drink | Play | BBQ | Lib | Dog | Art | Skate | Sport | Grdn | ParkF | Prk |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| auckland |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |
-| christchurch |  | ✅ | ✅ | ✅ |  | ✅ | ✅ |  | ✅ |  |  |  |
-| environment_canterbury | ✅ |  |  |  | ✅ |  |  |  |  |  |  | ✅ |
-| gisborne | ✅ |  |  |  |  | ✅ |  |  |  |  |  |  |
-| greater_wellington |  |  |  |  |  |  |  |  |  |  |  | ✅ |
-| hastings |  |  |  |  |  |  |  |  | ✅ |  |  |  |
-| marlborough | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |
-| nelson |  | ✅ |  |  |  | ✅ |  |  |  |  |  |  |
-| palmerston_north | ✅ | ✅ | ✅ |  | ✅ | ✅ |  |  |  |  |  |  |
-| porirua | ✅ |  | ✅ |  | ✅ |  |  | ✅ | ✅ |  | ✅ |  |
-| south_waikato | ✅ |  | ✅ |  | ✅ |  |  |  |  |  |  |  |
-| taupo | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  | ✅ |
-| upper_hutt | ✅ |  |  | ✅ |  |  |  |  | ✅ | ✅ | ✅ |  |
-| wellington | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |
-| whakatane | ✅ |  | ✅ |  |  |  |  | ✅ |  |  |  |  |
+| Category | Layers | Features |
+|---|---:|---:|
+| parks_and_reserves | 20 | 89,548 |
+| cemeteries | 12 | 59,369 |
+| walking_tracks | 10 | 11,700 |
+| swimming_pools | 4 | 10,463 |
+| parking | 8 | 10,160 |
+| cycleways_shared_paths | 3 | 6,561 |
+| heritage_sites | 17 | 4,315 |
+| playgrounds | 9 | 1,619 |
+| bike_parking | 3 | 1,569 |
+| sports_fields | 4 | 1,377 |
+| picnic_areas | 3 | 1,138 |
+| monuments_memorials | 3 | 1,035 |
+| dog_offleash | 5 | 748 |
+| mountain_bike_trails | 4 | 742 |
+| public_toilets | 10 | 722 |
+| camping | 8 | 651 |
+| ev_charging | 2 | 640 |
+| beaches | 4 | 577 |
+| drinking_fountains | 5 | 476 |
+| community_centres_halls | 9 | 420 |
+| public_art | 1 | 227 |
+| libraries | 5 | 141 |
+| wharves_jetties | 3 | 123 |
+| boat_ramps | 5 | 98 |
+| outdoor_fitness | 1 | 97 |
+| bbqs | 2 | 61 |
+| community_gardens | 2 | 35 |
+| sports_courts | 1 | 32 |
+| skate_parks | 2 | 28 |
+| recreation_centres | 2 | 27 |
+| lookouts_viewpoints | 1 | 8 |
 
-Legend: **Toi** toilets · **Drink** drinking_fountains · **Play** playgrounds ·
-**BBQ** bbqs · **Lib** libraries · **Dog** dog_offleash · **Art** public_art ·
-**Skate** skate_parks · **Sport** sports_fields · **Grdn** community_gardens ·
-**ParkF** park_facilities · **Prk** parking (free / park-and-ride).
+Categories are defined once as a `Category` enum in
+`src/free_near_by_fetcher/categories.py`; each carries a named `CategorySpec`
+(catalogue search terms + layer-name / accept / reject regexes) reused by the
+discovery scripts and curation.
 
-Regions represented: Auckland, Waikato, Bay of Plenty, Gisborne, Hawke's Bay,
-Manawatū-Whanganui, Wellington, Marlborough, Nelson, Canterbury.
+For **parking**, the normalizer surfaces rule fields where the source has them —
+`paid`, `free`, `time_limit`, `restriction` (e.g. `P120` = 2-hour limit) —
+alongside the point.
 
-> Coverage reflects what each council actually publishes as open data. A blank
-> cell just means that council doesn't publish that layer (or not in a directly
-> queryable GeoJSON form). It's fine for a council to lack a category. Auckland
-> looks sparse here because its per-amenity layers (toilets, fountains, …) are
-> spread across separate portals; its `Park_Asset_Location` layer alone still
-> contributes ~1,900 points.
+> Coverage reflects what each council actually publishes as open data. A blank /
+> low count just means that council doesn't publish that layer (or not in a
+> directly queryable GeoJSON form). It's fine for a council to lack a category.
 
-A typical run yields **~9,700 points** after de-duplication.
+> **Note:** the generated `amenities.json` (~160 MB at full national coverage) is
+> a build artifact and is **git-ignored** — it exceeds GitHub's 100 MB file limit.
+> Regenerate it with `python -m free_near_by_fetcher`, and split/compress per
+> region before shipping it to a client app.
 
 ---
 
