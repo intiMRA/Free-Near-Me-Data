@@ -3,10 +3,26 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 
 from .categories import Category
 from .models import Source
+
+log = logging.getLogger("free_near_by_fetcher")
+
+# (category, council) sources the ArcGIS crawl mis-filed: the layer exists but is
+# the wrong *granularity* for the amenity — it publishes sub-features (grave plots,
+# cadastral parcels, vegetation polygons) rather than the named place a user looks
+# for. They arrive ~100% unnamed and are dropped here at load time, so a future
+# re-crawl that re-adds them to fetch_urls.json can't reintroduce the noise.
+DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
+    (Category.CEMETERIES, "marlborough"): "individual grave plots, not named cemeteries",
+    (Category.CEMETERIES, "nelson"): "individual grave plots, not named cemeteries",
+    (Category.CEMETERIES, "wellington"): "individual grave plots, not named cemeteries",
+    (Category.PARKS_AND_RESERVES, "greater_wellington"): "cadastral reserve parcels, not named parks",
+    (Category.PARKS_AND_RESERVES, "hawkes_bay_regional"): "vegetation-management polygons, not named parks",
+}
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
 # can filter by region. Unknown councils fall back to "Unknown".
@@ -113,6 +129,9 @@ def load_sources(config_path: Path) -> list[Source]:
         for council, url in councils.items():
             if not isinstance(url, str):
                 raise ValueError(f"{category}.{council} url must be a string")
+            if reason := DENYLISTED_SOURCES.get((cat, council)):
+                log.info("skipping denylisted source %s/%s (%s)", cat, council, reason)
+                continue
             sources.append(
                 Source(
                     category=cat,
