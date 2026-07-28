@@ -9,7 +9,7 @@ under-cover big publishers. This pass is systematic:
      `services*.arcgis.com/<org>/arcgis/rest/services`).
   3. Crawl each host root recursively (root + folders), and for every
      FeatureServer/MapServer whose *service name* looks amenity-ish, list its
-     layers and keep any layer whose name matches a category (CATEGORY_MATCH).
+     layers and keep any layer whose name matches a category (CATEGORY_SPECS).
   4. Verify each candidate returns a GeoJSON FeatureCollection + get its count.
 
 Writes scripts/_crawl_raw.json. Curate the winners into fetch_urls.json.
@@ -21,9 +21,11 @@ import json
 import re
 import sys
 from dataclasses import dataclass, field
+from typing import Any
 
 import httpx
-from discover import CATEGORY_MATCH, ORG_SLUGS, Candidate, Discovery, slugify_org
+from discover import ORG_SLUGS, Candidate, Discovery, slugify_org
+from free_near_by_fetcher.categories import CATEGORY_SPECS
 
 ORG_LIST = "https://catalogue.data.govt.nz/api/3/action/organization_list"
 PKG_SEARCH = "https://catalogue.data.govt.nz/api/3/action/package_search"
@@ -102,7 +104,7 @@ class Crawler:
                     self.hosts.setdefault(m.group(1), council)
 
     # -- directory crawl ---------------------------------------------------
-    def _get(self, url: str) -> dict:
+    def _get(self, url: str) -> dict[str, Any]:
         try:
             r = self.client.get(url, params={"f": "json"}, timeout=40, follow_redirects=True)
             d = r.json()
@@ -139,7 +141,8 @@ class Crawler:
                 break
             checked += 1
             for lyr in self.disc.service_layers(svc_url):
-                for category, pat in CATEGORY_MATCH.items():
+                for category, spec in CATEGORY_SPECS.items():
+                    pat = spec.name_match
                     if not pat.search(lyr["name"]):
                         continue
                     url = self.disc._query_url(svc_url, lyr["id"])

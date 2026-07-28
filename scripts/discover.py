@@ -9,7 +9,7 @@ GeoJSON ``FeatureCollection`` before keeping it.
 Precision matters: a full-text catalogue search for "toilets" returns whole
 datasets that merely *mention* toilets, whose resources include unrelated
 layers (rubbish bins, tracks, ...). So we only keep a candidate when the
-resource/layer *name* matches the category (see ``CATEGORY_MATCH``). For
+resource/layer *name* matches the category (see ``CATEGORY_SPECS`` name_match). For
 multi-layer ArcGIS services we inspect the service metadata (``?f=json``) and
 pick the layer whose name matches, rather than blindly trying layer 0.
 
@@ -32,81 +32,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import httpx
+from free_near_by_fetcher.categories import Category, CATEGORY_SPECS
 
 CATALOGUE = "https://catalogue.data.govt.nz/api/3/action/package_search"
-
-CATEGORY_TERMS: dict[str, list[str]] = {
-    "toilets": ["public toilets", "toilets", "toilet", "public conveniences"],
-    "drinking_fountains": [
-        "drinking fountains",
-        "drinking fountain",
-        "water fountain",
-        "drinking water",
-    ],
-    "playgrounds": ["playgrounds", "playground", "play equipment"],
-    "bbqs": ["bbq", "barbecue", "barbeque", "public bbq", "picnic"],
-    "libraries": ["libraries", "library", "public library"],
-    "dog_offleash": [
-        "dog off leash",
-        "dog exercise",
-        "dog areas",
-        "off leash dog",
-        "dog park",
-    ],
-    "public_art": ["public art", "public artwork", "sculpture", "artworks", "mural"],
-    "skate_parks": ["skate park", "skatepark", "skate"],
-    "sports_fields": [
-        "sports fields",
-        "sports field",
-        "sportsfields",
-        "sports grounds",
-        "playing fields",
-    ],
-    "community_gardens": ["community gardens", "community garden"],
-    "park_facilities": [
-        "park facilities",
-        "park assets",
-        "park furniture",
-        "parks amenities",
-    ],
-    "parking": [
-        "park and ride",
-        "park-and-ride",
-        "free parking",
-        "car parking",
-        "parking",
-    ],
-}
-
-# A candidate is only kept when its layer/resource name matches its category.
-CATEGORY_MATCH: dict[str, re.Pattern[str]] = {
-    "toilets": re.compile(r"toilet|public convenience|restroom|dunny", re.I),
-    "drinking_fountains": re.compile(
-        r"drinking[\s_-]*fountain|water[\s_-]*fountain|drinking[\s_-]*water|"
-        r"water[\s_-]*(station|refill)|bubbler",
-        re.I,
-    ),
-    "playgrounds": re.compile(r"playground|play[\s_-]*(equipment|area|space)", re.I),
-    "bbqs": re.compile(r"bbq|barbe?cue|barbeque|picnic", re.I),
-    "libraries": re.compile(r"librar(y|ies)", re.I),
-    "dog_offleash": re.compile(
-        r"dog[\s_-]*(off[\s_-]*leash|exercise|area|park|walk)|off[\s_-]*leash", re.I
-    ),
-    "public_art": re.compile(r"public[\s_-]*art|artwork|sculpture|\bmural", re.I),
-    "skate_parks": re.compile(r"skate", re.I),
-    "sports_fields": re.compile(
-        r"sports?[\s_-]*field|sportsfield|sports?[\s_-]*ground|playing[\s_-]*field|"
-        r"sports?[\s_-]*park",
-        re.I,
-    ),
-    "community_gardens": re.compile(r"community[\s_-]*garden", re.I),
-    "park_facilities": re.compile(
-        r"park[\s_-]*(facilit|asset|furniture|amenit)", re.I
-    ),
-    "parking": re.compile(
-        r"park[\s_-]*(and|&|n)[\s_-]*ride|car[\s_-]*park|\bparking", re.I
-    ),
-}
 
 ORG_SLUGS: dict[str, str] = {
     "auckland council": "auckland",
@@ -153,6 +81,38 @@ ORG_SLUGS: dict[str, str] = {
     "masterton district council": "masterton",
     "carterton district council": "carterton",
     "south wairarapa district council": "south_wairarapa",
+    "kaipara district council": "kaipara",
+    "hauraki district council": "hauraki",
+    "otorohanga district council": "otorohanga",
+    "waitomo district council": "waitomo",
+    "kawerau district council": "kawerau",
+    "opotiki district council": "opotiki",
+    "wairoa district council": "wairoa",
+    "central hawke's bay district council": "central_hawkes_bay",
+    "central hawkes bay district council": "central_hawkes_bay",
+    "hawke's bay regional council": "hawkes_bay_regional",
+    "stratford district council": "stratford",
+    "taranaki regional council": "taranaki_regional",
+    "rangitikei district council": "rangitikei",
+    "ruapehu district council": "ruapehu",
+    "tararua district council": "tararua",
+    "horizons regional council": "manawatu_whanganui",
+    "clutha district council": "clutha",
+    "waitaki district council": "waitaki",
+    "otago regional council": "otago_regional",
+    "gore district council": "gore",
+    "southland district council": "southland",
+    "environment southland": "southland_regional",
+    "kaikoura district council": "kaikoura",
+    "mackenzie district council": "mackenzie",
+    "waimate district council": "waimate",
+    "hurunui district council": "hurunui",
+    "buller district council": "buller",
+    "grey district council": "grey",
+    "westland district council": "westland",
+    "west coast regional council": "west_coast_regional",
+    "northland regional council": "northland_regional",
+    "chatham islands council": "chatham_islands",
     "stats nz": "statsnz",
     "land information new zealand": "linz",
 }
@@ -169,7 +129,7 @@ def slugify_org(title: str) -> str:
 
 @dataclass
 class Candidate:
-    category: str
+    category: Category
     council: str
     org_title: str
     dataset: str
@@ -229,7 +189,7 @@ class Discovery:
     def layer_name(self, root: str, layer_id: str) -> str:
         for lyr in self.service_layers(root):
             if lyr["id"] == layer_id:
-                return lyr["name"]
+                return str(lyr["name"])
         return ""
 
     @staticmethod
@@ -237,13 +197,13 @@ class Discovery:
         return f"{root}/{layer_id}/query?where=1%3D1&outFields=*&f=geojson"
 
     def candidate_urls(
-        self, resource: dict[str, Any], category: str, dataset_title: str
+        self, resource: dict[str, Any], category: Category, dataset_title: str
     ) -> list[tuple[str, str]]:
         """Return [(query_url, layer_name)] for resources matching *category*."""
         url = (resource.get("url") or "").strip()
         fmt = (resource.get("format") or "").strip().lower()
         res_name = (resource.get("name") or "").strip()
-        pat = CATEGORY_MATCH[category]
+        pat = CATEGORY_SPECS[category].name_match
         if not url:
             return []
 
@@ -304,10 +264,10 @@ class Discovery:
     # -- driver ------------------------------------------------------------
     def run(self) -> list[Candidate]:
         found: list[Candidate] = []
-        for category, terms in CATEGORY_TERMS.items():
+        for category, spec in CATEGORY_SPECS.items():
             print(f"\n== {category} ==")
             datasets: dict[str, dict[str, Any]] = {}
-            for term in terms:
+            for term in spec.terms:
                 for ds in self.search(term):
                     datasets[ds.get("id") or ds.get("name") or repr(ds)] = ds
             for ds in datasets.values():
