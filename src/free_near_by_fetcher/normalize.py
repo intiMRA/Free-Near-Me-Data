@@ -60,6 +60,92 @@ _ACCESS_HINTS: tuple[str, ...] = (
 _TRUE_WORDS = {"yes", "true", "y", "1", "accessible", "available", "t"}
 _FALSE_WORDS = {"no", "false", "n", "0", "not accessible", "none", "f"}
 
+# --- Richer-schema heuristics -----------------------------------------------
+# Every mapping below is a best-effort read across councils' varied attribute
+# names. Values found are surfaced as first-class fields; the raw attribute
+# stays in `extra` regardless.
+
+# Keys whose value describes opening hours.
+_HOURS_HINTS: tuple[str, ...] = (
+    "hours",
+    "opening",
+    "openhours",
+    "open_hours",
+    "operating",
+    "opening_hours",
+)
+
+# Keys whose value is an explicit fee / cost string.
+_FEE_HINTS: tuple[str, ...] = ("fee", "cost", "charge", "price", "tariff", "pricing")
+
+# Keys that indicate whether a place is paid vs free (parking especially).
+_PAID_HINTS: tuple[str, ...] = ("paid", "metered", "meter", "payrequired", "pay_required")
+_FREE_HINTS: tuple[str, ...] = ("free", "isfree", "nocharge", "no_charge")
+
+# Keys carrying a parking/usage time limit.
+_TIME_LIMIT_HINTS: tuple[str, ...] = (
+    "timelimit",
+    "time_limit",
+    "timelim",
+    "maxstay",
+    "max_stay",
+    "duration",
+    "limit",
+    "restrictiontime",
+    "timerestriction",
+    "time_restriction",
+    "parkingtime",
+    "maxtime",
+    "max_time",
+    "period",
+)
+
+# Keys carrying a general restriction / bylaw string.
+_RESTRICTION_HINTS: tuple[str, ...] = (
+    "restriction",
+    "restrictions",
+    "restrict",
+    "bylaw",
+    "controltype",
+    "control_type",
+    "parkingtype",
+    "parking_type",
+    "purpose",
+    "signtext",
+    "sign_text",
+    "regulation",
+    "condition",
+    "usage",
+)
+
+# Keys carrying a surface material.
+_SURFACE_HINTS: tuple[str, ...] = ("surface", "surfacetype", "surface_type", "material")
+
+# Keys carrying a subtype/type label (skate style, court sport, track grade…).
+_KIND_HINTS: tuple[str, ...] = (
+    "type",
+    "subtype",
+    "assettype",
+    "asset_type",
+    "category",
+    "class",
+    "classification",
+    "facilitytype",
+    "facility_type",
+    "sport",
+    "activity",
+    "trackgrade",
+    "grade",
+    "difficulty",
+)
+
+# Truthy/falsey vocab specific to paid/free flags (superset of access vocab).
+_PAID_TRUE = {"yes", "true", "y", "1", "paid", "metered", "pay", "chargeable", "t"}
+_PAID_FALSE = {"no", "false", "n", "0", "free", "unmetered", "f", "none"}
+# Substrings in an arbitrary value that reveal cost even without a clean flag.
+_PAID_VALUE_HINT = ("metered", "pay and display", "pay & display", "paid", "ticket")
+_FREE_VALUE_HINT = ("free parking", "no charge", "unmetered", "free of charge")
+
 # Housekeeping / geometry fields we never want in `extra`.
 _DROP_KEYS = {
     "shape",
@@ -122,6 +208,62 @@ def _guess_id(low: dict[str, Any], source: Source, lon: float, lat: float) -> st
     return f"{source.council}:{source.category}:{digest}"
 
 
+def _first_str(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
+    """First non-empty string value whose key contains any of ``hints``."""
+    for k, v in low.items():
+        if not any(h in k for h in hints):
+            continue
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return str(v)
+    return None
+
+
+def _flag(low: dict[str, Any], hints: tuple[str, ...]) -> bool | None:
+    """Read a boolean-ish flag from the first key matching ``hints``."""
+    for k, v in low.items():
+        if not any(h in k for h in hints):
+            continue
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, (int, float)):
+            return bool(v)
+        if isinstance(v, str):
+            s = v.strip().lower()
+            if s in _PAID_TRUE:
+                return True
+            if s in _PAID_FALSE:
+                return False
+    return None
+
+
+def _guess_paid_free(low: dict[str, Any]) -> tuple[bool | None, bool | None]:
+    """Return (paid, free) as complementary booleans where derivable.
+
+    Tries dedicated paid/free flags first, then infers from any value that
+    mentions metering / pay-and-display / free parking. The two are kept
+    consistent (if one is known, the other is set to its negation).
+    """
+    paid = _flag(low, _PAID_HINTS)
+    free = _flag(low, _FREE_HINTS)
+
+    if paid is None and free is None:
+        blob = " ".join(
+            str(v).lower() for v in low.values() if isinstance(v, (str, int, float))
+        )
+        if any(h in blob for h in _FREE_VALUE_HINT):
+            free = True
+        elif any(h in blob for h in _PAID_VALUE_HINT):
+            paid = True
+
+    if paid is not None and free is None:
+        free = not paid
+    elif free is not None and paid is None:
+        paid = not free
+    return paid, free
+
+
 def _clean_extra(attrs: dict[str, Any]) -> dict[str, Any]:
     extra: dict[str, Any] = {}
     for k, v in attrs.items():
@@ -147,6 +289,7 @@ def normalize_feature(
         attrs = {}
     low = _lower_map(attrs)
 
+    paid, free = _guess_paid_free(low)
     return NormalizedFeature(
         id=_guess_id(low, source, lon, lat),
         category=source.category,
@@ -156,5 +299,13 @@ def normalize_feature(
         accessible=_guess_accessible(low),
         lon=round(lon, 7),
         lat=round(lat, 7),
+        hours=_first_str(low, _HOURS_HINTS),
+        fee=_first_str(low, _FEE_HINTS),
+        free=free,
+        paid=paid,
+        time_limit=_first_str(low, _TIME_LIMIT_HINTS),
+        restriction=_first_str(low, _RESTRICTION_HINTS),
+        surface=_first_str(low, _SURFACE_HINTS),
+        kind=_first_str(low, _KIND_HINTS),
         extra=_clean_extra(attrs),
     )
