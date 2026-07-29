@@ -11,17 +11,23 @@ from .models import Source
 
 log = logging.getLogger("free_near_by_fetcher")
 
+# Categories dropped wholesale. Every layer filed under the cemeteries category
+# publishes individual burial/interment records (one feature per grave, named after
+# the deceased) rather than "find a cemetery" grounds — no everyday use, so we don't
+# fetch the category at all.
+DENYLISTED_CATEGORIES: set[Category] = {
+    Category.CEMETERIES,
+}
+
 # (category, council) sources the ArcGIS crawl mis-filed: the layer exists but is
-# the wrong *granularity* for the amenity — it publishes sub-features (grave plots,
-# cadastral parcels, vegetation polygons) rather than the named place a user looks
+# the wrong *granularity* for the amenity — it publishes sub-features (cadastral
+# parcels, vegetation polygons, burials) rather than the named place a user looks
 # for. They arrive ~100% unnamed and are dropped here at load time, so a future
 # re-crawl that re-adds them to fetch_urls.json can't reintroduce the noise.
 DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
-    (Category.CEMETERIES, "marlborough"): "individual grave plots, not named cemeteries",
-    (Category.CEMETERIES, "nelson"): "individual grave plots, not named cemeteries",
-    (Category.CEMETERIES, "wellington"): "individual grave plots, not named cemeteries",
     (Category.PARKS_AND_RESERVES, "greater_wellington"): "cadastral reserve parcels, not named parks",
     (Category.PARKS_AND_RESERVES, "hawkes_bay_regional"): "vegetation-management polygons, not named parks",
+    (Category.PARKS_AND_RESERVES, "wellington"): "ParksCemeteryInterments layer — individual burials, not parks",
 }
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
@@ -126,6 +132,9 @@ def load_sources(config_path: Path) -> list[Source]:
             cat = Category(category)
         except ValueError as exc:
             raise ValueError(f"unknown category {category!r} in {config_path}") from exc
+        if cat in DENYLISTED_CATEGORIES:
+            log.info("skipping denylisted category %s", cat)
+            continue
         for council, url in councils.items():
             if not isinstance(url, str):
                 raise ValueError(f"{category}.{council} url must be a string")

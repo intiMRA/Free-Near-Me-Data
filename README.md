@@ -97,14 +97,15 @@ Every output feature is a WGS84 `Point`:
 ## Coverage
 
 Discovered and **verified** (each URL confirmed to return a GeoJSON
-`FeatureCollection`) across **27 councils**, **32 categories**, **160 layers** —
-yielding **~163,500 points** after de-duplication and dropping wrong-granularity
-layers (see `DENYLISTED_SOURCES` in `config.py`).
+`FeatureCollection`) across **27 councils**, **30 categories**, **151 layers** —
+yielding **~121,500 points** after de-duplication and dropping wrong-granularity
+layers (see `DENYLISTED_SOURCES` / `DENYLISTED_CATEGORIES` in `config.py`; the
+`cemeteries` category is dropped wholesale as every source is grave-level burial
+records, not "find a cemetery" grounds).
 
 | Category | Layers | Features |
 |---|---:|---:|
-| parks_and_reserves | 17 | 71,100 |
-| cemeteries | 8 | 36,567 |
+| parks_and_reserves | 16 | 65,759 |
 | walking_tracks | 10 | 11,700 |
 | swimming_pools | 4 | 10,463 |
 | parking | 8 | 10,160 |
@@ -113,13 +114,13 @@ layers (see `DENYLISTED_SOURCES` in `config.py`).
 | playgrounds | 9 | 1,619 |
 | bike_parking | 3 | 1,569 |
 | sports_fields | 4 | 1,377 |
-| picnic_areas | 3 | 1,138 |
-| monuments_memorials | 3 | 1,035 |
+| picnic_areas | 3 | 1,139 |
+| monuments_memorials | 3 | 1,036 |
 | dog_offleash | 5 | 748 |
-| mountain_bike_trails | 4 | 742 |
+| mountain_bike_trails | 4 | 745 |
 | public_toilets | 10 | 722 |
 | camping | 8 | 651 |
-| ev_charging | 2 | 640 |
+| ev_charging | 2 | 637 |
 | beaches | 4 | 577 |
 | drinking_fountains | 5 | 476 |
 | community_centres_halls | 8 | 420 |
