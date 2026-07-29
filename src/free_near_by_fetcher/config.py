@@ -28,6 +28,9 @@ DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
     (Category.PARKS_AND_RESERVES, "greater_wellington"): "cadastral reserve parcels, not named parks",
     (Category.PARKS_AND_RESERVES, "hawkes_bay_regional"): "vegetation-management polygons, not named parks",
     (Category.PARKS_AND_RESERVES, "wellington"): "ParksCemeteryInterments layer — individual burials, not parks",
+    (Category.SWIMMING_POOLS, "christchurch"): "BuildingControl private pool-fencing register, not public pools",
+    (Category.SPORTS_COURTS, "wellington"): "play-area layer (playgrounds), not sports courts",
+    (Category.MONUMENTS_MEMORIALS, "christchurch"): "Furniture asset layer — 90% park furniture, not monuments",
 }
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
