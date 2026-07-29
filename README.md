@@ -97,42 +97,44 @@ Every output feature is a WGS84 `Point`:
 ## Coverage
 
 Discovered and **verified** (each URL confirmed to return a GeoJSON
-`FeatureCollection`) across **27 councils**, **32 categories**, **160 layers** —
-yielding **~163,500 points** after de-duplication and dropping wrong-granularity
-layers (see `DENYLISTED_SOURCES` in `config.py`).
+`FeatureCollection`) across **27 councils**, **29 categories**, **148 layers** —
+yielding **~110,000 points** after de-duplication and dropping data that isn't
+useful to an everyday person (see `DENYLISTED_SOURCES` / `DENYLISTED_CATEGORIES`
+in `config.py`): the whole `cemeteries` category (grave/interment records), plus
+mis-filed or non-public sources — private residential pools (Christchurch pool
+register), play-areas mislabelled as sports courts, park furniture mislabelled as
+monuments, cadastral parcels/vegetation/burials filed as parks.
 
 | Category | Layers | Features |
 |---|---:|---:|
-| parks_and_reserves | 17 | 71,100 |
-| cemeteries | 8 | 36,567 |
+| parks_and_reserves | 16 | 65,759 |
 | walking_tracks | 10 | 11,700 |
-| swimming_pools | 4 | 10,463 |
 | parking | 8 | 10,160 |
 | cycleways_shared_paths | 3 | 6,561 |
 | heritage_sites | 17 | 4,315 |
 | playgrounds | 9 | 1,619 |
 | bike_parking | 3 | 1,569 |
 | sports_fields | 4 | 1,377 |
-| picnic_areas | 3 | 1,138 |
-| monuments_memorials | 3 | 1,035 |
+| picnic_areas | 3 | 1,139 |
 | dog_offleash | 5 | 748 |
-| mountain_bike_trails | 4 | 742 |
+| mountain_bike_trails | 4 | 745 |
 | public_toilets | 10 | 722 |
 | camping | 8 | 651 |
-| ev_charging | 2 | 640 |
+| ev_charging | 2 | 637 |
 | beaches | 4 | 577 |
 | drinking_fountains | 5 | 476 |
 | community_centres_halls | 8 | 420 |
 | public_art | 1 | 227 |
 | libraries | 5 | 141 |
+| monuments_memorials | 2 | 139 |
 | wharves_jetties | 3 | 123 |
 | boat_ramps | 5 | 98 |
 | outdoor_fitness | 1 | 97 |
 | bbqs | 2 | 61 |
 | community_gardens | 2 | 35 |
-| sports_courts | 1 | 32 |
 | skate_parks | 2 | 28 |
 | recreation_centres | 2 | 27 |
+| swimming_pools | 3 | 12 |
 | lookouts_viewpoints | 1 | 8 |
 
 Categories are defined once as a `Category` enum in
