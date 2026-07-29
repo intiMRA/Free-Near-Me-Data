@@ -97,13 +97,14 @@ Every output feature is a WGS84 `Point`:
 ## Coverage
 
 Discovered and **verified** (each URL confirmed to return a GeoJSON
-`FeatureCollection`) across **28 councils**, **32 categories**, **169 layers** —
-yielding **~204,700 points** after de-duplication.
+`FeatureCollection`) across **27 councils**, **32 categories**, **160 layers** —
+yielding **~163,500 points** after de-duplication and dropping wrong-granularity
+layers (see `DENYLISTED_SOURCES` in `config.py`).
 
 | Category | Layers | Features |
 |---|---:|---:|
-| parks_and_reserves | 20 | 89,548 |
-| cemeteries | 12 | 59,369 |
+| parks_and_reserves | 17 | 71,100 |
+| cemeteries | 8 | 36,567 |
 | walking_tracks | 10 | 11,700 |
 | swimming_pools | 4 | 10,463 |
 | parking | 8 | 10,160 |
@@ -121,7 +122,7 @@ yielding **~204,700 points** after de-duplication.
 | ev_charging | 2 | 640 |
 | beaches | 4 | 577 |
 | drinking_fountains | 5 | 476 |
-| community_centres_halls | 9 | 420 |
+| community_centres_halls | 8 | 420 |
 | public_art | 1 | 227 |
 | libraries | 5 | 141 |
 | wharves_jetties | 3 | 123 |
