@@ -29,6 +29,9 @@ _OPTIONAL_PROPS: tuple[tuple[str, str], ...] = (
     ("restriction", "restriction"),
     ("surface", "surface"),
     ("kind", "type"),
+    ("description", "description"),
+    ("image_url", "image_url"),
+    ("website", "website"),
 )
 
 
@@ -59,6 +62,9 @@ class NormalizedFeature:
     restriction: str | None = None
     surface: str | None = None
     kind: str | None = None  # a "type"/subtype label (skate style, court sport…)
+    description: str | None = None
+    image_url: str | None = None
+    website: str | None = None
     extra: dict[str, Any] = field(default_factory=dict)
 
     def to_geojson(self) -> dict[str, Any]:
