@@ -83,6 +83,12 @@ Every output feature is a WGS84 `Point`:
 | `accessible` | `bool \| null` | From wheelchair/accessibility attributes when present, else `null`. |
 | `extra` | `object` | Remaining source attributes (empty/geometry housekeeping fields stripped). |
 
+**Optional enrichment fields** — best-effort, emitted only when a source provides them
+(so they're present on a subset of features): `type` (subtype), `hours`, `fee`, `free`,
+`paid`, `time_limit`, `restriction`, `surface`, `description` (real prose ≥25 chars, not a
+category echo), `image_url` (http photo), `website` (http "more info" link). Anything
+unmapped stays in `extra`.
+
 **Geometry handling**
 
 - Non-point geometries (polygons, lines) are reduced to a **representative point**

@@ -139,6 +139,44 @@ _KIND_HINTS: tuple[str, ...] = (
     "difficulty",
 )
 
+# Keys carrying a human description / blurb (best first). Deliberately excludes
+# maintenance-note keys (`notes`) and type-echo keys (`asset_search_description`).
+_DESCRIPTION_HINTS: tuple[str, ...] = (
+    "description",
+    "sitedescription",
+    "site_description",
+    "asset_description",
+    "introduction",
+)
+
+# A description must be at least this long to be worth surfacing — shorter values
+# are almost always a category echo ("Public Toilets") rather than real prose.
+_MIN_DESCRIPTION_LENGTH = 25
+
+# Keys carrying a photo/image URL (only accepted when the value is an http(s) URL).
+_IMAGE_HINTS: tuple[str, ...] = (
+    "photographurl",
+    "imageurl",
+    "image_url",
+    "picture_url",
+    "introductionthumbnail",
+    "photo_link",
+    "photo",
+    "staticmapurl",
+)
+
+# Keys carrying a user-facing "more info" link (http(s) only).
+_WEBSITE_HINTS: tuple[str, ...] = (
+    "weblink",
+    "weblinks",
+    "link",
+    "staticlink",
+    "url",
+    "website",
+    "dogweblink",
+    "eplan_url",
+)
+
 # Truthy/falsey vocab specific to paid/free flags (superset of access vocab).
 _PAID_TRUE = {"yes", "true", "y", "1", "paid", "metered", "pay", "chargeable", "t"}
 _PAID_FALSE = {"no", "false", "n", "0", "free", "unmetered", "f", "none"}
@@ -220,6 +258,31 @@ def _first_str(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
     return None
 
 
+def _first_by_key(low: dict[str, Any], keys: tuple[str, ...]) -> str | None:
+    """First non-empty string among the given exact keys, in priority order."""
+    for key in keys:
+        value = low.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
+def _first_url(low: dict[str, Any], keys: tuple[str, ...]) -> str | None:
+    """First http(s) URL among the given exact keys, in priority order.
+
+    Exact keys (not substrings) so a website hint like ``url`` can't grab an
+    image key such as ``photographurl``.
+    """
+    for key in keys:
+        value = low.get(key)
+        if not isinstance(value, str):
+            continue
+        text = value.strip()
+        if text.lower().startswith(("http://", "https://")):
+            return text
+    return None
+
+
 def _flag(low: dict[str, Any], hints: tuple[str, ...]) -> bool | None:
     """Read a boolean-ish flag from the first key matching ``hints``."""
     for k, v in low.items():
@@ -290,10 +353,20 @@ def normalize_feature(
     low = _lower_map(attrs)
 
     paid, free = _guess_paid_free(low)
+    name = _guess_name(low)
+
+    # Keep only substantial descriptions that add something beyond the name.
+    description = _first_by_key(low, _DESCRIPTION_HINTS)
+    if description is not None and (
+        len(description) < _MIN_DESCRIPTION_LENGTH
+        or (name is not None and description.casefold() == name.casefold())
+    ):
+        description = None
+
     return NormalizedFeature(
         id=_guess_id(low, source, lon, lat),
         category=source.category,
-        name=_guess_name(low),
+        name=name,
         source=source.council,
         region=source.region,
         accessible=_guess_accessible(low),
@@ -307,5 +380,8 @@ def normalize_feature(
         restriction=_first_str(low, _RESTRICTION_HINTS),
         surface=_first_str(low, _SURFACE_HINTS),
         kind=_first_str(low, _KIND_HINTS),
+        description=description,
+        image_url=_first_url(low, _IMAGE_HINTS),
+        website=_first_url(low, _WEBSITE_HINTS),
         extra=_clean_extra(attrs),
     )
