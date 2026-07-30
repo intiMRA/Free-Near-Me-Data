@@ -18,7 +18,7 @@
     "south_waikato": "https://services9.arcgis.com/pQ2VGNXWHZ4WkdmW/arcgis/rest/services/DistrictPlanPublic/FeatureServer/13/query?where=1%3D1&outFields=*&f=geojson",
     "taupo": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Reserve/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson",
-    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/ParksCemeteryInterments/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson",
+    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/ParksReserves/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
     "whakatane": "https://services7.arcgis.com/j6iZKHlCHnF3lABj/arcgis/rest/services/Reserve_Parcel_Merge/FeatureServer/4/query?where=1%3D1&outFields=*&f=geojson"
   },
   "playgrounds": {
