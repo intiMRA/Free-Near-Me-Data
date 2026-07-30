@@ -8,29 +8,34 @@ from typing import Any
 from .geo import representative_point
 from .models import NormalizedFeature, Source
 
-# Attribute keys (lower-cased) tried in order when guessing a display name.
+# Strong, explicit name keys tried first (lower-cased), in priority order.
 _NAME_KEYS: tuple[str, ...] = (
     "name",
     "asset_name",
     "assetname",
-    "assetdescription",
-    "asset_description",
     "label",
     "site_name",
     "sitename",
     "park_name",
     "parkname",
     "reserve_name",
-    "reserve",
     "facility_name",
-    "facility",
     "location_name",
-    "location",
-    "title",
-    "description",
-    "type",
     "feature_name",
     "common_name",
+)
+
+# Weak fallbacks tried only after strong keys AND the "*name*" substring pass, so a
+# real name field (e.g. `name_`) always beats an address/description/type.
+_WEAK_NAME_KEYS: tuple[str, ...] = (
+    "reserve",
+    "facility",
+    "location",
+    "title",
+    "assetdescription",
+    "asset_description",
+    "description",
+    "type",
     "address",
 )
 
@@ -212,10 +217,15 @@ def _guess_name(low: dict[str, Any]) -> str | None:
             val = low[key]
             if isinstance(val, str) and val.strip():
                 return val.strip()
-    # Fallback: any key containing "name".
+    # Any key containing "name" (catches variants like `name_`) before weak fallbacks.
     for k, v in low.items():
         if "name" in k and isinstance(v, str) and v.strip():
             return v.strip()
+    for key in _WEAK_NAME_KEYS:
+        if key in low:
+            val = low[key]
+            if isinstance(val, str) and val.strip():
+                return val.strip()
     return None
 
 

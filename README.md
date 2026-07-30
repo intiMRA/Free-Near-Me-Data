@@ -103,8 +103,8 @@ unmapped stays in `extra`.
 ## Coverage
 
 Discovered and **verified** (each URL confirmed to return a GeoJSON
-`FeatureCollection`) across **27 councils**, **29 categories**, **148 layers** —
-yielding **~110,000 points** after de-duplication and dropping data that isn't
+`FeatureCollection`) across **27 councils**, **29 categories**, **149 layers** —
+yielding **~110,500 points** after de-duplication and dropping data that isn't
 useful to an everyday person (see `DENYLISTED_SOURCES` / `DENYLISTED_CATEGORIES`
 in `config.py`): the whole `cemeteries` category (grave/interment records), plus
 mis-filed or non-public sources — private residential pools (Christchurch pool
@@ -113,7 +113,7 @@ monuments, cadastral parcels/vegetation/burials filed as parks.
 
 | Category | Layers | Features |
 |---|---:|---:|
-| parks_and_reserves | 16 | 65,759 |
+| parks_and_reserves | 17 | 66,169 |
 | walking_tracks | 10 | 11,700 |
 | parking | 8 | 10,160 |
 | cycleways_shared_paths | 3 | 6,561 |
