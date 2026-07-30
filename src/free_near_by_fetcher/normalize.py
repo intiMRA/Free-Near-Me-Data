@@ -65,19 +65,27 @@ _ACCESS_HINTS: tuple[str, ...] = (
 _TRUE_WORDS = {"yes", "true", "y", "1", "accessible", "available", "t"}
 _FALSE_WORDS = {"no", "false", "n", "0", "not accessible", "none", "f"}
 
+# Non-informative values not worth surfacing as a first-class field even when a key
+# matches (e.g. an asset-status column that reads "Not Applicable").
+_JUNK_VALUES: frozenset[str] = frozenset({
+    "not applicable", "n/a", "n.a.", "na", "none", "null", "nil",
+    "unknown", "tbc", "tba", "in use", "in service", "-", ".",
+})
+
 # --- Richer-schema heuristics -----------------------------------------------
 # Every mapping below is a best-effort read across councils' varied attribute
 # names. Values found are surfaced as first-class fields; the raw attribute
 # stays in `extra` regardless.
 
-# Keys whose value describes opening hours.
+# Keys whose value describes opening hours. Matched as substrings, so avoid broad
+# tokens (e.g. bare "operating") that also hit status columns like `asset_operating_status`.
 _HOURS_HINTS: tuple[str, ...] = (
     "hours",
     "opening",
     "openhours",
     "open_hours",
-    "operating",
-    "opening_hours",
+    "operating_hours",
+    "operatinghours",
 )
 
 # Keys whose value is an explicit fee / cost string.
@@ -119,9 +127,10 @@ _RESTRICTION_HINTS: tuple[str, ...] = (
     "signtext",
     "sign_text",
     "regulation",
-    "condition",
     "usage",
 )
+# Substrings — avoid broad tokens like "condition" that hit `condition_rating` (asset
+# maintenance state, not a usage restriction).
 
 # Keys carrying a surface material.
 _SURFACE_HINTS: tuple[str, ...] = ("surface", "surfacetype", "surface_type", "material")
@@ -168,6 +177,15 @@ _IMAGE_HINTS: tuple[str, ...] = (
     "photo_link",
     "photo",
     "staticmapurl",
+)
+
+# Image hosts that don't serve the image publicly (hotlink-blocked 403, dead host,
+# or 404), so an `image_url` pointing at them would never load — dropped rather than
+# stored as a broken link.
+_BROKEN_IMAGE_HOSTS: tuple[str, ...] = (
+    "wellington.govt.nz",   # 403 hotlink protection
+    "gismap.ccc.govt.nz",   # host does not resolve
+    "whakatane.govt.nz",    # 404
 )
 
 # Keys carrying a user-facing "more info" link (http(s) only).
@@ -256,12 +274,18 @@ def _guess_id(low: dict[str, Any], source: Source, lon: float, lat: float) -> st
     return f"{source.council}:{source.category}:{digest}"
 
 
+def _is_junk_value(text: str) -> bool:
+    """True for placeholder/status values not worth showing, incl. `[REFE]`-style codes."""
+    stripped = text.strip()
+    return stripped.lower() in _JUNK_VALUES or stripped.startswith("[")
+
+
 def _first_str(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
-    """First non-empty string value whose key contains any of ``hints``."""
+    """First informative string value whose key contains any of ``hints``."""
     for k, v in low.items():
         if not any(h in k for h in hints):
             continue
-        if isinstance(v, str) and v.strip():
+        if isinstance(v, str) and v.strip() and not _is_junk_value(v):
             return v.strip()
         if isinstance(v, (int, float)) and not isinstance(v, bool):
             return str(v)
@@ -269,10 +293,10 @@ def _first_str(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
 
 
 def _first_by_key(low: dict[str, Any], keys: tuple[str, ...]) -> str | None:
-    """First non-empty string among the given exact keys, in priority order."""
+    """First informative string among the given exact keys, in priority order."""
     for key in keys:
         value = low.get(key)
-        if isinstance(value, str) and value.strip():
+        if isinstance(value, str) and value.strip() and not _is_junk_value(value):
             return value.strip()
     return None
 
@@ -373,6 +397,11 @@ def normalize_feature(
     ):
         description = None
 
+    # Drop image links hosted where they won't actually load.
+    image_url = _first_url(low, _IMAGE_HINTS)
+    if image_url is not None and any(host in image_url for host in _BROKEN_IMAGE_HOSTS):
+        image_url = None
+
     return NormalizedFeature(
         id=_guess_id(low, source, lon, lat),
         category=source.category,
@@ -391,7 +420,7 @@ def normalize_feature(
         surface=_first_str(low, _SURFACE_HINTS),
         kind=_first_str(low, _KIND_HINTS),
         description=description,
-        image_url=_first_url(low, _IMAGE_HINTS),
+        image_url=image_url,
         website=_first_url(low, _WEBSITE_HINTS),
         extra=_clean_extra(attrs),
     )
