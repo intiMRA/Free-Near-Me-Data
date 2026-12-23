@@ -29,9 +29,19 @@ _OPTIONAL_PROPS: tuple[tuple[str, str], ...] = (
     ("restriction", "restriction"),
     ("surface", "surface"),
     ("kind", "type"),
+    ("summary", "summary"),
+    ("locality", "locality"),
     ("description", "description"),
+    ("description_source", "description_source"),
+    ("description_url", "description_url"),
     ("image_url", "image_url"),
+    ("image_caption", "image_caption"),
+    ("image_credit", "image_credit"),
+    ("image_license", "image_license"),
+    ("image_source_url", "image_source_url"),
     ("website", "website"),
+    ("data_credit", "data_credit"),
+    ("water_quality", "water_quality"),
 )
 
 
@@ -62,9 +72,19 @@ class NormalizedFeature:
     restriction: str | None = None
     surface: str | None = None
     kind: str | None = None  # a "type"/subtype label (skate style, court sport…)
+    summary: str | None = None  # facts the source published, on one line
+    locality: str | None = None  # nearest suburb or town
     description: str | None = None
+    description_source: str | None = None
+    description_url: str | None = None
     image_url: str | None = None
+    image_caption: str | None = None  # what the photo shows, when not the amenity itself
+    image_credit: str | None = None
+    image_license: str | None = None
+    image_source_url: str | None = None
     website: str | None = None
+    data_credit: str | None = None  # must be shown wherever the feature is
+    water_quality: str | None = None  # past test results, not today's conditions
     extra: dict[str, Any] = field(default_factory=dict)
 
     def to_geojson(self) -> dict[str, Any]:
@@ -86,6 +106,23 @@ class NormalizedFeature:
             "geometry": {"type": "Point", "coordinates": [self.lon, self.lat]},
             "properties": props,
         }
+
+    @classmethod
+    def from_geojson(cls, feature: dict[str, Any]) -> NormalizedFeature:
+        props = feature["properties"]
+        lon, lat = feature["geometry"]["coordinates"]
+        return cls(
+            id=props["id"],
+            category=Category(props["category"]),
+            name=props["name"],
+            source=props["source"],
+            region=props["region"],
+            accessible=props["accessible"],
+            lon=lon,
+            lat=lat,
+            extra=props["extra"],
+            **{attr: props[key] for attr, key in _OPTIONAL_PROPS if key in props},
+        )
 
 
 @dataclass

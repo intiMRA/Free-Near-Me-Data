@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import logging
-import time
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import httpx
 
 from .geo import collection_epsg
+from .http_json import get_json
 from .models import FetchResult, NormalizedFeature, Source
 from .normalize import normalize_feature
 
@@ -18,6 +18,7 @@ log = logging.getLogger("free_near_by_fetcher")
 PAGE_SIZE = 1000
 MAX_PAGES = 200  # hard stop (200k features) so a broken cursor can't loop forever
 RETRIES = 2  # => up to 3 attempts per request
+RETRY_STEP_SECONDS = 0.8
 TIMEOUT = 60.0
 
 
@@ -42,23 +43,13 @@ def _merge_params(url: str, extra: dict[str, Any]) -> str:
 
 
 def _get_json(client: httpx.Client, url: str, params: dict[str, Any]) -> dict[str, Any]:
-    """GET with retries; raises the last error if all attempts fail."""
-    target = _merge_params(url, params)
-    last: Exception | None = None
-    for attempt in range(RETRIES + 1):
-        try:
-            resp = client.get(target, timeout=TIMEOUT, follow_redirects=True)
-            resp.raise_for_status()
-            data = resp.json()
-            if not isinstance(data, dict):
-                raise ValueError("response was not a JSON object")
-            return data
-        except (httpx.HTTPError, ValueError) as exc:  # ValueError covers bad JSON
-            last = exc
-            if attempt < RETRIES:
-                time.sleep(0.8 * (attempt + 1))
-    assert last is not None
-    raise last
+    return get_json(
+        client,
+        _merge_params(url, params),
+        timeout=TIMEOUT,
+        attempts=RETRIES + 1,
+        retry_delay=lambda _, attempt: RETRY_STEP_SECONDS * attempt,
+    )
 
 
 def _exceeded_transfer_limit(collection: dict[str, Any]) -> bool | None:

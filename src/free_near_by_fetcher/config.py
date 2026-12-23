@@ -29,12 +29,22 @@ DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
     (Category.PARKS_AND_RESERVES, "hawkes_bay_regional"): "vegetation-management polygons, not named parks",
     (Category.SWIMMING_POOLS, "christchurch"): "BuildingControl private pool-fencing register, not public pools",
     (Category.SPORTS_COURTS, "wellington"): "play-area layer (playgrounds), not sports courts",
+    (Category.PARKS_AND_RESERVES, "hastings"): "park rubbish-bin asset layer, not parks",
     (Category.MONUMENTS_MEMORIALS, "christchurch"): "Furniture asset layer — 90% park furniture, not monuments",
 }
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
 # can filter by region. Unknown councils fall back to "Unknown".
 COUNCIL_REGIONS: dict[str, str] = {
+    "marlborough_parks": "Marlborough",
+    "canterbury_coast": "Canterbury",
+    "canterbury_lakes": "Canterbury",
+    "canterbury_rivers": "Canterbury",
+    "northland_national_surf": "Northland",
+    "northland_other_surf": "Northland",
+    "upper_hutt_landmarks": "Wellington",
+    "wellington_murals": "Wellington",
+    "wellington_walkways": "Wellington",
     "auckland": "Auckland",
     "wellington": "Wellington",
     "porirua": "Wellington",
@@ -116,8 +126,32 @@ COUNCIL_REGIONS: dict[str, str] = {
 }
 
 
+# Publishers of photos, as credited beside them.
+_COUNCIL_NAMES = {
+    "department_of_conservation": "Department of Conservation",
+    "christchurch": "Christchurch City Council",
+    "marlborough": "Marlborough District Council",
+    "marlborough_parks": "Marlborough District Council",
+    "hamilton": "Hamilton City Council",
+    "upper_hutt": "Upper Hutt City Council",
+    "upper_hutt_landmarks": "Upper Hutt City Council",
+    "waimakariri": "Waimakariri District Council",
+    "whangarei": "Whangarei District Council",
+    "south_waikato": "South Waikato District Council",
+    "wellington": "Wellington City Council",
+    "wellington_murals": "Wellington City Council",
+}
+
+
+def publisher_name(source: str) -> str:
+    return _COUNCIL_NAMES.get(source, source.replace("_", " ").title())
+
+
+UNKNOWN_REGION = "Unknown"
+
+
 def region_for(council: str) -> str:
-    return COUNCIL_REGIONS.get(council, "Unknown")
+    return COUNCIL_REGIONS.get(council, UNKNOWN_REGION)
 
 
 def load_sources(config_path: Path) -> list[Source]:

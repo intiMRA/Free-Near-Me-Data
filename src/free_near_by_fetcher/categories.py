@@ -51,6 +51,20 @@ class Category(StrEnum):
     BIKE_PARKING = "bike_parking"
     WATERFALLS = "waterfalls"
     PARKING = "parking"
+    SWIMMING_SPOTS = "swimming_spots"
+    WATER_ACCESS = "water_access"
+    SURF_BREAKS = "surf_breaks"
+    SHOWERS = "showers"
+    DUMP_STATIONS = "dump_stations"
+    BOOK_EXCHANGES = "book_exchanges"
+    BIKE_REPAIR_STATIONS = "bike_repair_stations"
+    MUSEUMS_GALLERIES = "museums_galleries"
+    HOT_POOLS = "hot_pools"
+    FREE_HUTS = "free_huts"
+    SHELTERS = "shelters"
+    PUMP_TRACKS = "pump_tracks"
+    COMMUNITY_PANTRIES = "community_pantries"
+    FREE_ATTRACTIONS = "free_attractions"
 
 
 ADMIN_NOISE = (
@@ -471,5 +485,89 @@ CATEGORY_SPECS: dict[Category, CategorySpec] = {
             re.I,
         ),
         reject=re.compile(r"survey|occupancy[\s_]*study|" + ADMIN_NOISE, re.I),
+    ),
+    Category.SWIMMING_SPOTS: CategorySpec(
+        terms=("swimming spots", "bathing sites", "swimming water quality"),
+        name_match=re.compile(r"swim(ming)?[\s_-]*(spot|site|hole)|bathing", re.I),
+        accept=re.compile(r"swim(ming)?[\s_-]*(spot|site|hole)|bathing", re.I),
+        reject=re.compile(r"pool|" + ADMIN_NOISE, re.I),
+    ),
+    Category.WATER_ACCESS: CategorySpec(
+        terms=("river access", "lake access", "coastal access"),
+        name_match=re.compile(r"(river|lake|coastal?|shore)[\w\s-]*access", re.I),
+        accept=re.compile(r"(river|lake|coastal?|shore)[\w\s-]*access", re.I),
+        reject=re.compile(r"consent|" + ADMIN_NOISE, re.I),
+    ),
+    Category.SURF_BREAKS: CategorySpec(
+        terms=("surf breaks",),
+        name_match=re.compile(r"surf[\s_-]*break", re.I),
+        accept=re.compile(r"surf[\s_-]*break", re.I),
+        reject=re.compile(r"life[\s_-]*saving|" + ADMIN_NOISE, re.I),
+    ),
+    Category.SHOWERS: CategorySpec(
+        terms=("public showers",),
+        name_match=re.compile(r"\bshowers?\b", re.I),
+        accept=re.compile(r"\bshowers?\b", re.I),
+        reject=re.compile(r"rain|" + ADMIN_NOISE, re.I),
+    ),
+    Category.DUMP_STATIONS: CategorySpec(
+        terms=("dump station", "campervan waste"),
+        name_match=re.compile(r"dump[\s_-]*(station|point)", re.I),
+        accept=re.compile(r"dump[\s_-]*(station|point)", re.I),
+        reject=re.compile(r"refuse|landfill|" + ADMIN_NOISE, re.I),
+    ),
+    Category.BOOK_EXCHANGES: CategorySpec(
+        terms=("book exchange", "little free library"),
+        name_match=re.compile(r"book[\s_-]*(exchange|swap)|free[\s_-]*library", re.I),
+        accept=re.compile(r"book[\s_-]*(exchange|swap)|free[\s_-]*library", re.I),
+        reject=re.compile(r"mobile|" + ADMIN_NOISE, re.I),
+    ),
+    Category.BIKE_REPAIR_STATIONS: CategorySpec(
+        terms=("bike repair station",),
+        name_match=re.compile(r"(bike|bicycle|cycle)[\s_-]*(repair|fix)", re.I),
+        accept=re.compile(r"(bike|bicycle|cycle)[\s_-]*(repair|fix)", re.I),
+        reject=re.compile(r"shop|" + ADMIN_NOISE, re.I),
+    ),
+    Category.MUSEUMS_GALLERIES: CategorySpec(
+        terms=("museums", "art galleries"),
+        name_match=re.compile(r"museums?|galler(y|ies)", re.I),
+        accept=re.compile(r"museums?|galler(y|ies)", re.I),
+        reject=re.compile(r"viewshaft|overlay|" + ADMIN_NOISE, re.I),
+    ),
+    Category.HOT_POOLS: CategorySpec(
+        terms=("hot pools", "thermal baths"),
+        name_match=re.compile(r"hot[\s_-]*(pool|spring)|thermal[\s_-]*bath", re.I),
+        accept=re.compile(r"hot[\s_-]*(pool|spring)|thermal[\s_-]*bath", re.I),
+        reject=re.compile(r"geothermal[\s_-]*field|" + ADMIN_NOISE, re.I),
+    ),
+    Category.FREE_HUTS: CategorySpec(
+        terms=("backcountry huts", "huts"),
+        name_match=re.compile(r"\bhuts?\b|bivv", re.I),
+        accept=re.compile(r"\bhuts?\b|bivv", re.I),
+        reject=re.compile(r"hutt\b|" + ADMIN_NOISE, re.I),
+    ),
+    Category.SHELTERS: CategorySpec(
+        terms=("picnic shelters",),
+        name_match=re.compile(r"shelters?\b", re.I),
+        accept=re.compile(r"shelters?\b", re.I),
+        reject=re.compile(r"bus|animal|" + ADMIN_NOISE, re.I),
+    ),
+    Category.PUMP_TRACKS: CategorySpec(
+        terms=("pump track", "bmx track"),
+        name_match=re.compile(r"pump[\s_-]*track|bmx", re.I),
+        accept=re.compile(r"pump[\s_-]*track|bmx", re.I),
+        reject=re.compile(r"water|" + ADMIN_NOISE, re.I),
+    ),
+    Category.COMMUNITY_PANTRIES: CategorySpec(
+        terms=("community pantry", "pataka kai"),
+        name_match=re.compile(r"pantr(y|ies)|p[aā]taka[\s_-]*kai|community[\s_-]*fridge", re.I),
+        accept=re.compile(r"pantr(y|ies)|p[aā]taka[\s_-]*kai|community[\s_-]*fridge", re.I),
+        reject=re.compile(r"shop|" + ADMIN_NOISE, re.I),
+    ),
+    Category.FREE_ATTRACTIONS: CategorySpec(
+        terms=("visitor attractions",),
+        name_match=re.compile(r"attractions?\b", re.I),
+        accept=re.compile(r"attractions?\b", re.I),
+        reject=re.compile(r"viewshaft|" + ADMIN_NOISE, re.I),
     ),
 }

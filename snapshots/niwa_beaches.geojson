@@ -1,0 +1,6932 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.846,
+     -37.804
+    ]
+   },
+   "properties": {
+    "OBJECTID": 1,
+    "NAME": "Raglan Main Beach",
+    "NORTH": 6376408.461,
+    "EAST": 2672800.891,
+    "LAT": -37.804,
+    "LONG_": 174.846,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.7254,
+     -37.3894
+    ]
+   },
+   "properties": {
+    "OBJECTID": 2,
+    "NAME": "Sunset Beach",
+    "NORTH": 6422631.725,
+    "EAST": 2663102.595,
+    "LAT": -37.3894,
+    "LONG_": 174.7254,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.6556,
+     -37.2844
+    ]
+   },
+   "properties": {
+    "OBJECTID": 3,
+    "NAME": "Kariaotahi",
+    "NORTH": 6434404.107,
+    "EAST": 2657147.244,
+    "LAT": -37.2844,
+    "LONG_": 174.6556,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.4791,
+     -36.9863
+    ]
+   },
+   "properties": {
+    "OBJECTID": 4,
+    "NAME": "Karekare",
+    "NORTH": 6467770.336,
+    "EAST": 2642074.419,
+    "LAT": -36.9863,
+    "LONG_": 174.4791,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.467783,
+     -36.956133
+    ]
+   },
+   "properties": {
+    "OBJECTID": 5,
+    "NAME": "Piha",
+    "NORTH": 6582095.697,
+    "EAST": 2643057.898,
+    "LAT": -36.956133,
+    "LONG_": 174.467783,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.456024,
+     -36.930203
+    ]
+   },
+   "properties": {
+    "OBJECTID": 6,
+    "NAME": "Whites Beach",
+    "NORTH": 6474030.793,
+    "EAST": 2640127.413,
+    "LAT": -36.930203,
+    "LONG_": 174.456024,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.458,
+     -36.9241
+    ]
+   },
+   "properties": {
+    "OBJECTID": 7,
+    "NAME": "Anawhata Beach",
+    "NORTH": 6474704.977,
+    "EAST": 2640315.135,
+    "LAT": -36.9241,
+    "LONG_": 174.458,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.448,
+     -36.891
+    ]
+   },
+   "properties": {
+    "OBJECTID": 8,
+    "NAME": "Bethells/Te Henga",
+    "NORTH": 6478393.252,
+    "EAST": 2639487.191,
+    "LAT": -36.891,
+    "LONG_": 174.448,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.4201,
+     -36.8116
+    ]
+   },
+   "properties": {
+    "OBJECTID": 9,
+    "NAME": "Muriwai",
+    "NORTH": 6487246.223,
+    "EAST": 2637148.978,
+    "LAT": -36.8116,
+    "LONG_": 174.4201,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.879103,
+     -37.907022
+    ]
+   },
+   "properties": {
+    "OBJECTID": 10,
+    "NAME": "Thornton Bar",
+    "NORTH": 6359022.232,
+    "EAST": 2851219.822,
+    "LAT": -37.907022,
+    "LONG_": 176.879103,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.306238,
+     -42.864422
+    ]
+   },
+   "properties": {
+    "OBJECTID": 11,
+    "NAME": "Gore Bay",
+    "NORTH": 5816027.061,
+    "EAST": 2535046.28,
+    "LAT": -42.864422,
+    "LONG_": 173.306238,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.77643,
+     -43.176028
+    ]
+   },
+   "properties": {
+    "OBJECTID": 12,
+    "NAME": "Amberley Beach",
+    "NORTH": 5781426.946,
+    "EAST": 2491844.055,
+    "LAT": -43.176028,
+    "LONG_": 172.77643,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.75433,
+     -43.211129
+    ]
+   },
+   "properties": {
+    "OBJECTID": 13,
+    "NAME": "Leithfield Beach",
+    "NORTH": 5777522.25,
+    "EAST": 2490058.674,
+    "LAT": -43.211129,
+    "LONG_": 172.75433,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.707528,
+     -43.335932
+    ]
+   },
+   "properties": {
+    "OBJECTID": 14,
+    "NAME": "Woodend Beach",
+    "NORTH": 5763644.469,
+    "EAST": 2486304.281,
+    "LAT": -43.335932,
+    "LONG_": 172.707528,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.708528,
+     -43.378033
+    ]
+   },
+   "properties": {
+    "OBJECTID": 15,
+    "NAME": "Pines Beach",
+    "NORTH": 5758967.28,
+    "EAST": 2486401.717,
+    "LAT": -43.378033,
+    "LONG_": 172.708528,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.712628,
+     -43.427435
+    ]
+   },
+   "properties": {
+    "OBJECTID": 16,
+    "NAME": "Spencer Park",
+    "NORTH": 5753479.827,
+    "EAST": 2486752.86,
+    "LAT": -43.427435,
+    "LONG_": 172.712628,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.722628,
+     -43.482836
+    ]
+   },
+   "properties": {
+    "OBJECTID": 17,
+    "NAME": "Waimairi",
+    "NORTH": 5747327.221,
+    "EAST": 2487583.014,
+    "LAT": -43.482836,
+    "LONG_": 172.722628,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.726528,
+     -43.492336
+    ]
+   },
+   "properties": {
+    "OBJECTID": 18,
+    "NAME": "North New Brighton",
+    "NORTH": 5746272.727,
+    "EAST": 2487901.98,
+    "LAT": -43.492336,
+    "LONG_": 172.726528,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.730628,
+     -43.502837
+    ]
+   },
+   "properties": {
+    "OBJECTID": 19,
+    "NAME": "New Brighton",
+    "NORTH": 5745107.158,
+    "EAST": 2488237.38,
+    "LAT": -43.502837,
+    "LONG_": 172.730628,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.736728,
+     -43.520637
+    ]
+   },
+   "properties": {
+    "OBJECTID": 20,
+    "NAME": "South Brighton",
+    "NORTH": 5743130.977,
+    "EAST": 2488736.932,
+    "LAT": -43.520637,
+    "LONG_": 172.736728,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.691235,
+     -45.875588
+    ]
+   },
+   "properties": {
+    "OBJECTID": 21,
+    "NAME": "Allans Beach",
+    "NORTH": 5478990.708,
+    "EAST": 2330623.348,
+    "LAT": -45.875588,
+    "LONG_": 170.691235,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.138666,
+     -35.173816
+    ]
+   },
+   "properties": {
+    "OBJECTID": 22,
+    "NAME": "Ahipara Beach",
+    "NORTH": 6670198.601,
+    "EAST": 2523481.615,
+    "LAT": -35.173816,
+    "LONG_": 173.138666,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar beach",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.891,
+     -34.6864
+    ]
+   },
+   "properties": {
+    "OBJECTID": 23,
+    "NAME": "The Bluff",
+    "NORTH": 6724351.544,
+    "EAST": 2501014.46,
+    "LAT": -34.6864,
+    "LONG_": 172.891,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar beach",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.7156,
+     -34.4366
+    ]
+   },
+   "properties": {
+    "OBJECTID": 24,
+    "NAME": "Tapotupotu Bay",
+    "NORTH": 6752083.725,
+    "EAST": 2484947.896,
+    "LAT": -34.4366,
+    "LONG_": 172.7156,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar beach",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.8557,
+     -36.9891
+    ]
+   },
+   "properties": {
+    "OBJECTID": 25,
+    "NAME": "Tairua",
+    "NORTH": 6464424.885,
+    "EAST": 2764585.738,
+    "LAT": -36.9891,
+    "LONG_": 175.8557,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar beach",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.8726,
+     -37.279
+    ]
+   },
+   "properties": {
+    "OBJECTID": 26,
+    "NAME": "Pauanui",
+    "NORTH": 6432220.638,
+    "EAST": 2765051.231,
+    "LAT": -37.279,
+    "LONG_": 175.8726,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar beach",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.953367,
+     -37.614911
+    ]
+   },
+   "properties": {
+    "OBJECTID": 27,
+    "NAME": "Waihau Bay",
+    "NORTH": 6386968.018,
+    "EAST": 2947387.701,
+    "LAT": -37.614911,
+    "LONG_": 177.953367,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar beach",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.2266,
+     -38.988
+    ]
+   },
+   "properties": {
+    "OBJECTID": 28,
+    "NAME": "Waitara",
+    "NORTH": 6245974.947,
+    "EAST": 2616365.249,
+    "LAT": -38.988,
+    "LONG_": 174.2266,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar beach",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.078871,
+     -34.718758
+    ]
+   },
+   "properties": {
+    "OBJECTID": 29,
+    "NAME": "Rarawa Beach",
+    "NORTH": 6720712.452,
+    "EAST": 2518218.926,
+    "LAT": -34.718758,
+    "LONG_": 173.078871,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.4745,
+     -35.5559
+    ]
+   },
+   "properties": {
+    "OBJECTID": 30,
+    "NAME": "Sandy Bay",
+    "NORTH": 6626492.119,
+    "EAST": 2644442.274,
+    "LAT": -35.5559,
+    "LONG_": 174.4745,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.4911,
+     -35.5621
+    ]
+   },
+   "properties": {
+    "OBJECTID": 31,
+    "NAME": "Woolley's Bay",
+    "NORTH": 6625777.728,
+    "EAST": 2645935.219,
+    "LAT": -35.5621,
+    "LONG_": 174.4911,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.4617,
+     -35.9056
+    ]
+   },
+   "properties": {
+    "OBJECTID": 32,
+    "NAME": "Ruakaka Beach",
+    "NORTH": 6587712.162,
+    "EAST": 2642606.674,
+    "LAT": -35.9056,
+    "LONG_": 174.4617,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.7766,
+     -36.324
+    ]
+   },
+   "properties": {
+    "OBJECTID": 33,
+    "NAME": "Omaha",
+    "NORTH": 6540749.997,
+    "EAST": 2670073.809,
+    "LAT": -36.324,
+    "LONG_": 174.7766,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.8245,
+     -36.889
+    ]
+   },
+   "properties": {
+    "OBJECTID": 34,
+    "NAME": "Hot water Beach",
+    "NORTH": 6475616.885,
+    "EAST": 2762162.093,
+    "LAT": -36.889,
+    "LONG_": 175.8245,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.8794,
+     -37.152
+    ]
+   },
+   "properties": {
+    "OBJECTID": 35,
+    "NAME": "Onemana",
+    "NORTH": 6446287.992,
+    "EAST": 2766109.958,
+    "LAT": -37.152,
+    "LONG_": 175.8794,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.8776,
+     -37.2003
+    ]
+   },
+   "properties": {
+    "OBJECTID": 36,
+    "NAME": "Whangamata",
+    "NORTH": 6440935.719,
+    "EAST": 2765776.839,
+    "LAT": -37.2003,
+    "LONG_": 175.8776,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.9023,
+     -37.2824
+    ]
+   },
+   "properties": {
+    "OBJECTID": 37,
+    "NAME": "Whiritoa",
+    "NORTH": 6431758.058,
+    "EAST": 2767671.481,
+    "LAT": -37.2824,
+    "LONG_": 175.9023,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.178904,
+     -37.631601
+    ]
+   },
+   "properties": {
+    "OBJECTID": 38,
+    "NAME": "Mount Maunganui",
+    "NORTH": 6392192.066,
+    "EAST": 2790807.888,
+    "LAT": -37.631601,
+    "LONG_": 176.178904,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.4553,
+     -37.7562
+    ]
+   },
+   "properties": {
+    "OBJECTID": 39,
+    "NAME": "Maketu",
+    "NORTH": 6377469.124,
+    "EAST": 2814654.211,
+    "LAT": -37.7562,
+    "LONG_": 176.4553,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.484,
+     -37.7603
+    ]
+   },
+   "properties": {
+    "OBJECTID": 40,
+    "NAME": "Pukehina Beach",
+    "NORTH": 6376916.447,
+    "EAST": 2817163.63,
+    "LAT": -37.7603,
+    "LONG_": 176.484,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.167,
+     -38.6708
+    ]
+   },
+   "properties": {
+    "OBJECTID": 41,
+    "NAME": "Waikanae",
+    "NORTH": 6268886.196,
+    "EAST": 2959526.005,
+    "LAT": -38.6708,
+    "LONG_": 178.167,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.1129,
+     -40.7419
+    ]
+   },
+   "properties": {
+    "OBJECTID": 42,
+    "NAME": "Otaki",
+    "NORTH": 6049844.322,
+    "EAST": 2688454.06,
+    "LAT": -40.7419,
+    "LONG_": 175.1129,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.07522,
+     -41.087373
+    ]
+   },
+   "properties": {
+    "OBJECTID": 43,
+    "NAME": "Riversdale",
+    "NORTH": 6009098.041,
+    "EAST": 2768361.806,
+    "LAT": -41.087373,
+    "LONG_": 176.07522,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.7371,
+     -43.522
+    ]
+   },
+   "properties": {
+    "OBJECTID": 44,
+    "NAME": "Taylors Mistake",
+    "NORTH": 5743164.437,
+    "EAST": 2488777.255,
+    "LAT": -43.522,
+    "LONG_": 172.7371,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.4891,
+     -45.912
+    ]
+   },
+   "properties": {
+    "OBJECTID": 45,
+    "NAME": "St Clair",
+    "NORTH": 5474672.497,
+    "EAST": 2315057.104,
+    "LAT": -45.912,
+    "LONG_": 170.4891,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.198178,
+     -46.067812
+    ]
+   },
+   "properties": {
+    "OBJECTID": 46,
+    "NAME": "Taieri Beach",
+    "NORTH": 5456644.77,
+    "EAST": 2293074.719,
+    "LAT": -46.067812,
+    "LONG_": 170.198178,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.713,
+     -34.9955
+    ]
+   },
+   "properties": {
+    "OBJECTID": 47,
+    "NAME": "Taupo Bay",
+    "NORTH": 6689615.242,
+    "EAST": 2576005.485,
+    "LAT": -34.9955,
+    "LONG_": 173.713,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.709,
+     -36.6034
+    ]
+   },
+   "properties": {
+    "OBJECTID": 48,
+    "NAME": "Red Beach",
+    "NORTH": 6509872.838,
+    "EAST": 2663385.917,
+    "LAT": -36.6034,
+    "LONG_": 174.709,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.7559,
+     -36.7383
+    ]
+   },
+   "properties": {
+    "OBJECTID": 49,
+    "NAME": "Mairangi Bay",
+    "NORTH": 6494820.542,
+    "EAST": 2667275.936,
+    "LAT": -36.7383,
+    "LONG_": 174.7559,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.938,
+     -37.3974
+    ]
+   },
+   "properties": {
+    "OBJECTID": 50,
+    "NAME": "Waihi",
+    "NORTH": 6418898.661,
+    "EAST": 2770414.659,
+    "LAT": -37.3974,
+    "LONG_": 175.938,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.1951,
+     -39.5864
+    ]
+   },
+   "properties": {
+    "OBJECTID": 51,
+    "NAME": "Ohawe",
+    "NORTH": 6179589.96,
+    "EAST": 2612714.556,
+    "LAT": -39.5864,
+    "LONG_": 174.1951,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.05837,
+     -41.3883
+    ]
+   },
+   "properties": {
+    "OBJECTID": 52,
+    "NAME": "Whites Bay",
+    "NORTH": 5979681.55,
+    "EAST": 2598532.909,
+    "LAT": -41.3883,
+    "LONG_": 174.05837,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.8591,
+     -34.423
+    ]
+   },
+   "properties": {
+    "OBJECTID": 53,
+    "NAME": "Spirits Bay",
+    "NORTH": 6753578.425,
+    "EAST": 2498140.373,
+    "LAT": -34.423,
+    "LONG_": 172.8591,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.6811,
+     -42.4206
+    ]
+   },
+   "properties": {
+    "OBJECTID": 54,
+    "NAME": "SouthBayKaikoura",
+    "NORTH": 5865341.922,
+    "EAST": 2566083.825,
+    "LAT": -42.4206,
+    "LONG_": 173.6811,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.8293,
+     -41.313
+    ]
+   },
+   "properties": {
+    "OBJECTID": 55,
+    "NAME": "Worser Bay",
+    "NORTH": 5986975.322,
+    "EAST": 2663180.586,
+    "LAT": -41.313,
+    "LONG_": 174.8293,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.506445,
+     -35.565263
+    ]
+   },
+   "properties": {
+    "OBJECTID": 56,
+    "NAME": "Matapouri Beach (Wehiwehi Road)",
+    "NORTH": 6625200,
+    "EAST": 2647300,
+    "LAT": -35.565263,
+    "LONG_": 174.506445,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.505571,
+     -36.030346
+    ]
+   },
+   "properties": {
+    "OBJECTID": 57,
+    "NAME": "Waipu Cove (At surf club? Headland)",
+    "NORTH": 6573600,
+    "EAST": 2646300,
+    "LAT": -36.030346,
+    "LONG_": 174.505571,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.534772,
+     -36.046142
+    ]
+   },
+   "properties": {
+    "OBJECTID": 58,
+    "NAME": "Langs Beach",
+    "NORTH": 6571800,
+    "EAST": 2648900,
+    "LAT": -36.046142,
+    "LONG_": 174.534772,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.713178,
+     -36.530984
+    ]
+   },
+   "properties": {
+    "OBJECTID": 59,
+    "NAME": "Wenderholm (Centre)",
+    "NORTH": 6517700,
+    "EAST": 2663900,
+    "LAT": -36.530984,
+    "LONG_": 174.713178,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.695062,
+     -36.566425
+    ]
+   },
+   "properties": {
+    "OBJECTID": 60,
+    "NAME": "Hadfields (SH1)",
+    "NORTH": 6513800,
+    "EAST": 2662200,
+    "LAT": -36.566425,
+    "LONG_": 174.695062,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.466329,
+     -35.959708
+    ]
+   },
+   "properties": {
+    "OBJECTID": 61,
+    "NAME": "Uretiti Beach (Camp rest area)",
+    "NORTH": 6581500,
+    "EAST": 2642900,
+    "LAT": -35.959708,
+    "LONG_": 174.466329,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.695549,
+     -36.586246
+    ]
+   },
+   "properties": {
+    "OBJECTID": 62,
+    "NAME": "Orewa (Marie Place)",
+    "NORTH": 6511600,
+    "EAST": 2662200,
+    "LAT": -36.586246,
+    "LONG_": 174.695549,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Reflective + LL",
+    "DESC2": "Reflective + LLT"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.768308,
+     -36.766223
+    ]
+   },
+   "properties": {
+    "OBJECTID": 63,
+    "NAME": "Milford (Centre)",
+    "NORTH": 6491500,
+    "EAST": 2668300,
+    "LAT": -36.766223,
+    "LONG_": 174.768308,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.006715,
+     -36.879324
+    ]
+   },
+   "properties": {
+    "OBJECTID": 64,
+    "NAME": "Shelly Bay",
+    "NORTH": 6478488,
+    "EAST": 2689292,
+    "LAT": -36.879324,
+    "LONG_": 175.006715,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.018158,
+     -36.882005
+    ]
+   },
+   "properties": {
+    "OBJECTID": 65,
+    "NAME": "Kelleys Bay",
+    "NORTH": 6478167,
+    "EAST": 2690305,
+    "LAT": -36.882005,
+    "LONG_": 175.018158,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.029808,
+     -36.877109
+    ]
+   },
+   "properties": {
+    "OBJECTID": 66,
+    "NAME": "Omana Beach",
+    "NORTH": 6478686,
+    "EAST": 2691356,
+    "LAT": -36.877109,
+    "LONG_": 175.029808,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.043834,
+     -36.880632
+    ]
+   },
+   "properties": {
+    "OBJECTID": 67,
+    "NAME": "Maraetai (Ohinerangi eastern end)",
+    "NORTH": 6478266,
+    "EAST": 2692597,
+    "LAT": -36.880632,
+    "LONG_": 175.043834,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.056638,
+     -36.88413
+    ]
+   },
+   "properties": {
+    "OBJECTID": 68,
+    "NAME": "Magazine Bay",
+    "NORTH": 6477851,
+    "EAST": 2693729,
+    "LAT": -36.88413,
+    "LONG_": 175.056638,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.068723,
+     -36.903893
+    ]
+   },
+   "properties": {
+    "OBJECTID": 69,
+    "NAME": "Umupuia Bay",
+    "NORTH": 6475633,
+    "EAST": 2694754,
+    "LAT": -36.903893,
+    "LONG_": 175.068723,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.156053,
+     -36.950331
+    ]
+   },
+   "properties": {
+    "OBJECTID": 70,
+    "NAME": "Kawakawa",
+    "NORTH": 6470293,
+    "EAST": 2702408,
+    "LAT": -36.950331,
+    "LONG_": 175.156053,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.245338,
+     -36.957726
+    ]
+   },
+   "properties": {
+    "OBJECTID": 71,
+    "NAME": "Orere Point",
+    "NORTH": 6469273,
+    "EAST": 2710337,
+    "LAT": -36.957726,
+    "LONG_": 175.245338,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.715188,
+     -36.567003
+    ]
+   },
+   "properties": {
+    "OBJECTID": 72,
+    "NAME": "Matingarahi Beach",
+    "NORTH": 6513700,
+    "EAST": 2664000,
+    "LAT": -36.567003,
+    "LONG_": 174.715188,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.254798,
+     -36.974306
+    ]
+   },
+   "properties": {
+    "OBJECTID": 73,
+    "NAME": "Tapapakanga Regional Park (Derry)",
+    "NORTH": 6467412,
+    "EAST": 2711132,
+    "LAT": -36.974306,
+    "LONG_": 175.254798,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.292711,
+     -37.034662
+    ]
+   },
+   "properties": {
+    "OBJECTID": 74,
+    "NAME": "Waharau Beach",
+    "NORTH": 6460629,
+    "EAST": 2714332,
+    "LAT": -37.034662,
+    "LONG_": 175.292711,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.296321,
+     -37.073645
+    ]
+   },
+   "properties": {
+    "OBJECTID": 75,
+    "NAME": "Wharekawa",
+    "NORTH": 6456296,
+    "EAST": 2714540,
+    "LAT": -37.073645,
+    "LONG_": 175.296321,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.299539,
+     -37.101566
+    ]
+   },
+   "properties": {
+    "OBJECTID": 76,
+    "NAME": "Kaiaua Beach",
+    "NORTH": 6453191,
+    "EAST": 2714745,
+    "LAT": -37.101566,
+    "LONG_": 175.299539,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.30207,
+     -37.140094
+    ]
+   },
+   "properties": {
+    "OBJECTID": 77,
+    "NAME": "Taramaire Wildlife researve",
+    "NORTH": 6448911,
+    "EAST": 2714858,
+    "LAT": -37.140094,
+    "LONG_": 175.30207,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.319724,
+     -37.182784
+    ]
+   },
+   "properties": {
+    "OBJECTID": 78,
+    "NAME": "Miranda at Bird Santuary",
+    "NORTH": 6444134,
+    "EAST": 2716301,
+    "LAT": -37.182784,
+    "LONG_": 175.319724,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.481801,
+     -36.748828
+    ]
+   },
+   "properties": {
+    "OBJECTID": 79,
+    "NAME": "McGregor Bay",
+    "NORTH": 6491881,
+    "EAST": 2732040,
+    "LAT": -36.748828,
+    "LONG_": 175.481801,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.477009,
+     -36.74634
+    ]
+   },
+   "properties": {
+    "OBJECTID": 80,
+    "NAME": "Long Bay",
+    "NORTH": 6492169,
+    "EAST": 2731620,
+    "LAT": -36.74634,
+    "LONG_": 175.477009,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.470055,
+     -36.732858
+    ]
+   },
+   "properties": {
+    "OBJECTID": 81,
+    "NAME": "Oamaru",
+    "NORTH": 6493682,
+    "EAST": 2731041,
+    "LAT": -36.732858,
+    "LONG_": 175.470055,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.464679,
+     -36.730248
+    ]
+   },
+   "properties": {
+    "OBJECTID": 82,
+    "NAME": "Koputauaki",
+    "NORTH": 6493985,
+    "EAST": 2730569,
+    "LAT": -36.730248,
+    "LONG_": 175.464679,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.430251,
+     -36.701701
+    ]
+   },
+   "properties": {
+    "OBJECTID": 83,
+    "NAME": "Papa aroha",
+    "NORTH": 6497237,
+    "EAST": 2727582,
+    "LAT": -36.701701,
+    "LONG_": 175.430251,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.438334,
+     -36.609042
+    ]
+   },
+   "properties": {
+    "OBJECTID": 84,
+    "NAME": "Otautu",
+    "NORTH": 6507496,
+    "EAST": 2728588,
+    "LAT": -36.609042,
+    "LONG_": 175.438334,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.41886,
+     -36.591409
+    ]
+   },
+   "properties": {
+    "OBJECTID": 85,
+    "NAME": "Waiaro",
+    "NORTH": 6509500,
+    "EAST": 2726900,
+    "LAT": -36.591409,
+    "LONG_": 175.41886,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.407507,
+     -36.586251
+    ]
+   },
+   "properties": {
+    "OBJECTID": 86,
+    "NAME": "Urarima",
+    "NORTH": 6510100,
+    "EAST": 2725900,
+    "LAT": -36.586251,
+    "LONG_": 175.407507,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.360194,
+     -36.560402
+    ]
+   },
+   "properties": {
+    "OBJECTID": 87,
+    "NAME": "Onogohi Stream",
+    "NORTH": 6513082,
+    "EAST": 2721744,
+    "LAT": -36.560402,
+    "LONG_": 175.360194,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.340103,
+     -36.542752
+    ]
+   },
+   "properties": {
+    "OBJECTID": 88,
+    "NAME": "Darkie Stream to Waitaitai",
+    "NORTH": 6515088,
+    "EAST": 2719998,
+    "LAT": -36.542752,
+    "LONG_": 175.340103,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.336083,
+     -36.539728
+    ]
+   },
+   "properties": {
+    "OBJECTID": 89,
+    "NAME": "1km south Fantail Bay",
+    "NORTH": 6515433,
+    "EAST": 2719647,
+    "LAT": -36.539728,
+    "LONG_": 175.336083,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.327645,
+     -36.524593
+    ]
+   },
+   "properties": {
+    "OBJECTID": 90,
+    "NAME": "Fantail Bay",
+    "NORTH": 6517132,
+    "EAST": 2718936,
+    "LAT": -36.524593,
+    "LONG_": 175.327645,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.329926,
+     -36.510717
+    ]
+   },
+   "properties": {
+    "OBJECTID": 91,
+    "NAME": "Goat Bay",
+    "NORTH": 6518666,
+    "EAST": 2719181,
+    "LAT": -36.510717,
+    "LONG_": 175.329926,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.338949,
+     -36.484283
+    ]
+   },
+   "properties": {
+    "OBJECTID": 92,
+    "NAME": "Port Jackson (West)",
+    "NORTH": 6521577,
+    "EAST": 2720067,
+    "LAT": -36.484283,
+    "LONG_": 175.338949,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.347,
+     -36.480297
+    ]
+   },
+   "properties": {
+    "OBJECTID": 93,
+    "NAME": "Port Jackson (East)",
+    "NORTH": 6522000,
+    "EAST": 2720800,
+    "LAT": -36.480297,
+    "LONG_": 175.347,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.39055,
+     -36.476152
+    ]
+   },
+   "properties": {
+    "OBJECTID": 94,
+    "NAME": "Fletcher Bay",
+    "NORTH": 6522355,
+    "EAST": 2724714,
+    "LAT": -36.476152,
+    "LONG_": 175.39055,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.761933,
+     -37.886259
+    ]
+   },
+   "properties": {
+    "OBJECTID": 95,
+    "NAME": "Matata",
+    "NORTH": 6361763,
+    "EAST": 2841022,
+    "LAT": -37.886259,
+    "LONG_": 176.761933,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.035803,
+     -37.963359
+    ]
+   },
+   "properties": {
+    "OBJECTID": 96,
+    "NAME": "Ohope",
+    "NORTH": 6352169,
+    "EAST": 2864706,
+    "LAT": -37.963359,
+    "LONG_": 177.035803,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.182746,
+     -37.989337
+    ]
+   },
+   "properties": {
+    "OBJECTID": 97,
+    "NAME": "Ohiwa",
+    "NORTH": 6348699,
+    "EAST": 2877471,
+    "LAT": -37.989337,
+    "LONG_": 177.182746,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.236035,
+     -37.98954
+    ]
+   },
+   "properties": {
+    "OBJECTID": 98,
+    "NAME": "Waiotahi Beach",
+    "NORTH": 6348262,
+    "EAST": 2882118,
+    "LAT": -37.98954,
+    "LONG_": 177.236035,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.312505,
+     -37.988541
+    ]
+   },
+   "properties": {
+    "OBJECTID": 99,
+    "NAME": "Hikuwai Beach",
+    "NORTH": 6348054,
+    "EAST": 2888833,
+    "LAT": -37.988541,
+    "LONG_": 177.312505,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.421882,
+     -37.974211
+    ]
+   },
+   "properties": {
+    "OBJECTID": 100,
+    "NAME": "Opape",
+    "NORTH": 6349177,
+    "EAST": 2898508,
+    "LAT": -37.974211,
+    "LONG_": 177.421882,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.468101,
+     -37.955474
+    ]
+   },
+   "properties": {
+    "OBJECTID": 101,
+    "NAME": "Torere (Te one)",
+    "NORTH": 6351054,
+    "EAST": 2902667,
+    "LAT": -37.955474,
+    "LONG_": 177.468101,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.528736,
+     -37.919474
+    ]
+   },
+   "properties": {
+    "OBJECTID": 102,
+    "NAME": "Hawai Bay",
+    "NORTH": 6354779,
+    "EAST": 2908190,
+    "LAT": -37.919474,
+    "LONG_": 177.528736,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.579847,
+     -37.869131
+    ]
+   },
+   "properties": {
+    "OBJECTID": 103,
+    "NAME": "Houpoto",
+    "NORTH": 6360133,
+    "EAST": 2912962,
+    "LAT": -37.869131,
+    "LONG_": 177.579847,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.644451,
+     -37.808018
+    ]
+   },
+   "properties": {
+    "OBJECTID": 104,
+    "NAME": "Otuwhare",
+    "NORTH": 6366617,
+    "EAST": 2918988,
+    "LAT": -37.808018,
+    "LONG_": 177.644451,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.683267,
+     -37.755651
+    ]
+   },
+   "properties": {
+    "OBJECTID": 105,
+    "NAME": "Hariki beach",
+    "NORTH": 6372441,
+    "EAST": 2922732,
+    "LAT": -37.755651,
+    "LONG_": 177.683267,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.694407,
+     -37.726945
+    ]
+   },
+   "properties": {
+    "OBJECTID": 106,
+    "NAME": "Maraetai Bay ( School house bay)",
+    "NORTH": 6375590,
+    "EAST": 2923777,
+    "LAT": -37.726945,
+    "LONG_": 177.694407,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.69462,
+     -37.725172
+    ]
+   },
+   "properties": {
+    "OBJECTID": 107,
+    "NAME": "Pakaranui Stream (Wharekura)",
+    "NORTH": 6375572,
+    "EAST": 2923878,
+    "LAT": -37.725172,
+    "LONG_": 177.69462,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.872758,
+     -37.647033
+    ]
+   },
+   "properties": {
+    "OBJECTID": 108,
+    "NAME": "Papatea",
+    "NORTH": 6383402,
+    "EAST": 2940029,
+    "LAT": -37.647033,
+    "LONG_": 177.872758,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.883411,
+     -37.638551
+    ]
+   },
+   "properties": {
+    "OBJECTID": 109,
+    "NAME": "Raukokore beach",
+    "NORTH": 6384487,
+    "EAST": 2941048,
+    "LAT": -37.638551,
+    "LONG_": 177.883411,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.944678,
+     -37.617076
+    ]
+   },
+   "properties": {
+    "OBJECTID": 110,
+    "NAME": "Oruati Beach",
+    "NORTH": 6386378,
+    "EAST": 2946549,
+    "LAT": -37.617076,
+    "LONG_": 177.944678,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.992908,
+     -37.571525
+    ]
+   },
+   "properties": {
+    "OBJECTID": 111,
+    "NAME": "Whangaparaoa Bay",
+    "NORTH": 6391193,
+    "EAST": 2951080,
+    "LAT": -37.571525,
+    "LONG_": 177.992908,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.299131,
+     -37.589199
+    ]
+   },
+   "properties": {
+    "OBJECTID": 112,
+    "NAME": "Hicks Bay",
+    "NORTH": 6387698,
+    "EAST": 2977978,
+    "LAT": -37.589199,
+    "LONG_": 178.299131,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.300678,
+     -37.590489
+    ]
+   },
+   "properties": {
+    "OBJECTID": 113,
+    "NAME": "One pota Bay",
+    "NORTH": 6387547,
+    "EAST": 2978106,
+    "LAT": -37.590489,
+    "LONG_": 178.300678,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.362038,
+     -37.628412
+    ]
+   },
+   "properties": {
+    "OBJECTID": 114,
+    "NAME": "Te Araroa",
+    "NORTH": 6383026,
+    "EAST": 2983268,
+    "LAT": -37.628412,
+    "LONG_": 178.362038,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.507648,
+     -37.661342
+    ]
+   },
+   "properties": {
+    "OBJECTID": 115,
+    "NAME": "Hautai Beach",
+    "NORTH": 6378607,
+    "EAST": 2995879,
+    "LAT": -37.661342,
+    "LONG_": 178.507648,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.544156,
+     -37.678578
+    ]
+   },
+   "properties": {
+    "OBJECTID": 116,
+    "NAME": "East Cape Bay",
+    "NORTH": 6376501,
+    "EAST": 2998978,
+    "LAT": -37.678578,
+    "LONG_": 178.544156,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.489204,
+     -37.768416
+    ]
+   },
+   "properties": {
+    "OBJECTID": 117,
+    "NAME": "Waiapu River",
+    "NORTH": 6366841,
+    "EAST": 2993535,
+    "LAT": -37.768416,
+    "LONG_": 178.489204,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.389917,
+     -37.915842
+    ]
+   },
+   "properties": {
+    "OBJECTID": 118,
+    "NAME": "Tuparoa Beach",
+    "NORTH": 6351029,
+    "EAST": 2983828,
+    "LAT": -37.915842,
+    "LONG_": 178.389917,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.335678,
+     -38.01636
+    ]
+   },
+   "properties": {
+    "OBJECTID": 119,
+    "NAME": "Waipiro Bay",
+    "NORTH": 6340172,
+    "EAST": 2978409,
+    "LAT": -38.01636,
+    "LONG_": 178.335678,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.317769,
+     -38.128439
+    ]
+   },
+   "properties": {
+    "OBJECTID": 120,
+    "NAME": "Tokomaru Bay",
+    "NORTH": 6327844,
+    "EAST": 2976108,
+    "LAT": -38.128439,
+    "LONG_": 178.317769,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.322957,
+     -38.312682
+    ]
+   },
+   "properties": {
+    "OBJECTID": 121,
+    "NAME": "Kaiaua Bay",
+    "NORTH": 6307399,
+    "EAST": 2975359,
+    "LAT": -38.312682,
+    "LONG_": 178.322957,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.306053,
+     -38.365187
+    ]
+   },
+   "properties": {
+    "OBJECTID": 122,
+    "NAME": "Tolaga Bay",
+    "NORTH": 6301667,
+    "EAST": 2973541,
+    "LAT": -38.365187,
+    "LONG_": 178.306053,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.145755,
+     -38.643657
+    ]
+   },
+   "properties": {
+    "OBJECTID": 123,
+    "NAME": "Tatapouri",
+    "NORTH": 6271612,
+    "EAST": 2957792,
+    "LAT": -38.643657,
+    "LONG_": 178.145755
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.083494,
+     -38.676321
+    ]
+   },
+   "properties": {
+    "OBJECTID": 124,
+    "NAME": "Wainui",
+    "NORTH": 6268493,
+    "EAST": 2952205,
+    "LAT": -38.676321,
+    "LONG_": 178.083494,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.005066,
+     -38.668636
+    ]
+   },
+   "properties": {
+    "OBJECTID": 125,
+    "NAME": "Gisborne - Midway SLSC",
+    "NORTH": 6269532,
+    "EAST": 2945408,
+    "LAT": -38.668636,
+    "LONG_": 178.005066,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.886325,
+     -39.015044
+    ]
+   },
+   "properties": {
+    "OBJECTID": 126,
+    "NAME": "Mahanga Beach",
+    "NORTH": 6231891,
+    "EAST": 2933031,
+    "LAT": -39.015044,
+    "LONG_": 177.886325,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.968157,
+     -39.098677
+    ]
+   },
+   "properties": {
+    "OBJECTID": 127,
+    "NAME": "Wainui Beach (Te Kaha)",
+    "NORTH": 6222231,
+    "EAST": 2939596,
+    "LAT": -39.098677,
+    "LONG_": 177.968157,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.867374,
+     -39.091901
+    ]
+   },
+   "properties": {
+    "OBJECTID": 128,
+    "NAME": "Mokotahi Beach",
+    "NORTH": 6223459,
+    "EAST": 2930930,
+    "LAT": -39.091901,
+    "LONG_": 177.867374,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.926775,
+     -39.08898
+    ]
+   },
+   "properties": {
+    "OBJECTID": 129,
+    "NAME": "Mahia",
+    "NORTH": 6223503,
+    "EAST": 2936080,
+    "LAT": -39.08898,
+    "LONG_": 177.926775,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.868904,
+     -39.073806
+    ]
+   },
+   "properties": {
+    "OBJECTID": 130,
+    "NAME": "Opoutama Beach",
+    "NORTH": 6225458,
+    "EAST": 2931171,
+    "LAT": -39.073806,
+    "LONG_": 177.868904,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.794171,
+     -39.065919
+    ]
+   },
+   "properties": {
+    "OBJECTID": 131,
+    "NAME": "Nuhaka River",
+    "NORTH": 6226680,
+    "EAST": 2924759,
+    "LAT": -39.065919,
+    "LONG_": 177.794171,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.617007,
+     -39.049819
+    ]
+   },
+   "properties": {
+    "OBJECTID": 132,
+    "NAME": "Whakaki Beach",
+    "NORTH": 6229073,
+    "EAST": 2909509,
+    "LAT": -39.049819,
+    "LONG_": 177.617007,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.401556,
+     -39.064671
+    ]
+   },
+   "properties": {
+    "OBJECTID": 133,
+    "NAME": "Whakamahi Beach",
+    "NORTH": 6228363,
+    "EAST": 2890800,
+    "LAT": -39.064671,
+    "LONG_": 177.401556,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.285385,
+     -39.093385
+    ]
+   },
+   "properties": {
+    "OBJECTID": 134,
+    "NAME": "Waihua Beach Road",
+    "NORTH": 6225861,
+    "EAST": 2880633,
+    "LAT": -39.093385,
+    "LONG_": 177.285385,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.183483,
+     -39.127142
+    ]
+   },
+   "properties": {
+    "OBJECTID": 135,
+    "NAME": "Mohaka River west beach",
+    "NORTH": 6222339,
+    "EAST": 2871624,
+    "LAT": -39.127142,
+    "LONG_": 177.183483,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.909533,
+     -39.352362
+    ]
+   },
+   "properties": {
+    "OBJECTID": 136,
+    "NAME": "Whirinaki North Beach",
+    "NORTH": 6198626,
+    "EAST": 2846894,
+    "LAT": -39.352362,
+    "LONG_": 176.909533,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.877083,
+     -39.417834
+    ]
+   },
+   "properties": {
+    "OBJECTID": 137,
+    "NAME": "Bayview",
+    "NORTH": 6191486,
+    "EAST": 2843784,
+    "LAT": -39.417834,
+    "LONG_": 176.877083,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.882794,
+     -39.475063
+    ]
+   },
+   "properties": {
+    "OBJECTID": 138,
+    "NAME": "Westshore",
+    "NORTH": 6185117,
+    "EAST": 2843999,
+    "LAT": -39.475063,
+    "LONG_": 176.882794,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.921446,
+     -39.484021
+    ]
+   },
+   "properties": {
+    "OBJECTID": 139,
+    "NAME": "Napier Beach",
+    "NORTH": 6183978,
+    "EAST": 2847278,
+    "LAT": -39.484021,
+    "LONG_": 176.921446,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.952666,
+     -39.608964
+    ]
+   },
+   "properties": {
+    "OBJECTID": 140,
+    "NAME": "Haumoana Beach",
+    "NORTH": 6170001,
+    "EAST": 2849347,
+    "LAT": -39.608964,
+    "LONG_": 176.952666,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.982441,
+     -39.632911
+    ]
+   },
+   "properties": {
+    "OBJECTID": 141,
+    "NAME": "Te Awanga",
+    "NORTH": 6167231,
+    "EAST": 2851783,
+    "LAT": -39.632911,
+    "LONG_": 176.982441,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.999818,
+     -39.63881
+    ]
+   },
+   "properties": {
+    "OBJECTID": 142,
+    "NAME": "Clifton",
+    "NORTH": 6166510,
+    "EAST": 2853244,
+    "LAT": -39.63881,
+    "LONG_": 176.999818,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.011325,
+     -39.742329
+    ]
+   },
+   "properties": {
+    "OBJECTID": 143,
+    "NAME": "Ocean Beach",
+    "NORTH": 6154983,
+    "EAST": 2853714,
+    "LAT": -39.742329,
+    "LONG_": 177.011325,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.996415,
+     -39.820906
+    ]
+   },
+   "properties": {
+    "OBJECTID": 144,
+    "NAME": "Waimarama Beach",
+    "NORTH": 6146324,
+    "EAST": 2852046,
+    "LAT": -39.820906,
+    "LONG_": 176.996415,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.867016,
+     -39.467717
+    ]
+   },
+   "properties": {
+    "OBJECTID": 145,
+    "NAME": "Mangahume Steam",
+    "NORTH": 6192909,
+    "EAST": 2584651,
+    "LAT": -39.467717,
+    "LONG_": 173.867016,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.846669,
+     -39.450389
+    ]
+   },
+   "properties": {
+    "OBJECTID": 146,
+    "NAME": "Opunake North (Middleton Bay)",
+    "NORTH": 6194656,
+    "EAST": 2582900,
+    "LAT": -39.450389,
+    "LONG_": 173.846669,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.856931,
+     -39.458059
+    ]
+   },
+   "properties": {
+    "OBJECTID": 147,
+    "NAME": "Opunake",
+    "NORTH": 6193900,
+    "EAST": 2583794,
+    "LAT": -39.458059,
+    "LONG_": 173.856931,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.781887,
+     -39.395477
+    ]
+   },
+   "properties": {
+    "OBJECTID": 148,
+    "NAME": "Kina Road",
+    "NORTH": 6201000,
+    "EAST": 2577400,
+    "LAT": -39.395477,
+    "LONG_": 173.781887,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.772334,
+     -39.373026
+    ]
+   },
+   "properties": {
+    "OBJECTID": 149,
+    "NAME": "Manihi Road",
+    "NORTH": 6203500,
+    "EAST": 2576600,
+    "LAT": -39.373026,
+    "LONG_": 173.772334,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.757636,
+     -39.306472
+    ]
+   },
+   "properties": {
+    "OBJECTID": 150,
+    "NAME": "Tipoka Road",
+    "NORTH": 6210900,
+    "EAST": 2575400,
+    "LAT": -39.306472,
+    "LONG_": 173.757636,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.757207,
+     -39.269543
+    ]
+   },
+   "properties": {
+    "OBJECTID": 151,
+    "NAME": "Pungarehu - Coast Road",
+    "NORTH": 6215000,
+    "EAST": 2575400,
+    "LAT": -39.269543,
+    "LONG_": 173.757207,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.795673,
+     -39.192699
+    ]
+   },
+   "properties": {
+    "OBJECTID": 152,
+    "NAME": "Paora Road",
+    "NORTH": 6223500,
+    "EAST": 2578800,
+    "LAT": -39.192699,
+    "LONG_": 173.795673,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.86912,
+     -39.144391
+    ]
+   },
+   "properties": {
+    "OBJECTID": 153,
+    "NAME": "Leith Road",
+    "NORTH": 6228800,
+    "EAST": 2585200,
+    "LAT": -39.144391,
+    "LONG_": 173.86912,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.896746,
+     -39.134257
+    ]
+   },
+   "properties": {
+    "OBJECTID": 154,
+    "NAME": "Greenwood, Pitone Road",
+    "NORTH": 6229900,
+    "EAST": 2587600,
+    "LAT": -39.134257,
+    "LONG_": 173.896746,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.924313,
+     -39.120514
+    ]
+   },
+   "properties": {
+    "OBJECTID": 155,
+    "NAME": "Weld Road",
+    "NORTH": 6231400,
+    "EAST": 2590000,
+    "LAT": -39.120514,
+    "LONG_": 173.924313,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.947401,
+     -39.117613
+    ]
+   },
+   "properties": {
+    "OBJECTID": 156,
+    "NAME": "Oakura",
+    "NORTH": 6231700,
+    "EAST": 2592000,
+    "LAT": -39.117613,
+    "LONG_": 173.947401,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.018107,
+     -39.053014
+    ]
+   },
+   "properties": {
+    "OBJECTID": 157,
+    "NAME": "Back Beach , Herekawe Stream",
+    "NORTH": 6236800,
+    "EAST": 2598100,
+    "LAT": -39.053014,
+    "LONG_": 174.018107,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.096556,
+     -39.045949
+    ]
+   },
+   "properties": {
+    "OBJECTID": 158,
+    "NAME": "Fitzroy Beach",
+    "NORTH": 6239500,
+    "EAST": 2605000,
+    "LAT": -39.045949,
+    "LONG_": 174.096556,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.148102,
+     -39.020196
+    ]
+   },
+   "properties": {
+    "OBJECTID": 159,
+    "NAME": "Bell Block",
+    "NORTH": 6242300,
+    "EAST": 2609500,
+    "LAT": -39.020196,
+    "LONG_": 174.148102,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.220321,
+     -38.990588
+    ]
+   },
+   "properties": {
+    "OBJECTID": 160,
+    "NAME": "Waitara (West)",
+    "NORTH": 6245500,
+    "EAST": 2615800,
+    "LAT": -38.990588,
+    "LONG_": 174.220321,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.390004,
+     -38.989482
+    ]
+   },
+   "properties": {
+    "OBJECTID": 161,
+    "NAME": "Urenui Beach (River)",
+    "NORTH": 6245400,
+    "EAST": 2630500,
+    "LAT": -38.989482,
+    "LONG_": 174.390004,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.61695,
+     -38.678242
+    ]
+   },
+   "properties": {
+    "OBJECTID": 162,
+    "NAME": "Mokau",
+    "NORTH": 6279600,
+    "EAST": 2650800,
+    "LAT": -38.678242,
+    "LONG_": 174.61695,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.639827,
+     -38.475667
+    ]
+   },
+   "properties": {
+    "OBJECTID": 163,
+    "NAME": "Waikawau Beach",
+    "NORTH": 6302043,
+    "EAST": 2653215,
+    "LAT": -38.475667,
+    "LONG_": 174.639827,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.709931,
+     -38.322173
+    ]
+   },
+   "properties": {
+    "OBJECTID": 164,
+    "NAME": "Kiritehere Beach",
+    "NORTH": 6318958,
+    "EAST": 2659666,
+    "LAT": -38.322173,
+    "LONG_": 174.709931,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.714432,
+     -38.303701
+    ]
+   },
+   "properties": {
+    "OBJECTID": 165,
+    "NAME": "Marokopa",
+    "NORTH": 6321000,
+    "EAST": 2660100,
+    "LAT": -38.303701,
+    "LONG_": 174.714432,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.780337,
+     -38.067443
+    ]
+   },
+   "properties": {
+    "OBJECTID": 166,
+    "NAME": "Te Puia Springs (Kawhia)",
+    "NORTH": 6347100,
+    "EAST": 2666400,
+    "LAT": -38.067443,
+    "LONG_": 174.780337,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.816438,
+     -38.010074
+    ]
+   },
+   "properties": {
+    "OBJECTID": 167,
+    "NAME": "Maurutea Beach (Aotea)",
+    "NORTH": 6353400,
+    "EAST": 2669700,
+    "LAT": -38.010074,
+    "LONG_": 174.816438,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.676745,
+     -40.50296
+    ]
+   },
+   "properties": {
+    "OBJECTID": 168,
+    "NAME": "Wharariki Beach",
+    "NORTH": 6078300,
+    "EAST": 2482600,
+    "LAT": -40.50296,
+    "LONG_": 172.676745,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.725085,
+     -40.535579
+    ]
+   },
+   "properties": {
+    "OBJECTID": 169,
+    "NAME": "1km South Port Puponga",
+    "NORTH": 6074691,
+    "EAST": 2486709,
+    "LAT": -40.535579,
+    "LONG_": 172.725085,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.717043,
+     -40.505152
+    ]
+   },
+   "properties": {
+    "OBJECTID": 170,
+    "NAME": "Taupata Beach South",
+    "NORTH": 6078068,
+    "EAST": 2486017,
+    "LAT": -40.505152,
+    "LONG_": 172.717043,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.692859,
+     -40.57692
+    ]
+   },
+   "properties": {
+    "OBJECTID": 171,
+    "NAME": "Onetaua Stream South",
+    "NORTH": 6070091,
+    "EAST": 2483994,
+    "LAT": -40.57692,
+    "LONG_": 172.692859,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.690724,
+     -40.59468
+    ]
+   },
+   "properties": {
+    "OBJECTID": 172,
+    "NAME": "Pakawau",
+    "NORTH": 6068118,
+    "EAST": 2483820,
+    "LAT": -40.59468,
+    "LONG_": 172.690724,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.680361,
+     -40.62587
+    ]
+   },
+   "properties": {
+    "OBJECTID": 173,
+    "NAME": "Waikato spit",
+    "NORTH": 6064651,
+    "EAST": 2482955,
+    "LAT": -40.62587,
+    "LONG_": 172.680361,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.686682,
+     -40.679931
+    ]
+   },
+   "properties": {
+    "OBJECTID": 174,
+    "NAME": "Collingwood Beach Road",
+    "NORTH": 6058649,
+    "EAST": 2483511,
+    "LAT": -40.679931,
+    "LONG_": 172.686682,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.6949,
+     -40.727783
+    ]
+   },
+   "properties": {
+    "OBJECTID": 175,
+    "NAME": "Parapara (Kings Esplanade)",
+    "NORTH": 6053337,
+    "EAST": 2484224,
+    "LAT": -40.727783,
+    "LONG_": 172.6949,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.702355,
+     -40.73352
+    ]
+   },
+   "properties": {
+    "OBJECTID": 176,
+    "NAME": "Tukurua",
+    "NORTH": 6052702,
+    "EAST": 2484856,
+    "LAT": -40.73352,
+    "LONG_": 172.702355,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.684463,
+     -40.745017
+    ]
+   },
+   "properties": {
+    "OBJECTID": 177,
+    "NAME": "Onekaha Inlet",
+    "NORTH": 6051420,
+    "EAST": 2485549,
+    "LAT": -40.745017,
+    "LONG_": 172.684463,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.761562,
+     -40.787493
+    ]
+   },
+   "properties": {
+    "OBJECTID": 178,
+    "NAME": "Patons Rock Road",
+    "NORTH": 6046723,
+    "EAST": 2489874,
+    "LAT": -40.787493,
+    "LONG_": 172.761562,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.772698,
+     -40.794602
+    ]
+   },
+   "properties": {
+    "OBJECTID": 179,
+    "NAME": "Onahau Road",
+    "NORTH": 6045936,
+    "EAST": 2490816,
+    "LAT": -40.794602,
+    "LONG_": 172.772698,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.785041,
+     -40.798992
+    ]
+   },
+   "properties": {
+    "OBJECTID": 180,
+    "NAME": "Fenwick Road",
+    "NORTH": 6045451,
+    "EAST": 2491859,
+    "LAT": -40.798992,
+    "LONG_": 172.785041,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.839939,
+     -40.833342
+    ]
+   },
+   "properties": {
+    "OBJECTID": 181,
+    "NAME": "Rotatai Nees road",
+    "NORTH": 6041646,
+    "EAST": 2496499,
+    "LAT": -40.833342,
+    "LONG_": 172.839939,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.862346,
+     -40.832525
+    ]
+   },
+   "properties": {
+    "OBJECTID": 182,
+    "NAME": "Pohara Beach (Golf Links Road)",
+    "NORTH": 6041740,
+    "EAST": 2498389,
+    "LAT": -40.832525,
+    "LONG_": 172.862346,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.875551,
+     -40.833449
+    ]
+   },
+   "properties": {
+    "OBJECTID": 183,
+    "NAME": "Pohara Beach @ Selwyn Road",
+    "NORTH": 6041639,
+    "EAST": 2499503,
+    "LAT": -40.833449,
+    "LONG_": 172.875551,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.906093,
+     -40.822996
+    ]
+   },
+   "properties": {
+    "OBJECTID": 184,
+    "NAME": "Liger Bay",
+    "NORTH": 6042803,
+    "EAST": 2502078,
+    "LAT": -40.822996,
+    "LONG_": 172.906093,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.915626,
+     -40.810711
+    ]
+   },
+   "properties": {
+    "OBJECTID": 185,
+    "NAME": "Tata Bay",
+    "NORTH": 6044168,
+    "EAST": 2502881,
+    "LAT": -40.810711,
+    "LONG_": 172.915626,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.937264,
+     -40.812832
+    ]
+   },
+   "properties": {
+    "OBJECTID": 186,
+    "NAME": "Burial Point Beach",
+    "NORTH": 6043934,
+    "EAST": 2504707,
+    "LAT": -40.812832,
+    "LONG_": 172.937264,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.95327,
+     -40.803483
+    ]
+   },
+   "properties": {
+    "OBJECTID": 187,
+    "NAME": "Takapou Beach (East)",
+    "NORTH": 6044973,
+    "EAST": 2506057,
+    "LAT": -40.803483,
+    "LONG_": 172.95327,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.953056,
+     -40.804185
+    ]
+   },
+   "properties": {
+    "OBJECTID": 188,
+    "NAME": "Takapou Spit Beach (West)",
+    "NORTH": 6044895,
+    "EAST": 2506039,
+    "LAT": -40.804185,
+    "LONG_": 172.953056,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.004928,
+     -40.83127
+    ]
+   },
+   "properties": {
+    "OBJECTID": 189,
+    "NAME": "Totaranui Beach",
+    "NORTH": 6041888,
+    "EAST": 2510416,
+    "LAT": -40.83127,
+    "LONG_": 173.004928,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.004933,
+     -41.004196
+    ]
+   },
+   "properties": {
+    "OBJECTID": 190,
+    "NAME": "Marahau Spit Beach",
+    "NORTH": 6022684,
+    "EAST": 2510800,
+    "LAT": -41.004196,
+    "LONG_": 173.004933,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach + sand ri",
+    "DESC2": "Beach + sand ridges"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.007703,
+     -41.009977
+    ]
+   },
+   "properties": {
+    "OBJECTID": 191,
+    "NAME": "Otuwhero Spit Beach",
+    "NORTH": 6022042,
+    "EAST": 2510648,
+    "LAT": -41.009977,
+    "LONG_": 173.007703,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.019217,
+     -41.035314
+    ]
+   },
+   "properties": {
+    "OBJECTID": 192,
+    "NAME": "Kaiteriteri",
+    "NORTH": 6019228,
+    "EAST": 2511616,
+    "LAT": -41.035314,
+    "LONG_": 173.019217,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.018838,
+     -41.042329
+    ]
+   },
+   "properties": {
+    "OBJECTID": 193,
+    "NAME": "Little Kaiteriteri Beach",
+    "NORTH": 6018449,
+    "EAST": 2511584,
+    "LAT": -41.042329,
+    "LONG_": 173.018838,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.014273,
+     -41.048174
+    ]
+   },
+   "properties": {
+    "OBJECTID": 194,
+    "NAME": "Stephens Bay",
+    "NORTH": 6017500,
+    "EAST": 2511531,
+    "LAT": -41.048174,
+    "LONG_": 173.014273,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.014213,
+     -41.049317
+    ]
+   },
+   "properties": {
+    "OBJECTID": 195,
+    "NAME": "Tapu Bay",
+    "NORTH": 6017673,
+    "EAST": 2511195,
+    "LAT": -41.049317,
+    "LONG_": 173.014213,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.01972,
+     -41.047191
+    ]
+   },
+   "properties": {
+    "OBJECTID": 196,
+    "NAME": "Dummys Bay",
+    "NORTH": 6017909,
+    "EAST": 2511658,
+    "LAT": -41.047191,
+    "LONG_": 173.01972,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.005055,
+     -41.054289
+    ]
+   },
+   "properties": {
+    "OBJECTID": 197,
+    "NAME": "Tapu Bay + 1.5 Km South",
+    "NORTH": 6017121,
+    "EAST": 2510425,
+    "LAT": -41.054289,
+    "LONG_": 173.005055,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.001094,
+     -41.06016
+    ]
+   },
+   "properties": {
+    "OBJECTID": 198,
+    "NAME": "Memorial Cain",
+    "NORTH": 6016469,
+    "EAST": 2510092,
+    "LAT": -41.06016,
+    "LONG_": 173.001094,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.031508,
+     -41.102306
+    ]
+   },
+   "properties": {
+    "OBJECTID": 199,
+    "NAME": "Motueka Spit",
+    "NORTH": 6011788,
+    "EAST": 2512647,
+    "LAT": -41.102306,
+    "LONG_": 173.031508,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Tidal sand flat",
+    "DESC2": "Tidal sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.047623,
+     -41.166872
+    ]
+   },
+   "properties": {
+    "OBJECTID": 200,
+    "NAME": "Kina Beach",
+    "NORTH": 6004617,
+    "EAST": 2513997,
+    "LAT": -41.166872,
+    "LONG_": 173.047623
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.066433,
+     -41.186097
+    ]
+   },
+   "properties": {
+    "OBJECTID": 201,
+    "NAME": "Kina Beach Motor Camp",
+    "NORTH": 6002481,
+    "EAST": 2515574,
+    "LAT": -41.186097,
+    "LONG_": 173.066433,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.084737,
+     -41.211622
+    ]
+   },
+   "properties": {
+    "OBJECTID": 202,
+    "NAME": "Moutere Bluff",
+    "NORTH": 5999645,
+    "EAST": 2517107,
+    "LAT": -41.211622,
+    "LONG_": 173.084737,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.156276,
+     -41.265747
+    ]
+   },
+   "properties": {
+    "OBJECTID": 203,
+    "NAME": "Rabbit Island",
+    "NORTH": 5993626,
+    "EAST": 2523096,
+    "LAT": -41.265747,
+    "LONG_": 173.156276,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Reflective + LL",
+    "DESC2": "Reflective + LLT"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.090339,
+     -41.237065
+    ]
+   },
+   "properties": {
+    "OBJECTID": 204,
+    "NAME": "Ruby Bay at Tait Street",
+    "NORTH": 5996819,
+    "EAST": 2517574,
+    "LAT": -41.237065,
+    "LONG_": 173.090339,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.417963,
+     -41.157846
+    ]
+   },
+   "properties": {
+    "OBJECTID": 205,
+    "NAME": "Cable Bay",
+    "NORTH": 6005537,
+    "EAST": 2545081,
+    "LAT": -41.157846,
+    "LONG_": 173.417963,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.361924,
+     -41.185247
+    ]
+   },
+   "properties": {
+    "OBJECTID": 206,
+    "NAME": "Glenduan Beach",
+    "NORTH": 6002515,
+    "EAST": 2540365,
+    "LAT": -41.185247,
+    "LONG_": 173.361924,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.965229,
+     -41.203712
+    ]
+   },
+   "properties": {
+    "OBJECTID": 207,
+    "NAME": "Boulder Bank",
+    "NORTH": 6000426,
+    "EAST": 2537084,
+    "LAT": -41.203712,
+    "LONG_": 172.965229,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.250521,
+     -41.279217
+    ]
+   },
+   "properties": {
+    "OBJECTID": 208,
+    "NAME": "Tahunanui Beach",
+    "NORTH": 5992112,
+    "EAST": 2530989,
+    "LAT": -41.279217,
+    "LONG_": 173.250521,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Reflective + LL",
+    "DESC2": "Reflective + LLT"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.046471,
+     -41.397709
+    ]
+   },
+   "properties": {
+    "OBJECTID": 209,
+    "NAME": "Rarangi  Reserve",
+    "NORTH": 5978459,
+    "EAST": 2597510,
+    "LAT": -41.397709,
+    "LONG_": 174.046471,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.036468,
+     -41.41861
+    ]
+   },
+   "properties": {
+    "OBJECTID": 210,
+    "NAME": "Rarangi",
+    "NORTH": 5976148,
+    "EAST": 2596646,
+    "LAT": -41.41861,
+    "LONG_": 174.036468,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.159769,
+     -41.632949
+    ]
+   },
+   "properties": {
+    "OBJECTID": 211,
+    "NAME": "Cliford Bay",
+    "NORTH": 5952216,
+    "EAST": 2606636,
+    "LAT": -41.632949,
+    "LONG_": 174.159769,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.158434,
+     -41.664614
+    ]
+   },
+   "properties": {
+    "OBJECTID": 212,
+    "NAME": "Cliford Bay",
+    "NORTH": 5948701,
+    "EAST": 2606478,
+    "LAT": -41.664614,
+    "LONG_": 174.158434,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.182766,
+     -41.711859
+    ]
+   },
+   "properties": {
+    "OBJECTID": 213,
+    "NAME": "Grasmere Saltworks",
+    "NORTH": 5943427,
+    "EAST": 2608433,
+    "LAT": -41.711859,
+    "LONG_": 174.182766,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.196795,
+     -41.721962
+    ]
+   },
+   "properties": {
+    "OBJECTID": 214,
+    "NAME": "Marfell Beach",
+    "NORTH": 5942289,
+    "EAST": 2609585,
+    "LAT": -41.721962,
+    "LONG_": 174.196795,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.210648,
+     -41.727482
+    ]
+   },
+   "properties": {
+    "OBJECTID": 215,
+    "NAME": "Marfell Beach Recreational Reserve",
+    "NORTH": 5941660,
+    "EAST": 2610729,
+    "LAT": -41.727482,
+    "LONG_": 174.210648,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.183644,
+     -41.844853
+    ]
+   },
+   "properties": {
+    "OBJECTID": 216,
+    "NAME": "Ward Beach",
+    "NORTH": 5928656,
+    "EAST": 2608305,
+    "LAT": -41.844853,
+    "LONG_": 174.183644,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.11233,
+     -41.908703
+    ]
+   },
+   "properties": {
+    "OBJECTID": 217,
+    "NAME": "Wharanui, Waima River (s)",
+    "NORTH": 5921643,
+    "EAST": 2602292,
+    "LAT": -41.908703,
+    "LONG_": 174.11233,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.096376,
+     -41.926088
+    ]
+   },
+   "properties": {
+    "OBJECTID": 218,
+    "NAME": "Wharanui stream",
+    "NORTH": 5919729,
+    "EAST": 2600944,
+    "LAT": -41.926088,
+    "LONG_": 174.096376,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.049914,
+     -41.968124
+    ]
+   },
+   "properties": {
+    "OBJECTID": 219,
+    "NAME": "Willawa point",
+    "NORTH": 5915108,
+    "EAST": 2597034,
+    "LAT": -41.968124,
+    "LONG_": 174.049914,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.02596,
+     -41.986084
+    ]
+   },
+   "properties": {
+    "OBJECTID": 220,
+    "NAME": "2km north of Kekerengu",
+    "NORTH": 5913137,
+    "EAST": 2595025,
+    "LAT": -41.986084,
+    "LONG_": 174.02596,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.011426,
+     -42.001256
+    ]
+   },
+   "properties": {
+    "OBJECTID": 221,
+    "NAME": "Kekerengu (n)",
+    "NORTH": 5911466,
+    "EAST": 2593801,
+    "LAT": -42.001256,
+    "LONG_": 174.011426,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.006563,
+     -42.009141
+    ]
+   },
+   "properties": {
+    "OBJECTID": 222,
+    "NAME": "Kekerengu (s)",
+    "NORTH": 5910595,
+    "EAST": 2593388,
+    "LAT": -42.009141,
+    "LONG_": 174.006563,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.939367,
+     -42.086448
+    ]
+   },
+   "properties": {
+    "OBJECTID": 223,
+    "NAME": "Parikawa airstrip",
+    "NORTH": 5902071,
+    "EAST": 2587729,
+    "LAT": -42.086448,
+    "LONG_": 173.939367,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.925663,
+     -42.11951
+    ]
+   },
+   "properties": {
+    "OBJECTID": 224,
+    "NAME": "5km of clarence river",
+    "NORTH": 5898411,
+    "EAST": 2586556,
+    "LAT": -42.11951,
+    "LONG_": 173.925663,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.878402,
+     -42.199492
+    ]
+   },
+   "properties": {
+    "OBJECTID": 225,
+    "NAME": "Wainui/ clarence",
+    "NORTH": 5889568,
+    "EAST": 2582558,
+    "LAT": -42.199492,
+    "LONG_": 173.878402,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.860726,
+     -42.217783
+    ]
+   },
+   "properties": {
+    "OBJECTID": 226,
+    "NAME": "Okiwi Bay",
+    "NORTH": 5887551,
+    "EAST": 2581078,
+    "LAT": -42.217783,
+    "LONG_": 173.860726,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.801688,
+     -42.267927
+    ]
+   },
+   "properties": {
+    "OBJECTID": 227,
+    "NAME": "Rakautara",
+    "NORTH": 5882028,
+    "EAST": 2576152,
+    "LAT": -42.267927,
+    "LONG_": 173.801688,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.747711,
+     -42.300173
+    ]
+   },
+   "properties": {
+    "OBJECTID": 228,
+    "NAME": "Mangamaunu beach",
+    "NORTH": 5878486,
+    "EAST": 2571668,
+    "LAT": -42.300173,
+    "LONG_": 173.747711,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.891729,
+     -43.687753
+    ]
+   },
+   "properties": {
+    "OBJECTID": 229,
+    "NAME": "Pigeon Bay",
+    "NORTH": 5724590,
+    "EAST": 2501293,
+    "LAT": -43.687753,
+    "LONG_": 172.891729,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.99196,
+     -43.67405
+    ]
+   },
+   "properties": {
+    "OBJECTID": 230,
+    "NAME": "Little Akaroa",
+    "NORTH": 5726118,
+    "EAST": 2509375,
+    "LAT": -43.67405,
+    "LONG_": 172.99196,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.063487,
+     -43.695837
+    ]
+   },
+   "properties": {
+    "OBJECTID": 231,
+    "NAME": "Okains Bay",
+    "NORTH": 5723695,
+    "EAST": 2515142,
+    "LAT": -43.695837,
+    "LONG_": 173.063487,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.096641,
+     -43.741007
+    ]
+   },
+   "properties": {
+    "OBJECTID": 232,
+    "NAME": "Le Bons Bay",
+    "NORTH": 5718673,
+    "EAST": 2517809,
+    "LAT": -43.741007,
+    "LONG_": 173.096641,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.926529,
+     -43.751658
+    ]
+   },
+   "properties": {
+    "OBJECTID": 233,
+    "NAME": "Davauchelle",
+    "NORTH": 5717492,
+    "EAST": 2504105,
+    "LAT": -43.751658,
+    "LONG_": 172.926529,
+    "TYP_DESC": "tide dominated beaches",
+    "DESC_": "Beach sand flat",
+    "DESC2": "Beach sand flats"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.638425,
+     -43.829649
+    ]
+   },
+   "properties": {
+    "OBJECTID": 234,
+    "NAME": "Katiorete Spit",
+    "NORTH": 5708767,
+    "EAST": 2480936,
+    "LAT": -43.829649,
+    "LONG_": 172.638425,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.58869,
+     -44.14456
+    ]
+   },
+   "properties": {
+    "OBJECTID": 235,
+    "NAME": "Cold stream (Lower Beach Road)",
+    "NORTH": 5672891,
+    "EAST": 2397093,
+    "LAT": -44.14456,
+    "LONG_": 171.58869,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.256188,
+     -44.426739
+    ]
+   },
+   "properties": {
+    "OBJECTID": 236,
+    "NAME": "Scarborough Beach",
+    "NORTH": 5641042,
+    "EAST": 2371148,
+    "LAT": -44.426739,
+    "LONG_": 171.256188,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.19431,
+     -44.528927
+    ]
+   },
+   "properties": {
+    "OBJECTID": 237,
+    "NAME": "St Andrews Beach",
+    "NORTH": 5629585,
+    "EAST": 2366467,
+    "LAT": -44.528927,
+    "LONG_": 171.19431,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.171907,
+     -44.773893
+    ]
+   },
+   "properties": {
+    "OBJECTID": 238,
+    "NAME": "Waitaki North, Waihao Box",
+    "NORTH": 5602331,
+    "EAST": 2365281,
+    "LAT": -44.773893,
+    "LONG_": 171.171907,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.055281,
+     -45.041134
+    ]
+   },
+   "properties": {
+    "OBJECTID": 239,
+    "NAME": "Waitaki River South (Works Road)",
+    "NORTH": 5572432,
+    "EAST": 2356741,
+    "LAT": -45.041134,
+    "LONG_": 171.055281,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.934044,
+     -45.144006
+    ]
+   },
+   "properties": {
+    "OBJECTID": 240,
+    "NAME": "Kakanui Beach (Beach Road)",
+    "NORTH": 5560774,
+    "EAST": 2347473,
+    "LAT": -45.144006,
+    "LONG_": 170.934044,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.90063,
+     -45.185756
+    ]
+   },
+   "properties": {
+    "OBJECTID": 241,
+    "NAME": "Kakanui Beach",
+    "NORTH": 5556070,
+    "EAST": 2344962,
+    "LAT": -45.185756,
+    "LONG_": 170.90063,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.884856,
+     -45.211172
+    ]
+   },
+   "properties": {
+    "OBJECTID": 242,
+    "NAME": "All day Bay",
+    "NORTH": 5553215,
+    "EAST": 2343794,
+    "LAT": -45.211172,
+    "LONG_": 170.884856,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.865626,
+     -45.236326
+    ]
+   },
+   "properties": {
+    "OBJECTID": 243,
+    "NAME": "Te Hakapureirei",
+    "NORTH": 5550382,
+    "EAST": 2342355,
+    "LAT": -45.236326,
+    "LONG_": 170.865626,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.826536,
+     -45.345754
+    ]
+   },
+   "properties": {
+    "OBJECTID": 244,
+    "NAME": "Moeraki Beach",
+    "NORTH": 5538145,
+    "EAST": 2339602,
+    "LAT": -45.345754,
+    "LONG_": 170.826536,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.818845,
+     -45.423744
+    ]
+   },
+   "properties": {
+    "OBJECTID": 245,
+    "NAME": "Katiki Beach",
+    "NORTH": 5529464,
+    "EAST": 2339225,
+    "LAT": -45.423744,
+    "LONG_": 170.818845,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.67531,
+     -45.613453
+    ]
+   },
+   "properties": {
+    "OBJECTID": 246,
+    "NAME": "Waikouaiti Beach",
+    "NORTH": 5508084,
+    "EAST": 2328580,
+    "LAT": -45.613453,
+    "LONG_": 170.67531,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.660778,
+     -45.645425
+    ]
+   },
+   "properties": {
+    "OBJECTID": 247,
+    "NAME": "Karitane Beach",
+    "NORTH": 5504500,
+    "EAST": 2327546,
+    "LAT": -45.645425,
+    "LONG_": 170.660778,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.600638,
+     -45.711652
+    ]
+   },
+   "properties": {
+    "OBJECTID": 248,
+    "NAME": "Warrington Beach",
+    "NORTH": 5497009,
+    "EAST": 2323070,
+    "LAT": -45.711652,
+    "LONG_": 170.600638,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.540839,
+     -45.907132
+    ]
+   },
+   "properties": {
+    "OBJECTID": 249,
+    "NAME": "Tomahawk Bay",
+    "NORTH": 5475154,
+    "EAST": 2319053,
+    "LAT": -45.907132,
+    "LONG_": 170.540839,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.503619,
+     -45.909307
+    ]
+   },
+   "properties": {
+    "OBJECTID": 250,
+    "NAME": "St Kilda Beach, Football field",
+    "NORTH": 5474827,
+    "EAST": 2316173,
+    "LAT": -45.909307,
+    "LONG_": 170.503619,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.427164,
+     -45.927492
+    ]
+   },
+   "properties": {
+    "OBJECTID": 251,
+    "NAME": "Blackhead Beach, North End",
+    "NORTH": 5472627,
+    "EAST": 2310305,
+    "LAT": -45.927492,
+    "LONG_": 170.427164,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.322971,
+     -45.952112
+    ]
+   },
+   "properties": {
+    "OBJECTID": 252,
+    "NAME": "Brighton",
+    "NORTH": 5469638,
+    "EAST": 2302314,
+    "LAT": -45.952112,
+    "LONG_": 170.322971,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.246728,
+     -46.005245
+    ]
+   },
+   "properties": {
+    "OBJECTID": 253,
+    "NAME": "Reids Stream (Tairei Mouth Road)",
+    "NORTH": 5463543,
+    "EAST": 2296600,
+    "LAT": -46.005245,
+    "LONG_": 170.246728,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.198942,
+     -46.067657
+    ]
+   },
+   "properties": {
+    "OBJECTID": 254,
+    "NAME": "Tairei River Mouth South",
+    "NORTH": 5456486,
+    "EAST": 2293133,
+    "LAT": -46.067657,
+    "LONG_": 170.198942,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.946322,
+     -46.27065
+    ]
+   },
+   "properties": {
+    "OBJECTID": 255,
+    "NAME": "Johnstone Creek",
+    "NORTH": 5432000,
+    "EAST": 2274425,
+    "LAT": -46.27065,
+    "LONG_": 169.946322,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.85964,
+     -46.323633
+    ]
+   },
+   "properties": {
+    "OBJECTID": 256,
+    "NAME": "Summer Hill Beach, North Clutha mouth",
+    "NORTH": 5427116,
+    "EAST": 2267969,
+    "LAT": -46.323633,
+    "LONG_": 169.85964,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar be",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.78207,
+     -46.371354
+    ]
+   },
+   "properties": {
+    "OBJECTID": 257,
+    "NAME": "Molyneux Bay South end",
+    "NORTH": 5421587,
+    "EAST": 2262204,
+    "LAT": -46.371354,
+    "LONG_": 169.78207,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.782371,
+     -46.386926
+    ]
+   },
+   "properties": {
+    "OBJECTID": 258,
+    "NAME": "Kaka Point Beach",
+    "NORTH": 5419858,
+    "EAST": 2262294,
+    "LAT": -46.386926,
+    "LONG_": 169.782371,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.795471,
+     -46.419422
+    ]
+   },
+   "properties": {
+    "OBJECTID": 259,
+    "NAME": "Hays Gap",
+    "NORTH": 5416287,
+    "EAST": 2263440,
+    "LAT": -46.419422,
+    "LONG_": 169.795471,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.801863,
+     -46.445661
+    ]
+   },
+   "properties": {
+    "OBJECTID": 260,
+    "NAME": "Roaring Bay, Nugget Point",
+    "NORTH": 5413391,
+    "EAST": 2264043,
+    "LAT": -46.445661,
+    "LONG_": 169.801863,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.755679,
+     -46.469118
+    ]
+   },
+   "properties": {
+    "OBJECTID": 261,
+    "NAME": "Cannibal Bay",
+    "NORTH": 5410648,
+    "EAST": 2260598,
+    "LAT": -46.469118,
+    "LONG_": 169.755679,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.61199,
+     -46.544779
+    ]
+   },
+   "properties": {
+    "OBJECTID": 262,
+    "NAME": "Purakanui Beach",
+    "NORTH": 5401804,
+    "EAST": 2249912,
+    "LAT": -46.544779,
+    "LONG_": 169.61199,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.52161,
+     -46.556149
+    ]
+   },
+   "properties": {
+    "OBJECTID": 263,
+    "NAME": "Tahakopa Bay",
+    "NORTH": 5400255,
+    "EAST": 2243038,
+    "LAT": -46.556149,
+    "LONG_": 169.52161,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.450974,
+     -46.578107
+    ]
+   },
+   "properties": {
+    "OBJECTID": 264,
+    "NAME": "Tautuku Beach",
+    "NORTH": 5397587,
+    "EAST": 2237730,
+    "LAT": -46.578107,
+    "LONG_": 169.450974,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.104172,
+     -46.650947
+    ]
+   },
+   "properties": {
+    "OBJECTID": 265,
+    "NAME": "Curio Bay",
+    "NORTH": 5388305,
+    "EAST": 2211553,
+    "LAT": -46.650947,
+    "LONG_": 169.104172,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.846651,
+     -46.659281
+    ]
+   },
+   "properties": {
+    "OBJECTID": 266,
+    "NAME": "Waipapa Point North Lighthouse",
+    "NORTH": 5386420,
+    "EAST": 2191909,
+    "LAT": -46.659281,
+    "LONG_": 168.846651
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.812378,
+     -46.596496
+    ]
+   },
+   "properties": {
+    "OBJECTID": 267,
+    "NAME": "Frasers Beach Road",
+    "NORTH": 5393258,
+    "EAST": 2188935,
+    "LAT": -46.596496,
+    "LONG_": 168.812378,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.803126,
+     -46.586768
+    ]
+   },
+   "properties": {
+    "OBJECTID": 268,
+    "NAME": "Fortrose Beach (Boat harbour Road)",
+    "NORTH": 5394302,
+    "EAST": 2188172,
+    "LAT": -46.586768,
+    "LONG_": 168.803126,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.682824,
+     -46.569725
+    ]
+   },
+   "properties": {
+    "OBJECTID": 269,
+    "NAME": "Waituna Beach",
+    "NORTH": 5395718,
+    "EAST": 2178865,
+    "LAT": -46.569725,
+    "LONG_": 168.682824,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.231846,
+     -46.438576
+    ]
+   },
+   "properties": {
+    "OBJECTID": 270,
+    "NAME": "Oreti Beach (Dunns Road)",
+    "NORTH": 5408363,
+    "EAST": 2143498,
+    "LAT": -46.438576,
+    "LONG_": 168.231846,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.196565,
+     -46.391606
+    ]
+   },
+   "properties": {
+    "OBJECTID": 271,
+    "NAME": "Oreti Beach (Ferry Road)",
+    "NORTH": 5413417,
+    "EAST": 2140486,
+    "LAT": -46.391606,
+    "LONG_": 168.196565,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.02144,
+     -46.366309
+    ]
+   },
+   "properties": {
+    "OBJECTID": 272,
+    "NAME": "Taramea Bay",
+    "NORTH": 5415421,
+    "EAST": 2126870,
+    "LAT": -46.366309,
+    "LONG_": 168.02144,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.936788,
+     -46.359398
+    ]
+   },
+   "properties": {
+    "OBJECTID": 273,
+    "NAME": "TiHaka Beach",
+    "NORTH": 5415789,
+    "EAST": 2120321,
+    "LAT": -46.359398,
+    "LONG_": 167.936788,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.899296,
+     -46.358786
+    ]
+   },
+   "properties": {
+    "OBJECTID": 274,
+    "NAME": "Colac Bay",
+    "NORTH": 5415678,
+    "EAST": 2117437,
+    "LAT": -46.358786,
+    "LONG_": 167.899296,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.825151,
+     -46.369309
+    ]
+   },
+   "properties": {
+    "OBJECTID": 275,
+    "NAME": "Kawakaputa Bay, west end",
+    "NORTH": 5414153,
+    "EAST": 2111816,
+    "LAT": -46.369309,
+    "LONG_": 167.825151,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.732687,
+     -46.285815
+    ]
+   },
+   "properties": {
+    "OBJECTID": 276,
+    "NAME": "Orepuki Beach",
+    "NORTH": 5422961,
+    "EAST": 2104119,
+    "LAT": -46.285815,
+    "LONG_": 167.732687,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.668347,
+     -46.228431
+    ]
+   },
+   "properties": {
+    "OBJECTID": 277,
+    "NAME": "Mc Crackers lookout, Te Waewae Bay",
+    "NORTH": 5429005,
+    "EAST": 2098756,
+    "LAT": -46.228431,
+    "LONG_": 167.668347,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.544389,
+     -46.154826
+    ]
+   },
+   "properties": {
+    "OBJECTID": 278,
+    "NAME": "Blue Cliff Beach, Te Waewae Bay",
+    "NORTH": 5436538,
+    "EAST": 2083669,
+    "LAT": -46.154826,
+    "LONG_": 167.544389,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.617759,
+     -43.976781
+    ]
+   },
+   "properties": {
+    "OBJECTID": 279,
+    "NAME": "Jackson Bay",
+    "NORTH": 5683021,
+    "EAST": 2158558,
+    "LAT": -43.976781,
+    "LONG_": 168.617759,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.658851,
+     -43.993941
+    ]
+   },
+   "properties": {
+    "OBJECTID": 280,
+    "NAME": "Neils Beach",
+    "NORTH": 5681291,
+    "EAST": 2161951,
+    "LAT": -43.993941,
+    "LONG_": 168.658851,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.873117,
+     -43.920318
+    ]
+   },
+   "properties": {
+    "OBJECTID": 281,
+    "NAME": "Mussel Point",
+    "NORTH": 5690343,
+    "EAST": 2178708,
+    "LAT": -43.920318,
+    "LONG_": 168.873117,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.741366,
+     -42.915535
+    ]
+   },
+   "properties": {
+    "OBJECTID": 282,
+    "NAME": "Shearers swamp",
+    "NORTH": 5807709,
+    "EAST": 2325612,
+    "LAT": -42.915535,
+    "LONG_": 170.741366,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     168.97723,
+     -43.873342
+    ]
+   },
+   "properties": {
+    "OBJECTID": 283,
+    "NAME": "Haast Beach South",
+    "NORTH": 5695969,
+    "EAST": 2186806,
+    "LAT": -43.873342,
+    "LONG_": 168.97723,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.146503,
+     -43.755667
+    ]
+   },
+   "properties": {
+    "OBJECTID": 284,
+    "NAME": "Taupirikaka Point at Ship Creek",
+    "NORTH": 5709678,
+    "EAST": 2199788,
+    "LAT": -43.755667,
+    "LONG_": 169.146503,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar be",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.246857,
+     -43.704634
+    ]
+   },
+   "properties": {
+    "OBJECTID": 285,
+    "NAME": "Whakapohai River Mouth",
+    "NORTH": 5715714,
+    "EAST": 2207605,
+    "LAT": -43.704634,
+    "LONG_": 169.246857,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Reflective",
+    "DESC2": "Reflective"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.609876,
+     -43.590399
+    ]
+   },
+   "properties": {
+    "OBJECTID": 286,
+    "NAME": "Bruce Bay SH",
+    "NORTH": 5729657,
+    "EAST": 2236321,
+    "LAT": -43.590399,
+    "LONG_": 169.609876,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Rhythmic bar be",
+    "DESC2": "Rhythmic bar beach"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.682068,
+     -43.55269
+    ]
+   },
+   "properties": {
+    "OBJECTID": 287,
+    "NAME": "Hunts Beach @ Break Creek",
+    "NORTH": 5734079,
+    "EAST": 2241979,
+    "LAT": -43.55269,
+    "LONG_": 169.682068,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.82747,
+     -43.405618
+    ]
+   },
+   "properties": {
+    "OBJECTID": 288,
+    "NAME": "Gillispies Beach",
+    "NORTH": 5750867,
+    "EAST": 2253096,
+    "LAT": -43.405618,
+    "LONG_": 169.82747,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.156282,
+     -43.222082
+    ]
+   },
+   "properties": {
+    "OBJECTID": 289,
+    "NAME": "Okarito",
+    "NORTH": 5772210,
+    "EAST": 2279018,
+    "LAT": -43.222082,
+    "LONG_": 170.156282,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.568652,
+     -43.003611
+    ]
+   },
+   "properties": {
+    "OBJECTID": 290,
+    "NAME": "Greens Beach",
+    "NORTH": 5797532,
+    "EAST": 2311799,
+    "LAT": -43.003611,
+    "LONG_": 170.568652,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.937796,
+     -42.733938
+    ]
+   },
+   "properties": {
+    "OBJECTID": 291,
+    "NAME": "Hokitika Beach, South Spit Road",
+    "NORTH": 5828292,
+    "EAST": 2341149,
+    "LAT": -42.733938,
+    "LONG_": 170.937796,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.96953,
+     -42.706417
+    ]
+   },
+   "properties": {
+    "OBJECTID": 292,
+    "NAME": "Hokitika North, Revel Street",
+    "NORTH": 5831412,
+    "EAST": 2343673,
+    "LAT": -42.706417,
+    "LONG_": 170.96953,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.006725,
+     -42.67631
+    ]
+   },
+   "properties": {
+    "OBJECTID": 293,
+    "NAME": "Arahua River South",
+    "NORTH": 5834829,
+    "EAST": 2346640,
+    "LAT": -42.67631,
+    "LONG_": 171.006725,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.11551,
+     -42.572994
+    ]
+   },
+   "properties": {
+    "OBJECTID": 294,
+    "NAME": "Serpentine Creek Road",
+    "NORTH": 5846510,
+    "EAST": 2355297,
+    "LAT": -42.572994,
+    "LONG_": 171.11551,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.138483,
+     -42.547532
+    ]
+   },
+   "properties": {
+    "OBJECTID": 295,
+    "NAME": "Cameron's Beach",
+    "NORTH": 5849380,
+    "EAST": 2357120,
+    "LAT": -42.547532,
+    "LONG_": 171.138483,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.174421,
+     -42.491537
+    ]
+   },
+   "properties": {
+    "OBJECTID": 296,
+    "NAME": "South Beach, Jacks Road (near WCRC)",
+    "NORTH": 5855664,
+    "EAST": 2359936,
+    "LAT": -42.491537,
+    "LONG_": 171.174421,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.188968,
+     -42.456628
+    ]
+   },
+   "properties": {
+    "OBJECTID": 297,
+    "NAME": "Greymouth at airport",
+    "NORTH": 5859567,
+    "EAST": 2361048,
+    "LAT": -42.456628,
+    "LONG_": 171.188968,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.206032,
+     -42.424441
+    ]
+   },
+   "properties": {
+    "OBJECTID": 298,
+    "NAME": "North Beach, Domett Esplande",
+    "NORTH": 5863172,
+    "EAST": 2362375,
+    "LAT": -42.424441,
+    "LONG_": 171.206032,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.242073,
+     -42.370812
+    ]
+   },
+   "properties": {
+    "OBJECTID": 299,
+    "NAME": "Rapahoe, Morpeth Street",
+    "NORTH": 5869191,
+    "EAST": 2365216,
+    "LAT": -42.370812,
+    "LONG_": 171.242073,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.258091,
+     -42.342932
+    ]
+   },
+   "properties": {
+    "OBJECTID": 300,
+    "NAME": "Nine Mile Creek",
+    "NORTH": 5872315,
+    "EAST": 2366471,
+    "LAT": -42.342932,
+    "LONG_": 171.258091,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.898423,
+     -42.778614
+    ]
+   },
+   "properties": {
+    "OBJECTID": 301,
+    "NAME": "Mananui Beach",
+    "NORTH": 5823250,
+    "EAST": 2338050,
+    "LAT": -42.778614,
+    "LONG_": 170.898423,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     170.799085,
+     -42.878804
+    ]
+   },
+   "properties": {
+    "OBJECTID": 302,
+    "NAME": "Ross Beach, Beach Road",
+    "NORTH": 5811914,
+    "EAST": 2330216,
+    "LAT": -42.878804,
+    "LONG_": 170.799085,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.309648,
+     -42.243475
+    ]
+   },
+   "properties": {
+    "OBJECTID": 303,
+    "NAME": "Pakiroa Beach, Barrytown",
+    "NORTH": 5883448,
+    "EAST": 2370497,
+    "LAT": -42.243475,
+    "LONG_": 171.309648,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.327808,
+     -42.12804
+    ]
+   },
+   "properties": {
+    "OBJECTID": 304,
+    "NAME": "Pakiroa Beach, Mc Millan Creek",
+    "NORTH": 5896299,
+    "EAST": 2371741,
+    "LAT": -42.12804,
+    "LONG_": 171.327808,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.365132,
+     -42.05563
+    ]
+   },
+   "properties": {
+    "OBJECTID": 305,
+    "NAME": "Pahautane Beach, Limestone Creek",
+    "NORTH": 5904402,
+    "EAST": 2374671,
+    "LAT": -42.05563,
+    "LONG_": 171.365132,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.39251,
+     -42.01918
+    ]
+   },
+   "properties": {
+    "OBJECTID": 306,
+    "NAME": "Woodpecker Bay",
+    "NORTH": 5908494,
+    "EAST": 2376860,
+    "LAT": -42.01918,
+    "LONG_": 171.39251,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.396276,
+     -41.998363
+    ]
+   },
+   "properties": {
+    "OBJECTID": 307,
+    "NAME": "Belfast Beach, Mc Carthy Creek",
+    "NORTH": 5910812,
+    "EAST": 2377128,
+    "LAT": -41.998363,
+    "LONG_": 171.396276,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.43468,
+     -41.90224
+    ]
+   },
+   "properties": {
+    "OBJECTID": 308,
+    "NAME": "Constant Bay",
+    "NORTH": 5921548,
+    "EAST": 2380112,
+    "LAT": -41.90224,
+    "LONG_": 171.43468,
+    "TYP_DESC": "tide modified beaches",
+    "DESC_": "Ultra dissipati",
+    "DESC2": "Ultra dissipative"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.447683,
+     -41.890489
+    ]
+   },
+   "properties": {
+    "OBJECTID": 310,
+    "NAME": "Little Beach",
+    "NORTH": 5922873,
+    "EAST": 2381167,
+    "LAT": -41.890489,
+    "LONG_": 171.447683,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.454324,
+     -41.886988
+    ]
+   },
+   "properties": {
+    "OBJECTID": 311,
+    "NAME": "Nine Mile Beach South End",
+    "NORTH": 5923272,
+    "EAST": 2381711,
+    "LAT": -41.886988,
+    "LONG_": 171.454324,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.456882,
+     -41.777686
+    ]
+   },
+   "properties": {
+    "OBJECTID": 312,
+    "NAME": "Nine Mile Beach",
+    "NORTH": 5935416,
+    "EAST": 2381702,
+    "LAT": -41.777686,
+    "LONG_": 171.456882,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.460464,
+     -41.770811
+    ]
+   },
+   "properties": {
+    "OBJECTID": 313,
+    "NAME": "Tauranga Bay",
+    "NORTH": 5936185,
+    "EAST": 2381986,
+    "LAT": -41.770811,
+    "LONG_": 171.460464,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.562035,
+     -41.743012
+    ]
+   },
+   "properties": {
+    "OBJECTID": 314,
+    "NAME": "Carters Beach",
+    "NORTH": 5939421,
+    "EAST": 2390379,
+    "LAT": -41.743012,
+    "LONG_": 171.562035,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.597394,
+     -41.73194
+    ]
+   },
+   "properties": {
+    "OBJECTID": 315,
+    "NAME": "Buller River Mouth North Beach",
+    "NORTH": 5940700,
+    "EAST": 2393300,
+    "LAT": -41.73194,
+    "LONG_": 171.597394,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.698062,
+     -41.725832
+    ]
+   },
+   "properties": {
+    "OBJECTID": 316,
+    "NAME": "Whareatea River",
+    "NORTH": 5941512,
+    "EAST": 2401665,
+    "LAT": -41.725832,
+    "LONG_": 171.698062,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.758607,
+     -41.692156
+    ]
+   },
+   "properties": {
+    "OBJECTID": 317,
+    "NAME": "Waimangaroa River Beach",
+    "NORTH": 5945328,
+    "EAST": 2406648,
+    "LAT": -41.692156,
+    "LONG_": 171.758607,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.847144,
+     -41.632031
+    ]
+   },
+   "properties": {
+    "OBJECTID": 318,
+    "NAME": "Granity",
+    "NORTH": 5952110,
+    "EAST": 2413928,
+    "LAT": -41.632031,
+    "LONG_": 171.847144,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.864646,
+     -41.615578
+    ]
+   },
+   "properties": {
+    "OBJECTID": 319,
+    "NAME": "Granity North, Lovers Rock",
+    "NORTH": 5953957,
+    "EAST": 2415362,
+    "LAT": -41.615578,
+    "LONG_": 171.864646,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.884793,
+     -41.595521
+    ]
+   },
+   "properties": {
+    "OBJECTID": 320,
+    "NAME": "Hector",
+    "NORTH": 5956207,
+    "EAST": 2417012,
+    "LAT": -41.595521,
+    "LONG_": 171.884793,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.933611,
+     -41.524261
+    ]
+   },
+   "properties": {
+    "OBJECTID": 321,
+    "NAME": "Mokihinui River Mouth South",
+    "NORTH": 5964174,
+    "EAST": 2420983,
+    "LAT": -41.524261,
+    "LONG_": 171.933611,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.945047,
+     -41.507837
+    ]
+   },
+   "properties": {
+    "OBJECTID": 322,
+    "NAME": "Gentle Annies Beach",
+    "NORTH": 5966010,
+    "EAST": 2421915,
+    "LAT": -41.507837,
+    "LONG_": 171.945047,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Transverse bar",
+    "DESC2": "Transverse bar rip"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.072509,
+     -41.364049
+    ]
+   },
+   "properties": {
+    "OBJECTID": 323,
+    "NAME": "Little Wanganui River North",
+    "NORTH": 5982104,
+    "EAST": 2432383,
+    "LAT": -41.364049,
+    "LONG_": 172.072509,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.0982,
+     -41.239377
+    ]
+   },
+   "properties": {
+    "OBJECTID": 324,
+    "NAME": "Karamea North",
+    "NORTH": 5995974,
+    "EAST": 2434387,
+    "LAT": -41.239377,
+    "LONG_": 172.0982,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     171.561889,
+     -41.744747
+    ]
+   },
+   "properties": {
+    "OBJECTID": 325,
+    "NAME": "Kohaihai Beach",
+    "NORTH": 6010590,
+    "EAST": 2434485,
+    "LAT": -41.744747,
+    "LONG_": 171.561889,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.240786,
+     -39.606096
+    ]
+   },
+   "properties": {
+    "OBJECTID": 326,
+    "NAME": "Hawera",
+    "LAT": -39.606096,
+    "LONG_": 174.240786,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Low tide terrac",
+    "DESC2": "Low tide terrace"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.349435,
+     -39.656436
+    ]
+   },
+   "properties": {
+    "OBJECTID": 327,
+    "NAME": "Manawapou",
+    "LAT": -39.656436,
+    "LONG_": 174.349435,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.48308,
+     -39.769894
+    ]
+   },
+   "properties": {
+    "OBJECTID": 328,
+    "NAME": "Patea",
+    "LAT": -39.769894,
+    "LONG_": 174.48308,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.633758,
+     -39.83266
+    ]
+   },
+   "properties": {
+    "OBJECTID": 329,
+    "NAME": "Waverley",
+    "LAT": -39.83266,
+    "LONG_": 174.633758,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.74675,
+     -39.866079
+    ]
+   },
+   "properties": {
+    "OBJECTID": 330,
+    "NAME": "Waiinu",
+    "LAT": -39.866079,
+    "LONG_": 174.74675,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.831364,
+     -39.866469
+    ]
+   },
+   "properties": {
+    "OBJECTID": 331,
+    "NAME": "Okotoka",
+    "LAT": -39.866469,
+    "LONG_": 174.831364,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Long shore bar",
+    "DESC2": "Long shore bar trou"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.899791,
+     -39.886179
+    ]
+   },
+   "properties": {
+    "OBJECTID": 332,
+    "NAME": "Kai Iwi",
+    "LAT": -39.886179,
+    "LONG_": 174.899791,
+    "TYP_DESC": "wave dominated beaches",
+    "DESC_": "Dissipative",
+    "DESC2": "Dissipative"
+   }
+  }
+ ]
+}

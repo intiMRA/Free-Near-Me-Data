@@ -12,6 +12,7 @@ would drift toward wherever the vertices happen to be densest.
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable, Sequence
 from typing import Any
 
 from pyproj import Transformer
@@ -21,6 +22,8 @@ from pyproj import Transformer
 _NZTM_TO_WGS84 = Transformer.from_crs("EPSG:2193", "EPSG:4326", always_xy=True)
 
 Coord = tuple[float, float]
+
+_DEGENERATE_AREA = 1e-16  # square degrees: about 1 mm across
 
 
 def _crs_epsg(collection: dict[str, Any]) -> int | None:
@@ -89,8 +92,36 @@ def _mean(pts: list[Coord]) -> Coord | None:
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
 
 
+def contains(rings: Iterable[Sequence[Sequence[float]]], x: float, y: float) -> bool:
+    """Even-odd rule across every ring, so holes and islands both work."""
+    return sum(crossing > x for crossing in _crossings(rings, y)) % 2 == 1
+
+
+def _crossings(rings: Iterable[Sequence[Sequence[float]]], y: float) -> list[float]:
+    """Sorted x of every place the rings cross the horizontal line at ``y``."""
+    return sorted(
+        (x2 - x1) * (y - y1) / (y2 - y1) + x1
+        for ring in rings
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:])
+        if (y1 > y) != (y2 > y)
+    )
+
+
+def _inside(rings: list[list[Coord]], point: Coord) -> Coord:
+    """The point itself, or for a crescent-shaped polygon the middle of its widest part level
+    with it."""
+    if contains(rings, *point):
+        return point
+    crossings = _crossings(rings, point[1])
+    spans = list(zip(crossings[::2], crossings[1::2]))
+    if not spans:
+        return point
+    west, east = max(spans, key=lambda s: s[1] - s[0])
+    return ((west + east) / 2, point[1])
+
+
 def _polygon_centroid(rings: Any) -> Coord | None:
-    """Area-weighted (shoelace) centroid of one polygon; ring 0 is the outer.
+    """Area-weighted (shoelace) centroid of one polygon, moved inside it if necessary.
 
     Falls back to the ring's vertex mean for a degenerate (zero-area) ring.
     """
@@ -99,19 +130,23 @@ def _polygon_centroid(rings: Any) -> Coord | None:
     outer = _ring_positions(rings[0])
     if len(outer) < 3:
         return _mean(outer)
+    # Work relative to the first vertex: in degrees, a small polygon's area is lost to
+    # rounding against full coordinates and the pin lands kilometres away.
+    ox, oy = outer[0]
     area2 = 0.0
     cx = 0.0
     cy = 0.0
     for i in range(len(outer) - 1):
-        x0, y0 = outer[i]
-        x1, y1 = outer[i + 1]
+        x0, y0 = outer[i][0] - ox, outer[i][1] - oy
+        x1, y1 = outer[i + 1][0] - ox, outer[i + 1][1] - oy
         cross = x0 * y1 - x1 * y0
         area2 += cross
         cx += (x0 + x1) * cross
         cy += (y0 + y1) * cross
-    if abs(area2) < 1e-12:
+    if abs(area2) < _DEGENERATE_AREA:
         return _mean(outer)
-    return (cx / (3.0 * area2), cy / (3.0 * area2))
+    centroid = (ox + cx / (3.0 * area2), oy + cy / (3.0 * area2))
+    return _inside([_ring_positions(ring) for ring in rings], centroid)
 
 
 def _line_midpoint(line: Any) -> Coord | None:
@@ -260,3 +295,7 @@ def haversine_m(a: Coord, b: Coord) -> float:
     dlmb = math.radians(lon2 - lon1)
     h = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlmb / 2) ** 2
     return 2 * r * math.asin(min(1.0, math.sqrt(h)))
+
+
+def is_in_new_zealand(lon: float, lat: float) -> bool:
+    return -53 <= lat <= -29 and (165 <= lon or lon <= -175)

@@ -3,10 +3,17 @@
 from __future__ import annotations
 
 import hashlib
+import re
+from collections.abc import Iterator
 from typing import Any
+from urllib.parse import urlsplit
 
+from .categories import Category
+from .config import publisher_name
 from .geo import representative_point
+from .images import usable_image_url
 from .models import NormalizedFeature, Source
+from .text import as_sentence, clean_name
 
 # Strong, explicit name keys tried first (lower-cased), in priority order.
 _NAME_KEYS: tuple[str, ...] = (
@@ -20,24 +27,43 @@ _NAME_KEYS: tuple[str, ...] = (
     "parkname",
     "reserve_name",
     "facility_name",
+    "sitedescription",
     "location_name",
     "feature_name",
     "common_name",
+    "assetnm",
+    "sitenme",
+    "toilet_location_display",
+    "heritageresource",
+    "bldg_object",
+    "named_walkway",
+    "name_1",
 )
+
+# Values some layers put in a name field when the feature has no name of its own.
+_NON_NAMES = {"not applicable", "track", "unknown", "unnamed", "untitled"}
 
 # Weak fallbacks tried only after strong keys AND the "*name*" substring pass, so a
 # real name field (e.g. `name_`) always beats an address/description/type.
 _WEAK_NAME_KEYS: tuple[str, ...] = (
+    "title",
     "reserve",
     "facility",
     "location",
-    "title",
     "assetdescription",
     "asset_description",
     "description",
-    "type",
     "address",
+    "streetname",
+    "street_name",
+    "road_name",
+    "road_id",
+    "type",
 )
+
+# "*name*" keys that label something other than the place itself. Without this,
+# Auckland parks are named after the street they are on.
+_NOT_PLACE_NAME = re.compile(r"street|road|user|owner|company|dataset|te_reo")
 
 # Keys used to detect an id, in priority order.
 _ID_KEYS: tuple[str, ...] = (
@@ -52,10 +78,14 @@ _ID_KEYS: tuple[str, ...] = (
     "assetid",
 )
 
+# ArcGIS's placeholder when a layer never had its GlobalIDs populated.
+_UNSET_GUID = "{00000000-0000-0000-0000-000000000000}"
+
 # Substrings that hint a key carries accessibility info.
 _ACCESS_HINTS: tuple[str, ...] = (
     "accessib",
     "wheelchair",
+    "wheel_chair",
     "mobility",
     "disabled",
     "disability",
@@ -69,6 +99,29 @@ _FALSE_WORDS = {"no", "false", "n", "0", "not accessible", "none", "f"}
 # Every mapping below is a best-effort read across councils' varied attribute
 # names. Values found are surfaced as first-class fields; the raw attribute
 # stays in `extra` regardless.
+
+# Measurements, not parking meters: "PERIMETER" would otherwise mark a park as paid.
+_NOT_A_METER = re.compile(r"(?:peri|dia|para)meter")
+
+# Status columns that say a place is planned, gone or shut.
+_STATUS_KEY = re.compile(r"status$|^conditionsofuse$")
+_UNAVAILABLE_STATUS = re.compile(r"^proposed|^removed|decommis|closed\b|\bclosure\b", re.I)
+_CLOSED_NOTE = re.compile(
+    r"\b(?:campsite|campground|(?<!vehicle )access) (?:is )?"
+    r"(?:currently |permanently |temporarily )?closed\b"
+    # "Temporarily closed for lambing until late spring" reopens by itself.
+    r"|(?<!access is )\b(?:permanently|temporarily) closed\b(?! for \w+ until)"
+    r"|\bclosed until further notice\b",
+    re.I,
+)
+_NO_CAMPING_NOTE = re.compile(r"\bclosed for camping\b", re.I)
+_PRIVATE_NAME = re.compile(r"\(private\)|\bprivate (?:reserved?|court|land|car ?park)\b", re.I)
+
+# Environment Canterbury's public access survey, split over several source keys.
+_ACCESS_SURVEY_PREFIX = "canterbury_"
+_NOT_PUBLIC = re.compile(
+    r"private (?:property|land|path|access)|no public access|(?:anglers?|fisherman) access", re.I
+)
 
 # Keys whose value describes opening hours.
 _HOURS_HINTS: tuple[str, ...] = (
@@ -147,12 +200,19 @@ _KIND_HINTS: tuple[str, ...] = (
 # Keys carrying a human description / blurb (best first). Deliberately excludes
 # maintenance-note keys (`notes`) and type-echo keys (`asset_search_description`).
 _DESCRIPTION_HINTS: tuple[str, ...] = (
+    "web_description",
+    "about",
+    "details",
     "description",
     "sitedescription",
     "site_description",
     "asset_description",
     "introduction",
+    "comments",
 )
+
+# Publishers whose `notes` are written for visitors; elsewhere they are maintenance logs.
+_NOTES_ARE_PROSE = frozenset({"marlborough"})
 
 # A description must be at least this long to be worth surfacing — shorter values
 # are almost always a category echo ("Public Toilets") rather than real prose.
@@ -166,6 +226,8 @@ _IMAGE_HINTS: tuple[str, ...] = (
     "picture_url",
     "introductionthumbnail",
     "photo_link",
+    "photo_url",
+    "image",
     "photo",
     "staticmapurl",
 )
@@ -178,6 +240,12 @@ _WEBSITE_HINTS: tuple[str, ...] = (
     "staticlink",
     "url",
     "website",
+    "webpage",
+    "web_page",
+    "interneturl",
+    "hyperlink",
+    "walkingandtrampingwebpage",
+    "mountainbikingtrackwebpage",
     "dogweblink",
     "eplan_url",
 )
@@ -213,20 +281,25 @@ def _lower_map(attrs: dict[str, Any]) -> dict[str, Any]:
 
 def _guess_name(low: dict[str, Any]) -> str | None:
     for key in _NAME_KEYS:
-        if key in low:
-            val = low[key]
-            if isinstance(val, str) and val.strip():
-                return val.strip()
+        if (value := _name_value(low.get(key))) is not None:
+            return value
     # Any key containing "name" (catches variants like `name_`) before weak fallbacks.
     for k, v in low.items():
-        if "name" in k and isinstance(v, str) and v.strip():
-            return v.strip()
+        if "name" not in k or _NOT_PLACE_NAME.search(k):
+            continue
+        if (value := _name_value(v)) is not None:
+            return value
     for key in _WEAK_NAME_KEYS:
-        if key in low:
-            val = low[key]
-            if isinstance(val, str) and val.strip():
-                return val.strip()
+        if (value := _name_value(low.get(key))) is not None:
+            return value
     return None
+
+
+def _name_value(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    return text if text and text.lower().rstrip(".") not in _NON_NAMES else None
 
 
 def _guess_accessible(low: dict[str, Any]) -> bool | None:
@@ -248,7 +321,7 @@ def _guess_accessible(low: dict[str, Any]) -> bool | None:
 
 def _guess_id(low: dict[str, Any], source: Source, lon: float, lat: float) -> str:
     for key in _ID_KEYS:
-        if key in low and low[key] not in (None, ""):
+        if key in low and low[key] not in (None, "", _UNSET_GUID):
             return f"{source.council}:{source.category}:{low[key]}"
     digest = hashlib.sha1(
         f"{source.council}:{source.category}:{lon:.6f}:{lat:.6f}".encode()
@@ -259,7 +332,9 @@ def _guess_id(low: dict[str, Any], source: Source, lon: float, lat: float) -> st
 def _first_str(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
     """First non-empty string value whose key contains any of ``hints``."""
     for k, v in low.items():
-        if not any(h in k for h in hints):
+        # "number_of_restrictions" counts restrictions and "asset_operating_status" isn't
+        # opening hours: neither describes what the hint is looking for.
+        if k.startswith("number_of") or k.endswith("status") or not any(h in k for h in hints):
             continue
         if isinstance(v, str) and v.strip():
             return v.strip()
@@ -268,17 +343,8 @@ def _first_str(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
     return None
 
 
-def _first_by_key(low: dict[str, Any], keys: tuple[str, ...]) -> str | None:
-    """First non-empty string among the given exact keys, in priority order."""
-    for key in keys:
-        value = low.get(key)
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    return None
-
-
-def _first_url(low: dict[str, Any], keys: tuple[str, ...]) -> str | None:
-    """First http(s) URL among the given exact keys, in priority order.
+def _urls(low: dict[str, Any], keys: tuple[str, ...]) -> Iterator[str]:
+    """Every http(s) URL among the given exact keys, in priority order.
 
     Exact keys (not substrings) so a website hint like ``url`` can't grab an
     image key such as ``photographurl``.
@@ -289,14 +355,73 @@ def _first_url(low: dict[str, Any], keys: tuple[str, ...]) -> str | None:
             continue
         text = value.strip()
         if text.lower().startswith(("http://", "https://")):
+            yield text
+
+
+def _opening_hours(low: dict[str, Any]) -> str | None:
+    """Published hours. A flag such as ``is24Hours: "True"`` means round the clock."""
+    if any("24" in key and str(value).lower() in _TRUE_WORDS for key, value in low.items()):
+        return "Open 24 hours"
+    hours = _first_str(low, _HOURS_HINTS)
+    if hours is None or hours.lower() in _FALSE_WORDS | _TRUE_WORDS:
+        return None
+    return "Open 24 hours" if hours.lower() == "all" else hours
+
+
+def _is_unavailable(low: dict[str, Any], name: str | None, category: Category) -> bool:
+    """Whether the publisher says nobody can use this place."""
+    # A private home on a heritage list is still there to be seen from the street.
+    if category is not Category.HERITAGE_SITES and name and _PRIVATE_NAME.search(name):
+        return True
+    texts = [(key, value) for key, value in low.items() if isinstance(value, str)]
+    return any(
+        _CLOSED_NOTE.search(value)
+        or (category is Category.CAMPING and _NO_CAMPING_NOTE.search(value))
+        or (_STATUS_KEY.search(key) and _UNAVAILABLE_STATUS.search(value))
+        for key, value in texts
+    )
+
+
+def _crosses_private_land(low: dict[str, Any], source: Source) -> bool:
+    """Whether Environment Canterbury's site notes say the way in isn't open to everyone."""
+    return source.council.startswith(_ACCESS_SURVEY_PREFIX) and any(
+        _NOT_PUBLIC.search(value) for value in low.values() if isinstance(value, str)
+    )
+
+
+def _first_description(low: dict[str, Any], name: str | None, council: str) -> str | None:
+    """First text that is real prose and adds something beyond the name."""
+    keys = _DESCRIPTION_HINTS + (("notes",) if council in _NOTES_ARE_PROSE else ())
+    for key in keys:
+        value = low.get(key)
+        text = as_sentence(value) if isinstance(value, str) else ""
+        if len(text) >= _MIN_DESCRIPTION_LENGTH and text.casefold() != (name or "").casefold():
             return text
     return None
+
+
+def _first_image(low: dict[str, Any]) -> str | None:
+    usable = (usable_image_url(url) for url in _urls(low, _IMAGE_HINTS))
+    return next((url for url in usable if url is not None), None)
+
+
+def _first_website(low: dict[str, Any]) -> str | None:
+    """First link to an actual page; a bare council homepage tells the user nothing."""
+    return next((url for url in _urls(low, _WEBSITE_HINTS) if _is_page(url)), None)
+
+
+def _is_page(url: str) -> bool:
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return False
+    return parts.path not in ("", "/") or bool(parts.query)
 
 
 def _flag(low: dict[str, Any], hints: tuple[str, ...]) -> bool | None:
     """Read a boolean-ish flag from the first key matching ``hints``."""
     for k, v in low.items():
-        if not any(h in k for h in hints):
+        if not any(h in _NOT_A_METER.sub("", k) for h in hints):
             continue
         if isinstance(v, bool):
             return v
@@ -311,13 +436,21 @@ def _flag(low: dict[str, Any], hints: tuple[str, ...]) -> bool | None:
     return None
 
 
-def _guess_paid_free(low: dict[str, Any]) -> tuple[bool | None, bool | None]:
+def _guess_paid_free(
+    low: dict[str, Any], category: Category
+) -> tuple[bool | None, bool | None]:
     """Return (paid, free) as complementary booleans where derivable.
 
     Tries dedicated paid/free flags first, then infers from any value that
     mentions metering / pay-and-display / free parking. The two are kept
     consistent (if one is known, the other is set to its negation).
+
+    Only car parks are charged by such a flag. Elsewhere the same words mean other things
+    ("smokefree logo", "ticket office"), so only an outright "free of charge" counts.
     """
+    if category is not Category.PARKING:
+        is_free = any(h in str(v).lower() for v in low.values() for h in _FREE_VALUE_HINT)
+        return (False, True) if is_free else (None, None)
     paid = _flag(low, _PAID_HINTS)
     free = _flag(low, _FREE_HINTS)
 
@@ -351,7 +484,7 @@ def _clean_extra(attrs: dict[str, Any]) -> dict[str, Any]:
 def normalize_feature(
     feature: dict[str, Any], source: Source, collection_epsg: int | None
 ) -> NormalizedFeature | None:
-    """Normalize one GeoJSON feature, or None if it has no usable geometry."""
+    """Normalize one GeoJSON feature, or None if it can't be placed or isn't public."""
     point = representative_point(feature.get("geometry"), collection_epsg)
     if point is None:
         return None
@@ -361,17 +494,16 @@ def normalize_feature(
     if not isinstance(attrs, dict):
         attrs = {}
     low = _lower_map(attrs)
+    if _crosses_private_land(low, source):
+        return None
 
-    paid, free = _guess_paid_free(low)
-    name = _guess_name(low)
+    paid, free = _guess_paid_free(low, source.category)
+    raw_name = _guess_name(low)
+    name = clean_name(raw_name) if raw_name is not None else None
+    if _is_unavailable(low, name, source.category):
+        return None
 
-    # Keep only substantial descriptions that add something beyond the name.
-    description = _first_by_key(low, _DESCRIPTION_HINTS)
-    if description is not None and (
-        len(description) < _MIN_DESCRIPTION_LENGTH
-        or (name is not None and description.casefold() == name.casefold())
-    ):
-        description = None
+    image_url = _first_image(low)
 
     return NormalizedFeature(
         id=_guess_id(low, source, lon, lat),
@@ -382,7 +514,7 @@ def normalize_feature(
         accessible=_guess_accessible(low),
         lon=round(lon, 7),
         lat=round(lat, 7),
-        hours=_first_str(low, _HOURS_HINTS),
+        hours=_opening_hours(low),
         fee=_first_str(low, _FEE_HINTS),
         free=free,
         paid=paid,
@@ -390,8 +522,9 @@ def normalize_feature(
         restriction=_first_str(low, _RESTRICTION_HINTS),
         surface=_first_str(low, _SURFACE_HINTS),
         kind=_first_str(low, _KIND_HINTS),
-        description=description,
-        image_url=_first_url(low, _IMAGE_HINTS),
-        website=_first_url(low, _WEBSITE_HINTS),
+        description=_first_description(low, name, source.council),
+        image_url=image_url,
+        image_credit=publisher_name(source.council) if image_url is not None else None,
+        website=_first_website(low),
         extra=_clean_extra(attrs),
     )

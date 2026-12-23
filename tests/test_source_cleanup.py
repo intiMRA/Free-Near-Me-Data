@@ -1,0 +1,263 @@
+from __future__ import annotations
+
+from typing import Any
+
+import httpx
+import pytest
+
+from free_near_by_fetcher.categories import Category
+from free_near_by_fetcher.fetcher import fetch_source
+from free_near_by_fetcher.images import usable_image_url
+from free_near_by_fetcher.models import NormalizedFeature, Source
+from free_near_by_fetcher.normalize import normalize_feature
+from free_near_by_fetcher.text import clean_name, match_key, plain_text
+
+
+def _normalize(
+    properties: dict[str, Any],
+    category: Category = Category.PARKS_AND_RESERVES,
+    council: str = "test",
+) -> NormalizedFeature:
+    source = Source(category=category, council=council, region="Test", url="")
+    raw = {"geometry": {"type": "Point", "coordinates": [174.7, -41.3]}, "properties": properties}
+    feature = normalize_feature(raw, source, None)
+    assert feature is not None
+    return feature
+
+
+def test_park_is_named_after_its_site_not_its_street() -> None:
+    feature = _normalize(
+        {"SITEDESCRIPTION": "Kingseat Recreation Reserve", "STREETNAME": "Mcrobbie Road"}
+    )
+    assert feature.name == "Kingseat Recreation Reserve"
+
+
+def test_street_is_still_the_name_of_last_resort() -> None:
+    assert _normalize({"STREETNAME": "Sandringham Rd"}).name == "Sandringham Rd"
+
+
+def test_unset_guid_is_not_an_id() -> None:
+    feature = _normalize({"GlobalID": "{00000000-0000-0000-0000-000000000000}", "OBJECTID": 8})
+    assert feature.id == "test:parks_and_reserves:8"
+
+
+def test_malformed_urls_are_ignored() -> None:
+    feature = _normalize({"notes": "http://[broken", "link": "http://[broken", "photo": "http://x:y/a"})
+    assert feature.website is None
+    assert feature.image_url is None
+
+
+@pytest.mark.parametrize(
+    ("published", "expected"),
+    [("True", "Open 24 hours"), ("ALL", "Open 24 hours"), ("False", None), ("9am - 5pm", "9am - 5pm")],
+)
+def test_opening_hours_flag_is_spelled_out(published: str, expected: str | None) -> None:
+    assert _normalize({"is24Hours": published}).hours == expected
+
+
+def test_yes_under_another_hours_key_is_not_round_the_clock() -> None:
+    assert _normalize({"operating": "Yes"}).hours is None
+
+
+@pytest.mark.parametrize(
+    ("field", "note", "is_listed"),
+    [
+        ("Access_to_shore", "Foot access over private property.", False),
+        ("Access_restrictions", "Anglers access only.", False),
+        ("Comments", "Path to beach over private land.", False),
+        ("Facilities", "Private boat ramp.", True),
+        ("Access_to_bank", "Foot and vehicle access.", True),
+    ],
+)
+def test_sites_reached_over_private_land_are_left_out(
+    field: str, note: str, is_listed: bool
+) -> None:
+    source = Source(Category.WATER_ACCESS, "canterbury_coast", "Canterbury", "")
+    raw = {"geometry": {"type": "Point", "coordinates": [172.7, -43.6]}, "properties": {field: note}}
+    assert (normalize_feature(raw, source, None) is not None) is is_listed
+
+
+@pytest.mark.parametrize(
+    "properties", [{"PERIMETER": 412.7}, {"SmokeFreeLogo": "N"}, {"notes": "Near the ticket office"}]
+)
+@pytest.mark.parametrize("category", [Category.PLAYGROUNDS, Category.DRINKING_FOUNTAINS])
+def test_free_places_are_not_mistaken_for_paid(
+    properties: dict[str, Any], category: Category
+) -> None:
+    feature = _normalize(properties, category)
+    assert (feature.paid, feature.free) == (None, None)
+
+
+def test_a_perimeter_is_not_a_parking_meter() -> None:
+    assert _normalize({"PERIMETER": 412.7}, Category.PARKING).paid is None
+
+
+def test_free_of_charge_is_noted() -> None:
+    assert _normalize({"notes": "Free of charge"}, Category.CAMPING).free is True
+
+
+def test_a_metered_car_park_is_paid() -> None:
+    assert _normalize({"Metered": "Yes"}, Category.PARKING).paid is True
+
+
+@pytest.mark.parametrize(
+    ("properties", "category", "is_listed"),
+    [
+        ({"STATUS": "PROPOSED"}, Category.WALKING_TRACKS, False),
+        ({"Status": "TempClosed"}, Category.WALKING_TRACKS, False),
+        ({"Status": "Removed / Decommisioned from Use"}, Category.WALKING_TRACKS, False),
+        ({"ConditionsOfUse": "Closed due to fire risk"}, Category.WALKING_TRACKS, False),
+        ({"Status": "Open"}, Category.WALKING_TRACKS, True),
+        ({"Notes": "Access closed due to earthquake damage"}, Category.WATER_ACCESS, False),
+        ({"Notes": "Vehicle access is closed, enter on foot"}, Category.CAMPING, True),
+        ({"name": "Launch Rd (Private)"}, Category.PARKING, False),
+        ({"name": "Private J. Smith Memorial"}, Category.MONUMENTS_MEMORIALS, True),
+        ({"Notes": "This campsite is permanently closed."}, Category.CAMPING, False),
+        ({"Notes": "Closed until further notice"}, Category.CAMPING, False),
+        ({"Notes": "Closed from May to October"}, Category.CAMPING, True),
+        ({"Notes": "Closed for camping this season"}, Category.CAMPING, False),
+        ({"Notes": "Reserve closed for camping in winter"}, Category.SWIMMING_SPOTS, True),
+        ({"Notes": "Temporarily closed for lambing until late spring"}, Category.WALKING_TRACKS, True),
+        ({"name": "Ashley Farm Homestead (Private Home)"}, Category.HERITAGE_SITES, True),
+    ],
+)
+def test_places_nobody_can_use_are_left_out(
+    properties: dict[str, Any], category: Category, is_listed: bool
+) -> None:
+    source = Source(category, "test", "Test", "")
+    raw = {"geometry": {"type": "Point", "coordinates": [174.7, -41.3]}, "properties": properties}
+    assert (normalize_feature(raw, source, None) is not None) is is_listed
+
+
+def test_council_note_is_dropped_from_the_name() -> None:
+    assert clean_name("T3: Herricks Hut") == "Herricks Hut"
+    assert clean_name("T3 - Mangamuka Hut") == "Mangamuka Hut"
+    assert clean_name("CHECK High Point Lookout") == "High Point Lookout"
+
+
+def test_asset_status_is_not_opening_hours() -> None:
+    feature = _normalize({"Asset_Operating_Status": "In Use", "Opening_Hours": "9am - 5pm"})
+    assert feature.hours == "9am - 5pm"
+    assert _normalize({"Asset_Operating_Status": "In Use"}).hours is None
+
+
+def test_notes_are_prose_only_from_publishers_who_write_them_for_visitors() -> None:
+    properties = {"name": "A", "notes": "A large play area at the back of the hall"}
+    assert _normalize(properties).description is None
+    assert _normalize(properties, council="marlborough").description == properties["notes"]
+
+
+def test_text_written_for_the_web_beats_the_asset_description() -> None:
+    feature = _normalize(
+        {
+            "name": "A",
+            "description": "Playground asset, timber edging, bark surface",
+            "web_description": "Two play areas, one for toddlers and one for older kids",
+        }
+    )
+    assert feature.description == "Two play areas, one for toddlers and one for older kids"
+
+
+def test_short_details_do_not_hide_a_full_description() -> None:
+    feature = _normalize(
+        {"name": "A", "details": "Swings", "description": "Two swings and a slide by the river"}
+    )
+    assert feature.description == "Two swings and a slide by the river"
+
+
+def test_source_photo_is_credited_to_its_publisher() -> None:
+    feature = _normalize({"photo": "https://x.nz/a.jpg"})
+    assert feature.image_credit == "Test"
+
+
+def test_placeholder_does_not_hide_a_real_photo() -> None:
+    feature = _normalize(
+        {"introductionThumbnail": "https://x.nz/no-photo.jpg", "photo": "https://x.nz/a.jpg"}
+    )
+    assert feature.image_url == "https://x.nz/a.jpg"
+
+
+def test_not_applicable_is_not_a_name() -> None:
+    feature = _normalize({"Wetland_name": "Not applicable.", "Location": "Trevors Road, Ashburton."})
+    assert feature.name == "Trevors Road, Ashburton"
+
+
+def test_generic_track_name_falls_back_to_its_area() -> None:
+    feature = _normalize(
+        {"area_name": "Te Kopahou", "name_1": "Track", "comments": "narrow track along the ridge"},
+        Category.WALKING_TRACKS,
+    )
+    assert feature.name == "Te Kopahou"
+    assert feature.description == "Narrow track along the ridge"
+
+
+def test_restriction_ignores_a_count_of_restrictions() -> None:
+    feature = _normalize({"number_of_restrictions": 1, "class_1": "Coupon"}, Category.PARKING)
+    assert feature.restriction is None
+
+
+def test_arcgis_error_behind_a_200_is_a_failed_source() -> None:
+    source = Source(Category.PARKING, "test", "Test", "https://x.nz/query?where=1")
+    body = {"error": {"code": 499, "message": "Token Required"}}
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json=body))
+    with httpx.Client(transport=transport) as client:
+        result = fetch_source(client, source)
+    assert result.error is not None and "Token Required" in result.error
+
+
+def test_mural_uses_title_and_prose_rather_than_location() -> None:
+    feature = _normalize(
+        {
+            "Location": "Bus Shelter 9 Aro St",
+            "Title": "Bus Stop Boutique",
+            "About": "Hall has reimagined the bus shelter as a vibrant window display.",
+            "Photo_URL": "https://example.org/mural.jpg",
+        },
+        Category.PUBLIC_ART,
+    )
+    assert feature.name == "Bus Stop Boutique"
+    assert feature.description is not None and feature.description.startswith("Hall has")
+    assert feature.image_url == "https://example.org/mural.jpg"
+
+
+def test_bare_council_homepage_is_not_a_website() -> None:
+    assert _normalize({"LINK": "http://www.waitaki.govt.nz/"}).website is None
+    assert _normalize({"LINK": "http://www.waitaki.govt.nz/parks"}).website is not None
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("PRK_3537 - Cass Bay Playground", "Cass Bay Playground"),
+        ("HARDINGS PARK", "Hardings Park"),
+        ("BMX TRACK AT THE DOMAIN", "BMX Track at the Domain"),
+        ("Te Mārua Hill  Reserve", "Te Mārua Hill Reserve"),
+        ("ST. JOHN'S HALL", "St. John's Hall"),
+        ("Okains Bay.", "Okains Bay"),
+        ("A1", "A1"),
+    ],
+)
+def test_clean_name(raw: str, expected: str) -> None:
+    assert clean_name(raw) == expected
+
+
+def test_plain_text_strips_markup() -> None:
+    assert plain_text("8am - 5pm<br>Monday &amp; Friday") == "8am - 5pm, Monday & Friday"
+
+
+def test_match_key_ignores_macrons_case_and_punctuation() -> None:
+    assert match_key("Ngā  Tūpuna’s Res.") == match_key("nga tupunas res")
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("https://www.doc.govt.nz/images/no-photo/no-photo-220x140.jpg", None),
+        ("https://gis.ccc.govt.nz/Image/ManMade/ParkAsset/20190801/No/No", None),
+        ("https://gismap.ccc.govt.nz/Image/a.jpg", "https://gis.ccc.govt.nz/Image/a.jpg"),
+        ("http://example.org/Rose Manor.JPEG", "https://example.org/Rose%20Manor.JPEG"),
+        ("https://example.org/a%20b.jpg?w=1", "https://example.org/a%20b.jpg?w=1"),
+    ],
+)
+def test_usable_image_url(raw: str, expected: str | None) -> None:
+    assert usable_image_url(raw) == expected

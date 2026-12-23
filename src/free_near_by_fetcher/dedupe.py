@@ -6,6 +6,7 @@ import math
 
 from .geo import haversine_m
 from .models import NormalizedFeature
+from .text import is_similar_name, match_key
 
 DEDUPE_METRES = 5.0
 
@@ -31,7 +32,7 @@ class Deduper:
             int(math.floor(lat / max(self._deg_lat, 1e-9))),
         )
 
-    def is_duplicate(self, feat: NormalizedFeature) -> bool:
+    def find_duplicate(self, feat: NormalizedFeature) -> NormalizedFeature | None:
         cat, cx, cy = self._cell(feat.category, feat.lon, feat.lat)
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
@@ -39,8 +40,8 @@ class Deduper:
                     if haversine_m((feat.lon, feat.lat), (other.lon, other.lat)) <= (
                         self.radius_m
                     ):
-                        return True
-        return False
+                        return other
+        return None
 
     def add(self, feat: NormalizedFeature) -> None:
         self._buckets.setdefault(self._cell(feat.category, feat.lon, feat.lat), []).append(
@@ -48,15 +49,53 @@ class Deduper:
         )
 
 
+def with_unique_ids(features: list[NormalizedFeature]) -> list[NormalizedFeature]:
+    """Suffix any repeated id with its position, since clients key on it."""
+    seen: set[str] = set()
+    for feat in features:
+        if feat.id in seen:
+            feat.id = f"{feat.id}:{feat.lon:.6f},{feat.lat:.6f}"
+        while feat.id in seen:
+            feat.id += "+"
+        seen.add(feat.id)
+    return features
+
+
+# What a dropped duplicate can still tell about the kept record.
+_FACTS = ("accessible", "hours", "fee", "free", "paid", "time_limit", "restriction", "surface")
+_IDENTITY = ("name", "kind", "description", "website")
+_PHOTO = ("image_url", "image_credit")
+
+
+def _fill_blanks(listed: NormalizedFeature, duplicate: NormalizedFeature) -> None:
+    """A land parcel and the council's park record coincide, but only one has the name."""
+    is_same_place = (
+        not listed.name
+        or not duplicate.name
+        or is_similar_name(match_key(listed.name), match_key(duplicate.name))
+    )
+    for attr in _FACTS + (_IDENTITY if is_same_place else ()):
+        if getattr(listed, attr) is None:
+            setattr(listed, attr, getattr(duplicate, attr))
+    if not is_same_place:
+        return
+    if listed.image_url is None:
+        for attr in _PHOTO:
+            setattr(listed, attr, getattr(duplicate, attr))
+    listed.extra = duplicate.extra | listed.extra
+
+
 def dedupe(features: list[NormalizedFeature], radius_m: float = DEDUPE_METRES) -> tuple[
     list[NormalizedFeature], int
 ]:
-    """Return (kept_features, removed_count)."""
+    """Return (kept_features, removed_count); a kept feature absorbs its duplicates' details."""
     deduper = Deduper(radius_m)
     kept: list[NormalizedFeature] = []
     removed = 0
     for feat in features:
-        if deduper.is_duplicate(feat):
+        listed = deduper.find_duplicate(feat)
+        if listed is not None:
+            _fill_blanks(listed, feat)
             removed += 1
             continue
         deduper.add(feat)

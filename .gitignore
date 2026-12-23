@@ -67,3 +67,4 @@ scripts/_*.txt
 
 # Large regenerable build artifact (160MB+, exceeds GitHub 100MB limit)
 amenities.json
+amenities_raw.json
