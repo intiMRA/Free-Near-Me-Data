@@ -44,9 +44,9 @@ _NAME_KEYS: tuple[str, ...] = (
 _NON_NAMES = {
     "no data at present", "not applicable", "reserve zone", "track", "unknown", "unnamed", "untitled",
 }
-# Groupings in an asset register rather than places: "Northern Ward Tables", "Te Hiku BBQs".
+# Groupings in an asset register rather than places: "Northern Ward Tables", "Streetscape - Orakei".
 _ASSET_GROUP = re.compile(
-    r"^(?:northern|eastern|western|southern) ward\b|^te hiku (?:picnic tables|bbqs)$", re.I
+    r"^streetscape\b|^(?:northern|eastern|western|southern) ward\b|^te hiku (?:picnic tables|bbqs)$", re.I
 )
 
 # Weak fallbacks tried only after strong keys AND the "*name*" substring pass, so a
@@ -105,6 +105,13 @@ _FALSE_WORDS = {"no", "false", "n", "0", "not accessible", "none", "f"}
 # Every mapping below is a best-effort read across councils' varied attribute
 # names. Values found are surfaced as first-class fields; the raw attribute
 # stays in `extra` regardless.
+
+# "Feedback" isn't a fee, and land-title columns hold legal codes ("[FSIM] Recreation Reserve").
+_NOT_A_FACT_KEY = re.compile(r"feedback|^charger?_(?:type|provider)$|^topology_type$|^condition(?:_?(?:rating|grade|assessment|score))?$|_condition$")
+_NOT_A_FACT = re.compile(r"^(?:https?:|\[[A-Z0-9]{4}\])")  # links and land-title action codes
+_NO_FACT = frozenset(
+    {"", "false", "n/a", "na", "none", "not applicable", "null", "<null>", "true", "unknown"}
+)
 
 # Measurements, not parking meters: "PERIMETER" would otherwise mark a park as paid.
 _NOT_A_METER = re.compile(r"(?:peri|dia|para)meter")
@@ -217,6 +224,8 @@ _DESCRIPTION_HINTS: tuple[str, ...] = (
     "comments",
 )
 
+# Registers whose descriptions tell staff where an asset is: "TABL-NE cnr of netball club".
+_STAFF_DESCRIPTIONS = frozenset({"auckland_park_furniture"})
 # Publishers whose `notes` are written for visitors; elsewhere they are maintenance logs.
 _NOTES_ARE_PROSE = frozenset({"marlborough"})
 
@@ -350,6 +359,26 @@ def _first_str(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
     return None
 
 
+def _first_fact(low: dict[str, Any], hints: tuple[str, ...]) -> str | None:
+    """First value a visitor can use, skipping placeholders and columns that only sound alike."""
+    readable = {
+        key: value
+        for key, value in low.items()
+        if not _NOT_A_FACT_KEY.search(key)
+        and str(value).strip().lower().rstrip(".") not in _NO_FACT
+        and not _NOT_A_FACT.match(str(value).strip())
+    }
+    return _first_str(readable, hints)
+
+
+def _first_restriction(low: dict[str, Any]) -> str | None:
+    """A bare number is a code from the council's own lookup table, not a rule."""
+    return _first_fact(
+        {key: value for key, value in low.items() if not str(value).strip().isdigit()},
+        _RESTRICTION_HINTS,
+    )
+
+
 def _urls(low: dict[str, Any], keys: tuple[str, ...]) -> Iterator[str]:
     """Every http(s) URL among the given exact keys, in priority order.
 
@@ -398,6 +427,8 @@ def _crosses_private_land(low: dict[str, Any], source: Source) -> bool:
 
 def _first_description(low: dict[str, Any], name: str | None, council: str) -> str | None:
     """First text that is real prose and adds something beyond the name."""
+    if council in _STAFF_DESCRIPTIONS:
+        return None
     keys = _DESCRIPTION_HINTS + (("notes",) if council in _NOTES_ARE_PROSE else ())
     for key in keys:
         value = low.get(key)
@@ -522,16 +553,17 @@ def normalize_feature(
         lon=round(lon, 7),
         lat=round(lat, 7),
         hours=_opening_hours(low),
-        fee=_first_str(low, _FEE_HINTS),
+        fee=_first_fact(low, _FEE_HINTS),
         free=free,
         paid=paid,
-        time_limit=_first_str(low, _TIME_LIMIT_HINTS),
-        restriction=_first_str(low, _RESTRICTION_HINTS),
-        surface=_first_str(low, _SURFACE_HINTS),
-        kind=_first_str(low, _KIND_HINTS),
+        time_limit=_first_fact(low, _TIME_LIMIT_HINTS),
+        restriction=_first_restriction(low),
+        surface=_first_fact(low, _SURFACE_HINTS),
+        kind=_first_fact(low, _KIND_HINTS),
         description=_first_description(low, name, source.council),
         image_url=image_url,
         image_credit=publisher_name(source.council) if image_url is not None else None,
         website=_first_website(low),
+        publisher=publisher_name(source.council),
         extra=_clean_extra(attrs),
     )

@@ -39,6 +39,7 @@ DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
 # can filter by region. Unknown councils fall back to "Unknown".
 COUNCIL_REGIONS: dict[str, str] = {
     "marlborough_parks": "Marlborough",
+    "auckland_park_furniture": "Auckland",
     "marlborough_tracks": "Marlborough",
     "waimakariri_venues": "Canterbury",
     "waipa": "Waikato",
@@ -131,26 +132,62 @@ COUNCIL_REGIONS: dict[str, str] = {
 }
 
 
-# Publishers of photos, as credited beside them.
-_COUNCIL_NAMES = {
-    "department_of_conservation": "Department of Conservation",
+# Publishers as credited beside their photos and data.
+PUBLISHER_NAMES = {
+    "auckland": "Auckland Council",
+    "auckland_park_furniture": "Auckland Council",
+    "bay_of_plenty": "Bay of Plenty Regional Council",
+    "canterbury_coast": "Environment Canterbury",
+    "canterbury_lakes": "Environment Canterbury",
+    "canterbury_rivers": "Environment Canterbury",
     "christchurch": "Christchurch City Council",
+    "clutha": "Clutha District Council",
+    "co_lab": "Co-Lab, for the Waikato councils",
+    "department_of_conservation": "Department of Conservation",
+    "environment_canterbury": "Environment Canterbury",
+    "far_north": "Far North District Council",
+    "gisborne": "Gisborne District Council",
+    "greater_wellington": "Greater Wellington Regional Council",
+    "hamilton": "Hamilton City Council",
+    "herenga_nuku_aotearoa_the_outdoor_access_commission": "Herenga Nuku Aotearoa, the Outdoor Access Commission",
+    "kaipara": "Kaipara District Council",
+    "kapiti_coast": "Kāpiti Coast District Council",
+    "lawa": "LAWA and regional councils",
     "marlborough": "Marlborough District Council",
     "marlborough_parks": "Marlborough District Council",
-    "hamilton": "Hamilton City Council",
+    "marlborough_tracks": "Marlborough District Council",
+    "national_institute_of_water_and_atmospheric_research_limited": "NIWA",
+    "nelson": "Nelson City Council",
+    "new_plymouth": "New Plymouth District Council",
+    "northland_national_surf": "Northland Regional Council",
+    "northland_other_surf": "Northland Regional Council",
+    "northland_regional": "Northland Regional Council",
+    "palmerston_north": "Palmerston North City Council",
+    "porirua": "Porirua City Council",
+    "queenstown_lakes": "Queenstown Lakes District Council",
+    "rangitikei": "Rangitīkei District Council",
+    "south_waikato": "South Waikato District Council",
+    "tararua": "Tararua District Council",
+    "tasman": "Tasman District Council",
+    "taupo": "Taupō District Council",
+    "thames_coromandel": "Thames-Coromandel District Council",
     "upper_hutt": "Upper Hutt City Council",
     "upper_hutt_landmarks": "Upper Hutt City Council",
     "waimakariri": "Waimakariri District Council",
     "waimakariri_venues": "Waimakariri District Council",
-    "whangarei": "Whangarei District Council",
-    "south_waikato": "South Waikato District Council",
+    "waipa": "Waipā District Council",
+    "waka_kotahi_nzta": "NZ Transport Agency Waka Kotahi",
     "wellington": "Wellington City Council",
     "wellington_murals": "Wellington City Council",
+    "wellington_walkways": "Wellington City Council",
+    "western_bay_of_plenty": "Western Bay of Plenty District Council",
+    "whakatane": "Whakatāne District Council",
+    "whangarei": "Whangārei District Council",
 }
 
 
 def publisher_name(source: str) -> str:
-    return _COUNCIL_NAMES.get(source, source.replace("_", " ").title())
+    return PUBLISHER_NAMES.get(source, source.replace("_", " ").title())
 
 
 UNKNOWN_REGION = "Unknown"

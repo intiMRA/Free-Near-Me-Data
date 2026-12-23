@@ -15,7 +15,7 @@ from pathlib import Path
 import httpx
 
 from ..categories import Category
-from ..config import UNKNOWN_REGION
+from ..config import UNKNOWN_REGION, publisher_name
 from ..geo import haversine_m
 from ..models import NormalizedFeature
 from ..text import match_key
@@ -23,10 +23,10 @@ from . import wikimedia
 from .areas import AreaIndex
 from .facts import summarise
 from .http_cache import CachedJsonClient
-from .landmarks import find_landmarks
+from .landmarks import WIKIDATA_SOURCE, find_landmarks
 from .link_check import dead_links
 from .nearby import Likeness
-from .osm import OSM_CREDIT, download_extract, merge_osm, read_extract
+from .osm import OSM_CREDIT, OSM_SOURCE, download_extract, merge_osm, read_extract
 from .places import (
     NAMED_AFTER_PARK,
     Place,
@@ -59,6 +59,8 @@ _HERITAGE_PAGE = "https://www.heritage.org.nz/list-details/{number}"
 _NAMED_AFTER_LOCATION = frozenset(
     {Category.PARKING, Category.BIKE_PARKING, Category.EV_CHARGING}
 )
+# OpenStreetMap has its own `data_credit`; Wikidata is public domain.
+_CREDITED_ELSEWHERE = frozenset({OSM_SOURCE, WIKIDATA_SOURCE})
 _PHOTO_FIELDS: tuple[str, ...] = (
     "image_url", "image_caption", "image_credit", "image_license", "image_source_url",
 )
@@ -130,6 +132,8 @@ def enrich(
     _share_between_namesakes(enriched)
     for feature in enriched:
         feature.summary = summarise(feature)
+        if feature.publisher is None and feature.source not in _CREDITED_ELSEWHERE:
+            feature.publisher = publisher_name(feature.source)
 
     report.with_photo = sum(f.image_url is not None for f in enriched)
     report.with_description = sum(f.description is not None for f in enriched)

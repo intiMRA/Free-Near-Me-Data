@@ -41,6 +41,7 @@ _OPTIONAL_PROPS: tuple[tuple[str, str], ...] = (
     ("image_source_url", "image_source_url"),
     ("website", "website"),
     ("data_credit", "data_credit"),
+    ("publisher", "publisher"),
     ("water_quality", "water_quality"),
 )
 
@@ -83,6 +84,7 @@ class NormalizedFeature:
     image_license: str | None = None
     image_source_url: str | None = None
     website: str | None = None
+    publisher: str | None = None  # who supplied the record; their licence requires the credit
     data_credit: str | None = None  # must be shown wherever the feature is
     water_quality: str | None = None  # past test results, not today's conditions
     extra: dict[str, Any] = field(default_factory=dict)

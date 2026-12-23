@@ -97,10 +97,10 @@ unmapped stays in `extra`.
 **Fields added by enrichment** — `summary` (published facts on one line), `locality`
 (nearest suburb or town), `image_caption` (set when the photo shows the surrounding place
 rather than the amenity), `image_credit` / `image_license` / `image_source_url`, and
-`description_source` / `description_url`,
-and `data_credit`. **A client must display the credit, licence and
-source** with any photo or description that has them, and `data_credit` wherever a feature that
-has it is shown, maps and lists included.
+`description_source` / `description_url`, `publisher` and `data_credit`. **A client must display
+the credit, licence and source** with any photo or description that has them, `publisher` with
+the feature's details, and `data_credit` wherever a feature that has it is shown, maps and lists
+included.
 
 **Geometry handling**
 
@@ -347,10 +347,16 @@ pytest
 
 ## Data attribution
 
-All amenity data is sourced from the respective New Zealand councils' open-data
-portals (mostly CC BY 4.0) via the national catalogue and council ArcGIS
-services. Check each council's licence before redistribution. Enrichment content carries its
-own attribution fields; see [Enrichment](#enrichment).
+The places come from New Zealand councils and government agencies, found through their open-data
+portals and [data.govt.nz](https://catalogue.data.govt.nz). Each record names its supplier in
+`publisher`, and **a client must show it**. Most of this data is licensed under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/); check the
+publisher's own terms before redistributing it.
+
+The data has been changed: areas and lines became points, names and hours were tidied, duplicates
+and pieces were merged, unsuitable records were left out, and details from other sources were
+added. No publisher endorses the result. Those additions carry their own attribution fields; see
+[Enrichment](#enrichment).
 
 `amenities.json.gz` contains information from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 and is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

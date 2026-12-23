@@ -62,12 +62,14 @@
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Asset/WCC_Assets_T1/MapServer/242/query?where=1%3D1&outFields=*&f=geojson",
     "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Community_Information/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "queenstown_lakes": "https://services1.arcgis.com/9YyqaQtDdDR8tupG/arcgis/rest/services/QLDC_Parks_Assets/FeatureServer/13/query?where=1%3D1&outFields=*&f=geojson",
+    "auckland_park_furniture": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Park_Fixture_Furniture/FeatureServer/0/query?where=%28DESCRIPTION%20LIKE%20%27BBQ%25%27%29%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Holiday%20Park%25%27%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Caravan%20Park%25%27&outFields=*&f=geojson",
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/0/query?where=status%3D%27In%20service%27%20AND%20asset_owner%3C%3E%27Private%27%20AND%20category%20IN%20%28%27Barbeque%27%29&outFields=*&f=geojson"
   },
   "picnic_areas": {
     "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/7/query?where=1%3D1&outFields=*&f=geojson",
     "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/FeatureServer/1/query?where=1%3D1&outFields=*&f=geojson",
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Asset/WCC_Assets_T1/MapServer/263/query?where=1%3D1&outFields=*&f=geojson",
+    "auckland_park_furniture": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Park_Fixture_Furniture/FeatureServer/0/query?where=%28DESCRIPTION%20LIKE%20%27TABL%25%27%20OR%20DESCRIPTION%20LIKE%20%27Table%25%27%20OR%20DESCRIPTION%20LIKE%20%27Picnic%20Table%25%27%29%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Holiday%20Park%25%27%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Caravan%20Park%25%27&outFields=*&f=geojson",
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/0/query?where=status%3D%27In%20service%27%20AND%20asset_owner%3C%3E%27Private%27%20AND%20category%20IN%20%28%27Table%27%29&outFields=*&f=geojson",
     "waipa": "https://services9.arcgis.com/OsxSXqmTWVTZQ9ie/arcgis/rest/services/Parks_and_Community_Assets_Points/FeatureServer/0/query?where=Status%3D%27In%20Use%27%20AND%20descriptio%20LIKE%20%27Picnic%20Table%25%27&outFields=*&f=geojson"
   },
@@ -148,7 +150,8 @@
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Community/Facilities/MapServer/3/query?where=1%3D1&outFields=*&f=geojson"
   },
   "outdoor_fitness": {
-    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/10/query?where=1%3D1&outFields=*&f=geojson"
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/10/query?where=1%3D1&outFields=*&f=geojson",
+    "auckland_park_furniture": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Park_Fixture_Furniture/FeatureServer/0/query?where=%28DESCRIPTION%20LIKE%20%27FITN%25%27%20OR%20DESCRIPTION%20LIKE%20%27Fitness%25%27%29%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Holiday%20Park%25%27%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Caravan%20Park%25%27&outFields=*&f=geojson"
   },
   "public_art": {
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Asset/WCC_Assets_T1/MapServer/301/query?where=1%3D1&outFields=*&f=geojson",
@@ -303,7 +306,9 @@
   "community_pantries": {
     "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Community_Information/FeatureServer/11/query?where=1%3D1&outFields=*&f=geojson"
   },
-  "showers": {},
+  "showers": {
+    "auckland_park_furniture": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Park_Fixture_Furniture/FeatureServer/0/query?where=%28DESCRIPTION%20LIKE%20%27SHWR%25%27%20OR%20DESCRIPTION%20LIKE%20%27%25Outdoor%20Shower%25%27%29%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Holiday%20Park%25%27%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Caravan%20Park%25%27&outFields=*&f=geojson"
+  },
   "dump_stations": {
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/0/query?where=status%3D%27In%20service%27%20AND%20asset_owner%3C%3E%27Private%27%20AND%20category%20IN%20%28%27RV%20Dump%20Site%27%29&outFields=*&f=geojson",
     "rangitikei": "https://services8.arcgis.com/rH83DoI7Xdq2nG28/arcgis/rest/services/CIVIC_civic_facilities_viewing_view/FeatureServer/3/query?where=category%20IN%20%28%27Dump%20Station%27%29&outFields=*&f=geojson"

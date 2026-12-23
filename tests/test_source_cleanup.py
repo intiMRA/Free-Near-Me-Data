@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
 
 from free_near_by_fetcher.categories import Category
+from free_near_by_fetcher.config import PUBLISHER_NAMES, load_sources
 from free_near_by_fetcher.fetcher import fetch_source
 from free_near_by_fetcher.images import usable_image_url
 from free_near_by_fetcher.models import NormalizedFeature, Source
@@ -129,9 +131,51 @@ def test_places_nobody_can_use_are_left_out(
     assert (normalize_feature(raw, source, None) is not None) is is_listed
 
 
-@pytest.mark.parametrize("group", ["Northern Ward Tables", "Te Hiku BBQs", "No data at present", "Reserve Zone"])
+@pytest.mark.parametrize("group", ["Northern Ward Tables", "Te Hiku BBQs", "Streetscape - Orakei", "No data at present", "Reserve Zone"])
 def test_asset_groups_and_placeholders_are_not_names(group: str) -> None:
     assert _normalize({"system_name": group}).name is None
+
+
+def test_staff_directions_are_not_a_description() -> None:
+    properties = {"DESCRIPTION": "TABL-NE cnr of netball club building", "SITEDESCRIPTION": "Huia Domain"}
+    feature = _normalize(properties, Category.PICNIC_AREAS, council="auckland_park_furniture")
+    assert (feature.name, feature.description) == ("Huia Domain", None)
+
+
+def test_every_publisher_is_credited_by_its_proper_name() -> None:
+    councils = {source.council for source in load_sources(Path("fetch_urls.json"))}
+    assert councils - PUBLISHER_NAMES.keys() == set()
+
+
+def test_feedback_page_is_not_a_fee() -> None:
+    assert _normalize({"Feedback": "http://canterburymaps.govt.nz/Portal/Feedback/"}).fee is None
+    assert _normalize({"Feedback": "http://a.nz/b", "Fee": "$2"}).fee == "$2"
+
+
+@pytest.mark.parametrize(
+    "properties",
+    [
+        {"title_purpose": "[FSIM] Recreation Reserve", "purpose": "[CREA] Recreation Reserve"},
+        {"Restrictions": "None"},
+        {"Condition_Rating": "Excellent"},
+        {"CONDITION": "MINOR DEFECTS"},
+        {"Restrictio": "3"},
+        {"title_purpose": "[DS60] None"},
+        {"Access_restrictions": "Not applicable."},
+    ],
+)
+def test_placeholders_and_legal_codes_are_not_restrictions(properties: dict[str, Any]) -> None:
+    assert _normalize(properties).restriction is None
+
+
+def test_charger_details_are_not_a_fee() -> None:
+    charger = {"Charge_Type": "50kW DC Charger", "Charger_Provider": "Mevo"}
+    assert _normalize(charger, Category.EV_CHARGING).fee is None
+
+
+def test_real_restriction_is_kept() -> None:
+    assert _normalize({"ConditionsOfUse": "Walkers only"}).restriction == "Walkers only"
+    assert _normalize({"Restrictions": "None", "Bylaw": "P120"}).restriction == "P120"
 
 
 def test_council_note_is_dropped_from_the_name() -> None:

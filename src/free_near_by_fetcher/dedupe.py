@@ -70,10 +70,18 @@ def with_unique_ids(features: list[NormalizedFeature]) -> list[NormalizedFeature
 _FACTS = ("accessible", "hours", "fee", "free", "paid", "time_limit", "restriction", "surface")
 _IDENTITY = ("name", "kind", "description", "website")
 _PHOTO = ("image_url", "image_credit")
+_CREDIT_SEPARATOR = " · "
+
+
+def _joint_credit(*publishers: str | None) -> str | None:
+    """Everyone whose details a merged record may use, each named once."""
+    names = [name for p in publishers if p for name in p.split(_CREDIT_SEPARATOR)]
+    return _CREDIT_SEPARATOR.join(dict.fromkeys(names)) or None
 
 
 def _fill_blanks(listed: NormalizedFeature, duplicate: NormalizedFeature) -> None:
     """A land parcel and the council's park record coincide, but only one has the name."""
+    listed.publisher = _joint_credit(listed.publisher, duplicate.publisher)
     is_same_place = (
         not listed.name
         or not duplicate.name

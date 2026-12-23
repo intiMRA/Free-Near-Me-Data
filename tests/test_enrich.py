@@ -805,6 +805,7 @@ def test_enrich_fills_gaps_with_attribution_and_keeps_source_content(tmp_path: P
     assert toilets.image_caption == "Hagley Park"
     assert toilets.description is None
     assert complete.description == "Council prose."
+    assert complete.publisher == "Test"
     assert complete.image_url == "https://council.nz/a.jpg"
 
 
@@ -843,3 +844,12 @@ def test_tracks_described_differently_are_not_merged() -> None:
 
     kept = merge_parts([track(0, "Observatory link"), track(50, "Steep pine track"), track(60, None)])
     assert [f.id for f in kept] == ["0", "50"]
+
+
+def test_merged_record_credits_both_suppliers_once() -> None:
+    first, second, again = (
+        _feature("Hagley Park", id=str(i), publisher=name)
+        for i, name in enumerate(["Co-Lab", "Taupō District Council", "Co-Lab"])
+    )
+    (kept,), _ = dedupe([first, second, again])
+    assert kept.publisher == "Co-Lab · Taupō District Council"
