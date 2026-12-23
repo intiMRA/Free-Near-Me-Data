@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import math
 
+from .categories import Category
 from .geo import haversine_m
 from .models import NormalizedFeature
 from .text import is_similar_name, match_key
 
 DEDUPE_METRES = 5.0
+
+# Councils list every exercise station and every stretch of path as its own asset.
+_LISTED_IN_PARTS = frozenset({Category.OUTDOOR_FITNESS, Category.WALKING_TRACKS})
+_PART_METRES = 300.0
 
 
 class Deduper:
@@ -83,6 +88,36 @@ def _fill_blanks(listed: NormalizedFeature, duplicate: NormalizedFeature) -> Non
         for attr in _PHOTO:
             setattr(listed, attr, getattr(duplicate, attr))
     listed.extra = duplicate.extra | listed.extra
+
+
+def _is_same_text(one: str | None, other: str | None) -> bool:
+    """Different descriptions mean different tracks that share an area's name."""
+    return not one or not other or one == other
+
+
+def merge_parts(features: list[NormalizedFeature]) -> list[NormalizedFeature]:
+    """Keep one pin per 300 m of a named fitness trail or track, not one per asset."""
+    kept: list[NormalizedFeature] = []
+    parts: dict[tuple[str, Category, str], list[NormalizedFeature]] = {}
+    for feat in features:
+        if feat.name and feat.category in _LISTED_IN_PARTS:
+            same_name = parts.setdefault((feat.source, feat.category, feat.name), [])
+            here = (feat.lon, feat.lat)
+            whole = next(
+                (
+                    other
+                    for other in same_name
+                    if haversine_m(here, (other.lon, other.lat)) <= _PART_METRES
+                    and _is_same_text(other.description, feat.description)
+                ),
+                None,
+            )
+            if whole is not None:
+                _fill_blanks(whole, feat)
+                continue
+            same_name.append(feat)
+        kept.append(feat)
+    return kept
 
 
 def dedupe(features: list[NormalizedFeature], radius_m: float = DEDUPE_METRES) -> tuple[

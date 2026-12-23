@@ -8,7 +8,7 @@ import httpx
 import pytest
 
 from free_near_by_fetcher.categories import Category
-from free_near_by_fetcher.dedupe import dedupe, with_unique_ids
+from free_near_by_fetcher.dedupe import dedupe, merge_parts, with_unique_ids
 from free_near_by_fetcher.enrich import enrich
 from free_near_by_fetcher.enrich.areas import AreaIndex, NamedArea
 from free_near_by_fetcher.enrich.facts import summarise
@@ -811,3 +811,35 @@ def test_enrich_fills_gaps_with_attribution_and_keeps_source_content(tmp_path: P
 def test_geojson_round_trip() -> None:
     feature = _feature(summary="Loop", image_credit="Jane", extra={"a": 1})
     assert NormalizedFeature.from_geojson(json.loads(json.dumps(feature.to_geojson()))) == feature
+
+
+def test_stations_of_one_fitness_trail_become_one_pin() -> None:
+    def station(metres: float, name: str = "Craigavon Park", **fields: Any) -> NormalizedFeature:
+        return _feature(
+            name, Category.OUTDOOR_FITNESS, id=str(metres) + name, lat=LAT + metres * METRE, **fields
+        )
+
+    kept = merge_parts(
+        [station(0), station(120, surface="Bark"), station(900), station(20, "Murphy Park")]
+    )
+    assert [f.id for f in kept] == ["0Craigavon Park", "900Craigavon Park", "20Murphy Park"]
+    assert kept[0].surface == "Bark"
+
+
+def test_separate_toilets_in_one_park_stay_separate() -> None:
+    toilets = [
+        _feature("Hagley Park", Category.PUBLIC_TOILETS, id=str(m), lat=LAT + m * METRE)
+        for m in (0, 100)
+    ]
+    assert len(merge_parts(toilets)) == 2
+
+
+def test_tracks_described_differently_are_not_merged() -> None:
+    def track(metres: float, description: str | None) -> NormalizedFeature:
+        return _feature(
+            "Mount Victoria", Category.WALKING_TRACKS, id=str(metres), lat=LAT + metres * METRE,
+            description=description,
+        )
+
+    kept = merge_parts([track(0, "Observatory link"), track(50, "Steep pine track"), track(60, None)])
+    assert [f.id for f in kept] == ["0", "50"]

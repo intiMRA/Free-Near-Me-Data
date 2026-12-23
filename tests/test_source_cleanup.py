@@ -129,6 +129,11 @@ def test_places_nobody_can_use_are_left_out(
     assert (normalize_feature(raw, source, None) is not None) is is_listed
 
 
+@pytest.mark.parametrize("group", ["Northern Ward Tables", "Te Hiku BBQs", "No data at present", "Reserve Zone"])
+def test_asset_groups_and_placeholders_are_not_names(group: str) -> None:
+    assert _normalize({"system_name": group}).name is None
+
+
 def test_council_note_is_dropped_from_the_name() -> None:
     assert clean_name("T3: Herricks Hut") == "Herricks Hut"
     assert clean_name("T3 - Mangamuka Hut") == "Mangamuka Hut"

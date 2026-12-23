@@ -225,6 +225,9 @@ courts, fields and gazebos that are neither tagged as open nor inside a park; an
 springs, many of which are scalding. `hot_pools` holds only springs mapped as free public baths,
 plus Kerosene Creek, each with the standing health advice in its `summary`.
 
+Exercise stations and stretches of path that share a name, and don't have different
+descriptions, are merged into one pin per 300 m.
+
 Photo links are then checked, and those that are dead or blocked are dropped.
 
 A first run takes about an hour, nearly all of it Commons lookups made one at a time.

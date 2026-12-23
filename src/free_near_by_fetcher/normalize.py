@@ -41,7 +41,13 @@ _NAME_KEYS: tuple[str, ...] = (
 )
 
 # Values some layers put in a name field when the feature has no name of its own.
-_NON_NAMES = {"not applicable", "track", "unknown", "unnamed", "untitled"}
+_NON_NAMES = {
+    "no data at present", "not applicable", "reserve zone", "track", "unknown", "unnamed", "untitled",
+}
+# Groupings in an asset register rather than places: "Northern Ward Tables", "Te Hiku BBQs".
+_ASSET_GROUP = re.compile(
+    r"^(?:northern|eastern|western|southern) ward\b|^te hiku (?:picnic tables|bbqs)$", re.I
+)
 
 # Weak fallbacks tried only after strong keys AND the "*name*" substring pass, so a
 # real name field (e.g. `name_`) always beats an address/description/type.
@@ -299,7 +305,8 @@ def _name_value(value: Any) -> str | None:
     if not isinstance(value, str):
         return None
     text = value.strip()
-    return text if text and text.lower().rstrip(".") not in _NON_NAMES else None
+    is_name = text.lower().rstrip(".") not in _NON_NAMES and not _ASSET_GROUP.search(text)
+    return text if text and is_name else None
 
 
 def _guess_accessible(low: dict[str, Any]) -> bool | None:

@@ -30,6 +30,8 @@ DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
     (Category.SWIMMING_POOLS, "christchurch"): "BuildingControl private pool-fencing register, not public pools",
     (Category.SPORTS_COURTS, "wellington"): "play-area layer (playgrounds), not sports courts",
     (Category.PARKS_AND_RESERVES, "hastings"): "park rubbish-bin asset layer, not parks",
+    (Category.WALKING_TRACKS, "tasman"): "indicative walkways in the district plan, not built tracks",
+    (Category.MONUMENTS_MEMORIALS, "auckland"): "museum viewshaft contours, not monuments",
     (Category.MONUMENTS_MEMORIALS, "christchurch"): "Furniture asset layer — 90% park furniture, not monuments",
 }
 
@@ -37,6 +39,9 @@ DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
 # can filter by region. Unknown councils fall back to "Unknown".
 COUNCIL_REGIONS: dict[str, str] = {
     "marlborough_parks": "Marlborough",
+    "marlborough_tracks": "Marlborough",
+    "waimakariri_venues": "Canterbury",
+    "waipa": "Waikato",
     "canterbury_coast": "Canterbury",
     "canterbury_lakes": "Canterbury",
     "canterbury_rivers": "Canterbury",
@@ -136,6 +141,7 @@ _COUNCIL_NAMES = {
     "upper_hutt": "Upper Hutt City Council",
     "upper_hutt_landmarks": "Upper Hutt City Council",
     "waimakariri": "Waimakariri District Council",
+    "waimakariri_venues": "Waimakariri District Council",
     "whangarei": "Whangarei District Council",
     "south_waikato": "South Waikato District Council",
     "wellington": "Wellington City Council",

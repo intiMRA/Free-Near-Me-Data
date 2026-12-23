@@ -13,7 +13,7 @@ from typing import Any
 import httpx
 
 from .config import load_sources
-from .dedupe import DEDUPE_METRES, dedupe, with_unique_ids
+from .dedupe import DEDUPE_METRES, dedupe, merge_parts, with_unique_ids
 from .enrich import EnrichmentReport, enrich
 from .fetcher import fetch_source
 from .models import FetchResult, NormalizedFeature, RunSummary, Source
@@ -153,7 +153,7 @@ def run(argv: list[str] | None = None) -> int:
             # Kept so that a failed enrichment doesn't cost a full council re-fetch.
             raw_path = args.out.with_name(f"{args.out.stem}_raw.json")
             raw_path.write_bytes(_to_json(features))
-        features = with_unique_ids(features)
+        features = with_unique_ids(merge_parts(features))
         if not args.no_enrich:
             features, report = enrich(features, client, args.cache_dir)
             _print_enrichment(report)
