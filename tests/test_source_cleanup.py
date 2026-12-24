@@ -103,6 +103,22 @@ def test_a_metered_car_park_is_paid() -> None:
 
 
 @pytest.mark.parametrize(
+    ("kind", "is_paid"),
+    [
+        ("Coupon Parking", True),
+        ("Pay by Plate Zone 2", True),
+        ("$40/week (2025/2026)", True),
+        ("Promo Price $25/week.", True),
+        ("Regular", False),
+        ("Time Restricted", False),
+    ],
+)
+def test_a_bay_charged_without_a_meter_is_paid(kind: str, is_paid: bool) -> None:
+    feature = _normalize({"class_1": kind, "meter": "No"}, Category.PARKING)
+    assert (feature.paid, feature.free) == (is_paid, not is_paid)
+
+
+@pytest.mark.parametrize(
     ("properties", "category", "is_listed"),
     [
         ({"STATUS": "PROPOSED"}, Category.WALKING_TRACKS, False),
@@ -121,6 +137,21 @@ def test_a_metered_car_park_is_paid() -> None:
         ({"Notes": "Reserve closed for camping in winter"}, Category.SWIMMING_SPOTS, True),
         ({"Notes": "Temporarily closed for lambing until late spring"}, Category.WALKING_TRACKS, True),
         ({"name": "Ashley Farm Homestead (Private Home)"}, Category.HERITAGE_SITES, True),
+        ({"Classification": "No camping"}, Category.CAMPING, False),
+        ({"Type": "Prohibited Area"}, Category.CAMPING, False),
+        ({"Type": "Restricted Seasonal"}, Category.CAMPING, True),
+        ({"Classification": "Two nights in certified self-contained vehicles only"}, Category.CAMPING, True),
+        ({"Type": "Prohibited"}, Category.DOG_OFFLEASH, True),
+        ({"class_1": "Residents"}, Category.PARKING, False),
+        ({"class_1": "Loading Zone"}, Category.PARKING, False),
+        ({"Type": "Leased Park"}, Category.PARKING, False),
+        ({"Type": "Bus Park"}, Category.PARKING, False),
+        ({"class_1": "Taxi"}, Category.PARKING, False),
+        ({"class_1": "Car Share"}, Category.PARKING, False),
+        ({"class_1": "Mobility"}, Category.PARKING, True),
+        ({"Type": "Normal Park"}, Category.PARKING, True),
+        ({"Type": "Park and ride"}, Category.PARKING, True),
+        ({"Type": "Bush walk"}, Category.WALKING_TRACKS, True),
     ],
 )
 def test_places_nobody_can_use_are_left_out(

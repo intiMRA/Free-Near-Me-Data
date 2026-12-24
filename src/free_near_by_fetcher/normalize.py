@@ -130,6 +130,18 @@ _CLOSED_NOTE = re.compile(
 _NO_CAMPING_NOTE = re.compile(r"\bclosed for camping\b", re.I)
 _PRIVATE_NAME = re.compile(r"\(private\)|\bprivate (?:reserved?|court|land|car ?park)\b", re.I)
 
+# Freedom-camping bylaw layers map where camping is banned as well as where it is allowed.
+_NO_CAMPING_KIND = re.compile(r"^(?:no camping|prohibited)\b", re.I)
+# On-street parking layers list every marked bay, including those the public can't park in.
+# WREMO is Wellington's emergency management office; a "drainage" bay is kept clear for a drain.
+_RESERVED_BAY = re.compile(
+    r"\b(?:residents?|leased|loading|bus|coach|taxi|car share|diplomatic|police|ambulance"
+    r"|emergency|authorised|private|clearway|pick up|drainage|no parking|wremo)\b",
+    re.I,
+)
+# Charged without a meter at the bay: a coupon, a number-plate payment or a weekly lease.
+_CHARGED_BAY = re.compile(r"\bcoupon\b|\bpay by plate\b|\$\d+ ?/ ?week\b|\bprice\b", re.I)
+
 # Environment Canterbury's public access survey, split over several source keys.
 _ACCESS_SURVEY_PREFIX = "canterbury_"
 _NOT_PUBLIC = re.compile(
@@ -404,6 +416,20 @@ def _opening_hours(low: dict[str, Any]) -> str | None:
     return "Open 24 hours" if hours.lower() == "all" else hours
 
 
+def _is_off_limits(category: Category, kind: str | None) -> bool:
+    """Whether the publisher's own classification says the public can't use this place."""
+    if kind is None:
+        return False
+    if category is Category.CAMPING:
+        return _NO_CAMPING_KIND.search(kind) is not None
+    return category is Category.PARKING and _RESERVED_BAY.search(kind) is not None
+
+
+def _is_charged_bay(category: Category, kind: str | None) -> bool:
+    """Whether a car park's classification names a charge that isn't a meter."""
+    return category is Category.PARKING and kind is not None and _CHARGED_BAY.search(kind) is not None
+
+
 def _is_unavailable(low: dict[str, Any], name: str | None, category: Category) -> bool:
     """Whether the publisher says nobody can use this place."""
     # A private home on a heritage list is still there to be seen from the street.
@@ -535,7 +561,12 @@ def normalize_feature(
     if _crosses_private_land(low, source):
         return None
 
+    kind = _first_fact(low, _KIND_HINTS)
+    if _is_off_limits(source.category, kind):
+        return None
     paid, free = _guess_paid_free(low, source.category)
+    if _is_charged_bay(source.category, kind):
+        paid, free = True, False
     raw_name = _guess_name(low)
     name = clean_name(raw_name) if raw_name is not None else None
     if _is_unavailable(low, name, source.category):
@@ -559,7 +590,7 @@ def normalize_feature(
         time_limit=_first_fact(low, _TIME_LIMIT_HINTS),
         restriction=_first_restriction(low),
         surface=_first_fact(low, _SURFACE_HINTS),
-        kind=_first_fact(low, _KIND_HINTS),
+        kind=kind,
         description=_first_description(low, name, source.council),
         image_url=image_url,
         image_credit=publisher_name(source.council) if image_url is not None else None,
