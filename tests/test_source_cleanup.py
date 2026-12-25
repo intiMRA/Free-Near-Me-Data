@@ -34,6 +34,24 @@ def test_park_is_named_after_its_site_not_its_street() -> None:
     assert feature.name == "Kingseat Recreation Reserve"
 
 
+def test_park_named_only_by_its_site_column_is_named() -> None:
+    feature = _normalize({"LocationArea": "New Plymouth", "LocationSite": "Merrilands Domain"})
+    assert feature.name == "Merrilands Domain"
+
+
+@pytest.mark.parametrize(
+    ("category", "council"),
+    [
+        (Category.BEACHES, "northland_regional"),
+        (Category.SURF_BREAKS, "northland_other_surf"),
+        (Category.PUBLIC_TOILETS, "thames_coromandel"),
+    ],
+)
+def test_sources_without_an_open_licence_are_not_loaded(category: Category, council: str) -> None:
+    loaded = {(source.category, source.council) for source in load_sources(Path("fetch_urls.json"))}
+    assert (category, council) not in loaded
+
+
 def test_street_is_still_the_name_of_last_resort() -> None:
     assert _normalize({"STREETNAME": "Sandringham Rd"}).name == "Sandringham Rd"
 

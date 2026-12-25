@@ -33,6 +33,7 @@ _NAME_KEYS: tuple[str, ...] = (
     "common_name",
     "assetnm",
     "sitenme",
+    "locationsite",
     "toilet_location_display",
     "heritageresource",
     "bldg_object",

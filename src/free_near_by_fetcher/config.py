@@ -19,20 +19,33 @@ DENYLISTED_CATEGORIES: set[Category] = {
     Category.CEMETERIES,
 }
 
+# Sources whose terms don't allow republishing under an open licence.
+_NON_COMMERCIAL = "Northland Regional Council's terms are non-commercial, which an open dataset can't carry"
+_UNLICENSED = "Thames-Coromandel publishes a disclaimer but no licence"
+
 # (category, council) sources the ArcGIS crawl mis-filed: the layer exists but is
 # the wrong *granularity* for the amenity — it publishes sub-features (cadastral
 # parcels, vegetation polygons, burials) rather than the named place a user looks
 # for. They arrive ~100% unnamed and are dropped here at load time, so a future
 # re-crawl that re-adds them to fetch_urls.json can't reintroduce the noise.
+# Sources left out for their licence are listed here too, for the same durability.
 DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
     (Category.PARKS_AND_RESERVES, "greater_wellington"): "cadastral reserve parcels, not named parks",
     (Category.PARKS_AND_RESERVES, "hawkes_bay_regional"): "vegetation-management polygons, not named parks",
     (Category.SWIMMING_POOLS, "christchurch"): "BuildingControl private pool-fencing register, not public pools",
     (Category.SPORTS_COURTS, "wellington"): "play-area layer (playgrounds), not sports courts",
-    (Category.PARKS_AND_RESERVES, "hastings"): "park rubbish-bin asset layer, not parks",
     (Category.WALKING_TRACKS, "tasman"): "indicative walkways in the district plan, not built tracks",
     (Category.MONUMENTS_MEMORIALS, "auckland"): "museum viewshaft contours, not monuments",
     (Category.MONUMENTS_MEMORIALS, "christchurch"): "Furniture asset layer — 90% park furniture, not monuments",
+    (Category.HERITAGE_SITES, "northland_regional"): _NON_COMMERCIAL,
+    (Category.BOAT_RAMPS, "northland_regional"): _NON_COMMERCIAL,
+    (Category.BEACHES, "northland_regional"): _NON_COMMERCIAL,
+    (Category.SURF_BREAKS, "northland_regional"): _NON_COMMERCIAL,
+    (Category.SURF_BREAKS, "northland_national_surf"): _NON_COMMERCIAL,
+    (Category.SURF_BREAKS, "northland_other_surf"): _NON_COMMERCIAL,
+    (Category.PUBLIC_TOILETS, "thames_coromandel"): _UNLICENSED,
+    (Category.LIBRARIES, "thames_coromandel"): _UNLICENSED,
+    (Category.COMMUNITY_CENTRES_HALLS, "thames_coromandel"): _UNLICENSED,
 }
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
@@ -149,6 +162,7 @@ PUBLISHER_NAMES = {
     "gisborne": "Gisborne District Council",
     "greater_wellington": "Greater Wellington Regional Council",
     "hamilton": "Hamilton City Council",
+    "hastings": "Hastings District Council",
     "herenga_nuku_aotearoa_the_outdoor_access_commission": "Herenga Nuku Aotearoa, the Outdoor Access Commission",
     "kaipara": "Kaipara District Council",
     "kapiti_coast": "Kāpiti Coast District Council",
