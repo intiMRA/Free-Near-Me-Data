@@ -364,3 +364,6 @@ The full text is in [`LICENSE-DATA.md`](LICENSE-DATA.md).
 Anyone may reuse it, including commercially, if they credit "© OpenStreetMap contributors" and
 the sources above, and share any adapted database under the same licence. Individual photos and
 descriptions keep the licences stated on them.
+
+The fetcher's code is licensed separately, under the
+[PolyForm Noncommercial License 1.0.0](LICENSE): free to use, change and share, but not to make money.
