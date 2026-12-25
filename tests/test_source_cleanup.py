@@ -49,6 +49,14 @@ def test_park_named_only_by_its_site_column_is_named() -> None:
         (Category.PUBLIC_TOILETS, "kaipara"),
         (Category.HERITAGE_SITES, "rangitikei"),
         (Category.DOG_OFFLEASH, "nelson"),
+        (Category.HERITAGE_SITES, "bay_of_plenty"),
+        (Category.PARKING, "taupo"),
+        (Category.COMMUNITY_CENTRES_HALLS, "palmerston_north"),
+        (Category.COMMUNITY_CENTRES_HALLS, "marlborough"),
+        (Category.WALKING_TRACKS, "co_lab"),
+        (Category.PUBLIC_TOILETS, "whakatane"),
+        (Category.PARKING, "porirua"),
+        (Category.LIBRARIES, "south_waikato"),
     ],
 )
 def test_denylisted_sources_are_not_loaded(category: Category, council: str) -> None:
@@ -384,3 +392,17 @@ def test_match_key_ignores_macrons_case_and_punctuation() -> None:
 )
 def test_usable_image_url(raw: str, expected: str | None) -> None:
     assert usable_image_url(raw) == expected
+
+
+def test_a_surf_break_is_named_after_its_break_area_not_its_description() -> None:
+    feature = _normalize({"SBA": "Raglan Points", "DESCRIPTION": "Long, Walled up"}, Category.SURF_BREAKS)
+
+    assert feature.name == "Raglan Points"
+
+
+def test_a_misspelt_description_column_still_names_the_place() -> None:
+    assert _normalize({"Discription": "Muri Reserve ", "Status": "Existing Area"}, Category.DOG_OFFLEASH).name == "Muri Reserve"
+
+
+def test_a_sports_ground_is_named_from_its_ground_column() -> None:
+    assert _normalize({"ground": "Ascot Park", "Asset_Number": 146030}, Category.SPORTS_FIELDS).name == "Ascot Park"

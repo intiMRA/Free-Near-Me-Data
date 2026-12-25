@@ -15,7 +15,7 @@
     "nelson": "https://topofthesouthmaps.co.nz/arcgis/rest/services/DataRecreation/MapServer/10/query?where=1%3D1&outFields=*&f=geojson",
     "palmerston_north": "https://services.arcgis.com/Fv0Tvc98QEDvQyjL/arcgis/rest/services/PARKS_Reserves/FeatureServer/0/query?where=USE_CLASS_DESC%20IN%20%28%27RECREATION%27%2C%27SPORTS%27%2C%27FORMAL%27%2C%27ESPLANADE%20STRIP%27%29%20AND%20RESERVE_NAME%20IS%20NOT%20NULL%20AND%20RESERVE_NAME%20NOT%20LIKE%20%27%25Accessway%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%271%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%272%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%273%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%274%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%275%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%276%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%277%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%278%25%27%20AND%20RESERVE_NAME%20NOT%20LIKE%20%279%25%27&outFields=OBJECTID,RESERVE_NAME,PARK_FACILITIES&f=geojson",
     "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/Parks/Parks/MapServer/1/query?where=1%3D1&outFields=*&f=geojson",
-    "south_waikato": "https://services9.arcgis.com/pQ2VGNXWHZ4WkdmW/arcgis/rest/services/DistrictPlanPublic/FeatureServer/13/query?where=1%3D1&outFields=*&f=geojson",
+    "south_waikato": "https://services9.arcgis.com/pQ2VGNXWHZ4WkdmW/arcgis/rest/services/Reserve_Areas/FeatureServer/13/query?where=1%3D1&outFields=*&f=geojson",
     "taupo": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Reserve/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson",
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/ParksReserves/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
@@ -26,7 +26,9 @@
     "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Infrastructure_Parks/FeatureServer/17/query?where=AssetStage%3D%27In%20Service%27%20AND%20SigActivity%3D%27Parks%20and%20Open%20Spaces%27%20AND%20LocationSite%20NOT%20LIKE%20%27%25Cemetery%25%27%20AND%20LocationSite%20NOT%20LIKE%20%27%25Carpark%25%27%20AND%20LocationSite%20NOT%20LIKE%20%27%25Crematorium%25%27&outFields=*&f=geojson",
     "tararua": "https://services-ap1.arcgis.com/ry1jWJjaLhqVCFK6/arcgis/rest/services/TRR_Parks/FeatureServer/0/query?where=PK_Name%20NOT%20LIKE%20%27%25Cemetery%25%27%20AND%20PK_Name%20NOT%20LIKE%20%27%25Showground%25%27%20AND%20PK_Name%20NOT%20LIKE%20%27%25Reservoir%25%27%20AND%20PK_Name%20NOT%20LIKE%20%27%25Closed%20Road%25%27&outFields=PK_uid,PK_Name&f=geojson",
     "clutha": "https://gis.cluthadc.govt.nz/arcgis/rest/services/Parks/MapServer/0/query?where=PHYS_DESC%20NOT%20LIKE%20%27%25Showground%25%27&outFields=*&f=geojson",
-    "clutha_rural": "https://gis.cluthadc.govt.nz/arcgis/rest/services/RuralReserves/MapServer/0/query?where=Reserves%20NOT%20LIKE%20%27%25Cemetery%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Club%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Hall%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Showground%25%27%20AND%20Reserves%20NOT%20IN%20%28%27Knarston%20Park%27%2C%27Livingstonia%20Park%27%29%20AND%20Reserves%20NOT%20LIKE%20%27%25Community%20Centre%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Tennis%20Court%25%27&outFields=*&f=geojson"
+    "clutha_rural": "https://gis.cluthadc.govt.nz/arcgis/rest/services/RuralReserves/MapServer/0/query?where=Reserves%20NOT%20LIKE%20%27%25Cemetery%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Club%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Hall%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Showground%25%27%20AND%20Reserves%20NOT%20IN%20%28%27Knarston%20Park%27%2C%27Livingstonia%20Park%27%29%20AND%20Reserves%20NOT%20LIKE%20%27%25Community%20Centre%25%27%20AND%20Reserves%20NOT%20LIKE%20%27%25Tennis%20Court%25%27&outFields=*&f=geojson",
+    "greater_wellington_regional_parks": "https://mapping.gw.govt.nz/arcgis/rest/services/GW/Parks_P/MapServer/26/query?where=1%3D1&outFields=OBJECTID,Name,Type,Weblink&f=geojson",
+    "hawkes_bay_regional_parks": "https://gis.hbrc.govt.nz/server/rest/services/ExternalServices/Recreational/MapServer/1/query?where=1%3D1&outFields=OBJECTID,Name,URL&f=geojson"
   },
   "playgrounds": {
     "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/26/query?where=1%3D1&outFields=*&f=geojson",
@@ -49,7 +51,7 @@
   },
   "sports_fields": {
     "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Recreation/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson",
-    "porirua": "https://services1.arcgis.com/kIwRm3UCyRHYbM8a/arcgis/rest/services/Sportsgrounds_Porirua_All_View/FeatureServer/2/query?where=1%3D1&outFields=*&f=geojson",
+    "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/Parks/Parks/MapServer/5/query?where=1%3D1&outFields=*&f=geojson",
     "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/FeatureServer/35/query?where=1%3D1&outFields=*&f=geojson",
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Asset/WCC_Assets_T1/MapServer/294/query?where=1%3D1&outFields=*&f=geojson",
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/0/query?where=status%3D%27In%20service%27%20AND%20asset_owner%3C%3E%27Private%27%20AND%20category%20IN%20%28%27Sports%20Field%27%29&outFields=*&f=geojson"
@@ -130,11 +132,13 @@
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/BCC/Dog_Exercise_Restriction_Layer/MapServer/0/query?where=On_Off%3D%27Off%20leash%27&outFields=*&f=geojson",
     "marlborough": "https://gis.marlborough.govt.nz/server/rest/services/OpenData/OpenData1/MapServer/13/query?where=DogRestrictions%3D%27Dog%20Off%20Leash%20/%20Exercise%20Area%27&outFields=*&f=geojson",
     "tasman": "https://gispublic.tasman.govt.nz/server/rest/services/OpenData/OpenData_Regulatory/MapServer/1/query?where=ControlType%3D%27Controlled%20Exercise%20Area%27&outFields=*&f=geojson",
-    "waipa": "https://services9.arcgis.com/OsxSXqmTWVTZQ9ie/arcgis/rest/services/Waip%C4%81_District_Council__Animal_Exercise_Areas/FeatureServer/0/query?where=Category%3D%27Exercise%20Area%27&outFields=*&f=geojson"
+    "waipa": "https://services9.arcgis.com/OsxSXqmTWVTZQ9ie/arcgis/rest/services/Waip%C4%81_District_Council__Animal_Exercise_Areas/FeatureServer/0/query?where=Category%3D%27Exercise%20Area%27&outFields=*&f=geojson",
+    "waimakariri": "https://gisservices.waimakariri.govt.nz/arcgis/rest/services/Community_Facilities/Dog_Control_Areas/MapServer/2/query?where=Type%3D%27Exercise%27&outFields=*&f=geojson",
+    "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DogManagementAreas_2018_FNDC/FeatureServer/0/query?where=DogAccess%3D%27Off-Leash%20Areas%27&outFields=*&f=geojson"
   },
   "libraries": {
     "environment_canterbury": "https://gis.ecan.govt.nz/arcgis/rest/services/Public/Canterbury_Maps/MapServer/9/query?where=1%3D1&outFields=*&f=geojson",
-    "palmerston_north": "https://services.arcgis.com/Fv0Tvc98QEDvQyjL/arcgis/rest/services/Facilities_and_Community/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "palmerston_north": "https://services.arcgis.com/Fv0Tvc98QEDvQyjL/arcgis/rest/services/CIVIC_LIBRARYSERVICES/FeatureServer/0/query?where=TYPE%3D%27Library%27&outFields=*&f=geojson",
     "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/PublicAssets/PublicAssets/MapServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "south_waikato": "https://services9.arcgis.com/pQ2VGNXWHZ4WkdmW/arcgis/rest/services/Community_and_Recreation_Public/FeatureServer/3/query?where=1%3D1&outFields=*&f=geojson",
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Community/Facilities/MapServer/4/query?where=1%3D1&outFields=*&f=geojson",
@@ -197,13 +201,20 @@
     "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Planning/MapServer/3/query?where=1%3D1&outFields=*&f=geojson",
     "porirua": "https://services1.arcgis.com/kIwRm3UCyRHYbM8a/arcgis/rest/services/Heritage_Item_PDP/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "rangitikei": "https://services8.arcgis.com/rH83DoI7Xdq2nG28/arcgis/rest/services/EPLAN_heritage_sites_2016/FeatureServer/98/query?where=1%3D1&outFields=*&f=geojson",
-    "south_waikato": "https://services9.arcgis.com/pQ2VGNXWHZ4WkdmW/arcgis/rest/services/DistrictPlanPublic/FeatureServer/7/query?where=1%3D1&outFields=*&f=geojson",
+    "south_waikato": "https://services9.arcgis.com/pQ2VGNXWHZ4WkdmW/arcgis/rest/services/Heritage_Sites1/FeatureServer/7/query?where=1%3D1&outFields=*&f=geojson",
     "tararua": "https://services-ap1.arcgis.com/ry1jWJjaLhqVCFK6/arcgis/rest/services/Heritage/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "tasman": "https://gispublic.tasman.govt.nz/server/rest/services/OpenData/OpenData_Planning_TRMPLand_Special/MapServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/District_Plan_Features/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/DraftDistrictPlan/DraftDistrictPlan/MapServer/37/query?where=1%3D1&outFields=*&f=geojson",
     "whakatane": "https://services7.arcgis.com/j6iZKHlCHnF3lABj/arcgis/rest/services/Whakat%C4%81ne_District_Plan_NPS_(Full_Dataset)/FeatureServer/5/query?where=1%3D1&outFields=*&f=geojson",
-    "upper_hutt_landmarks": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Community_Information/FeatureServer/7/query?where=Type%3D%27Landmark%27&outFields=*&f=geojson"
+    "upper_hutt_landmarks": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Community_Information/FeatureServer/7/query?where=Type%3D%27Landmark%27&outFields=*&f=geojson",
+    "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/PDPDecisions_HistoricalCultural_FNDC_opendata/FeatureServer/1/query?where=1%3D1&outFields=OBJECTID,site_name,site_location&f=geojson",
+    "nelson": "https://services1.arcgis.com/Y4k7lyf2XTGeQC6V/arcgis/rest/services/NRMP_PPC30_Operative_14July2026/FeatureServer/1/query?where=HeritageBuildingPlaceObjectName%20NOT%20IN%20%28%27House%27%2C%27Cottage%27%2C%27%27%2C%27%20%27%29%20AND%20HeritageBuildingPlaceObjectName%20IS%20NOT%20NULL&outFields=*&f=geojson",
+    "waimakariri": "https://gisservices.waimakariri.govt.nz/arcgis/rest/services/District_Plan_2021/District_Plan_General/MapServer/7/query?where=1%3D1&outFields=OBJECTID,Name,Address,Description_of_Item&f=geojson",
+    "manawatu": "https://services9.arcgis.com/CzWZ8m5FuciqBibe/arcgis/rest/services/Heritage_Plan_Change/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID,Name,Address&f=geojson",
+    "selwyn": "https://gis.ecan.govt.nz/arcgis/rest/services/Selwyn_DC/SDC_DistrictPlan/MapServer/0/query?where=1%3D1&outFields=OBJECTID,NAME,REF&f=geojson",
+    "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Strategy_DistrictPlan_PartOperative/FeatureServer/4/query?where=1%3D1&outFields=OBJECTID,site_name&f=geojson",
+    "gisborne": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/plan_cbd_schedule/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID,NAME&f=geojson"
   },
   "monuments_memorials": {
     "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/9/query?where=1%3D1&outFields=*&f=geojson",
@@ -238,7 +249,7 @@
     "marlborough": "https://gis.marlborough.govt.nz/server/rest/services/DataPublic/Recreation/MapServer/82/query?where=1%3D1&outFields=*&f=geojson",
     "nelson": "https://topofthesouthmaps.co.nz/arcgis/rest/services/DataRecreation/MapServer/3/query?where=1%3D1&outFields=*&f=geojson",
     "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Infrastructure_Transport/FeatureServer/19/query?where=1%3D1&outFields=*&f=geojson",
-    "palmerston_north": "https://services.arcgis.com/Fv0Tvc98QEDvQyjL/arcgis/rest/services/PARKS/FeatureServer/5/query?where=1%3D1&outFields=*&f=geojson",
+    "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Open_Data/FeatureServer/4/query?where=STATUS%3D%27Open%27%20AND%20CONDITIONSOFUSE%20IS%20NULL%20AND%20WALKWAY_TYPE_DESC%20IN%20%28%27Formed%20Walkway%27%2C%27Unformed%20Walkway%27%2C%27Forest%20Walkway%27%2C%27Forest%20Walk%20Cycle%27%2C%27Formed%20Accessway%27%29&outFields=*&f=geojson",
     "porirua": "https://maps.poriruacity.govt.nz/server/rest/services/Parks/Parks/MapServer/3/query?where=1%3D1&outFields=*&f=geojson",
     "tasman": "https://gispublic.tasman.govt.nz/server/rest/services/OpenData/OpenData_Planning_TRMPLand_Areas2/MapServer/5/query?where=1%3D1&outFields=*&f=geojson",
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/WCC_Tracks/MapServer/0/query?where=1%3D1&outFields=*&f=geojson",
@@ -246,12 +257,18 @@
     "wellington_walkways": "https://gis.wcc.govt.nz/arcgis/rest/services/Parks/Parks/MapServer/46/query?where=1%3D1&outFields=*&f=geojson",
     "western_bay_of_plenty": "https://map.westernbay.govt.nz/arcgisext/rest/services/Tracks_WFS/MapServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/1/query?where=asset_sub_type%20IN%20%28%27Trail%27%2C%27Boardwalk%27%29%20AND%20asset_owner%3C%3E%27Private%27&outFields=*&f=geojson",
-    "marlborough_tracks": "https://gis.marlborough.govt.nz/server/rest/services/OpenData/OpenData3/MapServer/11/query?where=Status%3D%27Open%27%20AND%20Name%3C%3E%27Unnamed%27%20AND%20Name%20NOT%20LIKE%20%27%25Access%25%27%20AND%20Name%20NOT%20LIKE%20%27%25Cycle%20Lane%25%27%20AND%20MDCType%20IN%20%28%27WalkingCyclingPath%27%2C%27WalkingCyclingTrack%27%2C%27WalkingTrack%27%2C%27WalkingPath%27%29&outFields=*&f=geojson"
+    "marlborough_tracks": "https://gis.marlborough.govt.nz/server/rest/services/OpenData/OpenData3/MapServer/11/query?where=Status%3D%27Open%27%20AND%20Name%3C%3E%27Unnamed%27%20AND%20Name%20NOT%20LIKE%20%27%25Access%25%27%20AND%20Name%20NOT%20LIKE%20%27%25Cycle%20Lane%25%27%20AND%20MDCType%20IN%20%28%27WalkingCyclingPath%27%2C%27WalkingCyclingTrack%27%2C%27WalkingTrack%27%2C%27WalkingPath%27%29&outFields=*&f=geojson",
+    "gisborne_kaiti_hill": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/cycleways_walkways/FeatureServer/3/query?where=Name%20IS%20NOT%20NULL&outFields=*&f=geojson",
+    "upper_hutt": "https://maps.upperhutt.govt.nz/arcgis/rest/services/Parks_Information/MapServer/45/query?where=Track_Name%20IS%20NOT%20NULL&outFields=OBJECTID,Track_Name,Main_Track,Location&f=geojson",
+    "taranaki_regional_pukeiti": "https://services.arcgis.com/MMPHUPU6MnEt0lEK/arcgis/rest/services/FAC_TRC_Garden_Tracks/FeatureServer/2/query?where=1%3D1&outFields=*&f=geojson"
   },
   "cycleways_shared_paths": {
     "christchurch": "https://gis.ccc.govt.nz/arcgis/rest/services/Hosted/Cycle_Assets_PublicInformation/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
-    "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Open_Data/FeatureServer/4/query?where=1%3D1&outFields=*&f=geojson",
-    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Asset/WCC_Assets_T1/MapServer/275/query?where=1%3D1&outFields=*&f=geojson"
+    "palmerston_north": "https://geosite.pncc.govt.nz/arcgis/rest/services/Public/WEB_Open_Data/FeatureServer/4/query?where=STATUS%3D%27Open%27%20AND%20CONDITIONSOFUSE%20IS%20NULL%20AND%20BIKE%20NOT%20LIKE%20%27Not%20allowed%25%27&outFields=*&f=geojson",
+    "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Asset/WCC_Assets_T1/MapServer/275/query?where=1%3D1&outFields=*&f=geojson",
+    "gisborne": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/cycleways_walkways/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "gisborne_motu_trails": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/cycleways_walkways/FeatureServer/5/query?where=1%3D1&outFields=*&f=geojson",
+    "hauraki": "https://services9.arcgis.com/ph39VKR5KFKf0WbU/arcgis/rest/services/Rail_Trail/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
   },
   "mountain_bike_trails": {
     "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/HardSurface/FeatureServer/6/query?where=1%3D1&outFields=*&f=geojson",
@@ -308,7 +325,7 @@
     "greater_wellington": "https://mapping.gw.govt.nz/arcgis/rest/services/GW/Public_Transport_P/MapServer/3/query?where=1%3D1&outFields=*&f=geojson",
     "marlborough": "https://gis.marlborough.govt.nz/server/rest/services/OpenData/OpenData1/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
     "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Community/FeatureServer/6/query?where=1%3D1&outFields=*&f=geojson",
-    "palmerston_north": "https://services.arcgis.com/Fv0Tvc98QEDvQyjL/arcgis/rest/services/Parking__WFL1/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "palmerston_north": "https://services.arcgis.com/Fv0Tvc98QEDvQyjL/arcgis/rest/services/TRANSPORT_CARPARKS/FeatureServer/0/query?where=ASSET_CLASS%3D%27PARKING%20OFF%20STREET%20PNCC%27%20AND%20HourRate%20IS%20NULL%20AND%20DailyRate%20IS%20NULL%20AND%20FEES_TEXT%20IS%20NULL&outFields=OBJECTID,NAME&f=geojson",
     "porirua": "https://services1.arcgis.com/kIwRm3UCyRHYbM8a/arcgis/rest/services/Car_Parking_updated_Jan_2021/FeatureServer/1/query?where=1%3D1&outFields=*&f=geojson",
     "taupo": "https://maps.taupodc.govt.nz/server/rest/services/operations/Parking_Restriction_View/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "wellington": "https://gis.wcc.govt.nz/arcgis/rest/services/Transportation/Parking_Spaces/MapServer/0/query?where=1%3D1&outFields=*&f=geojson"
@@ -327,7 +344,8 @@
     "auckland": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Surf_Breaks/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "northland_regional": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Regional_Plan_APPEALS_Coastal/FeatureServer/15/query?where=1%3D1&outFields=*&f=geojson",
     "northland_national_surf": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Regional_Plan_APPEALS_Coastal/FeatureServer/14/query?where=1%3D1&outFields=*&f=geojson",
-    "northland_other_surf": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Regional_Plan_APPEALS_Coastal/FeatureServer/16/query?where=1%3D1&outFields=*&f=geojson"
+    "northland_other_surf": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Regional_Plan_APPEALS_Coastal/FeatureServer/16/query?where=1%3D1&outFields=*&f=geojson",
+    "waikato_regional": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/REQ171876_Surfbreak_Data/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
   },
   "free_huts": {
     "department_of_conservation": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/DOC_Huts_Open_Data/FeatureServer/0/query?where=SubObjectTypeKey%3D%27HUT-BABI%27%20AND%20CharValue2%3D%27OPEN%27%20AND%20CharValue14%3D%27Yes%27&outFields=*&f=geojson"
@@ -337,11 +355,13 @@
   },
   "showers": {
     "auckland_park_furniture": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Park_Fixture_Furniture/FeatureServer/0/query?where=%28DESCRIPTION%20LIKE%20%27SHWR%25%27%20OR%20DESCRIPTION%20LIKE%20%27%25Outdoor%20Shower%25%27%29%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Holiday%20Park%25%27%20AND%20SITEDESCRIPTION%20NOT%20LIKE%20%27%25Caravan%20Park%25%27&outFields=*&f=geojson",
-    "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Infrastructure_Parks/FeatureServer/6/query?where=AssetStage%3D%27In%20Service%27%20AND%20AssetGroup%3D%27Shower%27&outFields=ASSETID,LocationSite&f=geojson"
+    "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Infrastructure_Parks/FeatureServer/6/query?where=AssetStage%3D%27In%20Service%27%20AND%20AssetGroup%3D%27Shower%27&outFields=ASSETID,LocationSite&f=geojson",
+    "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Furniture/FeatureServer/20/query?where=ServiceStatus%3D%27In%20Service%27%20AND%20Ownership%3D%27CCC%27%20AND%20sitename%20LIKE%20%27PRK%25%27%20AND%20sitename%20NOT%20LIKE%20%27%25Pool%25%27%20AND%20sitename%20NOT%20LIKE%20%27%25Taimoana%25%27&outFields=ShowerID,sitename,PhotographURL&f=geojson"
   },
   "dump_stations": {
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/0/query?where=status%3D%27In%20service%27%20AND%20asset_owner%3C%3E%27Private%27%20AND%20category%20IN%20%28%27RV%20Dump%20Site%27%29&outFields=*&f=geojson",
-    "rangitikei": "https://services8.arcgis.com/rH83DoI7Xdq2nG28/arcgis/rest/services/CIVIC_civic_facilities_viewing_view/FeatureServer/3/query?where=category%20IN%20%28%27Dump%20Station%27%29&outFields=*&f=geojson"
+    "rangitikei": "https://services8.arcgis.com/rH83DoI7Xdq2nG28/arcgis/rest/services/CIVIC_civic_facilities_viewing_view/FeatureServer/3/query?where=category%20IN%20%28%27Dump%20Station%27%29&outFields=*&f=geojson",
+    "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_InfrastructureMiscellaneous/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID,Name,Description,Address&f=geojson"
   },
   "pump_tracks": {
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/0/query?where=status%3D%27In%20service%27%20AND%20asset_owner%3C%3E%27Private%27%20AND%20category%20IN%20%28%27Pump%20Track%27%29&outFields=*&f=geojson",

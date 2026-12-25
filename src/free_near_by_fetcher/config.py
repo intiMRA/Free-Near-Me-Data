@@ -22,6 +22,8 @@ DENYLISTED_CATEGORIES: set[Category] = {
 # Sources whose terms don't allow republishing under an open licence.
 _NON_COMMERCIAL = "Northland Regional Council's terms are non-commercial, which an open dataset can't carry"
 _UNLICENSED = "the publisher gives a disclaimer but no licence"
+_NO_LICENCE_STATED = "neither the layer nor its publisher's portal states an open licence for it"
+_NO_DERIVATIVES = "Bay of Plenty Regional Council licenses it CC BY-ND, which forbids the changes an open dataset makes"
 _BASE_MAP_LICENCE_ONLY = "Rangitīkei's only licence statement covers the LINZ base map, not its own records"
 
 # (category, council) sources the ArcGIS crawl mis-filed: the layer exists but is
@@ -55,12 +57,37 @@ DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
     (Category.COMMUNITY_CENTRES_HALLS, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
     (Category.HERITAGE_SITES, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
     (Category.DUMP_STATIONS, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
+    (Category.PARKS_AND_RESERVES, "bay_of_plenty"): _NO_DERIVATIVES,
+    (Category.HERITAGE_SITES, "bay_of_plenty"): _NO_DERIVATIVES,
+    (Category.WATERFALLS, "bay_of_plenty"): _NO_LICENCE_STATED,
+    (Category.COMMUNITY_CENTRES_HALLS, "marlborough"): "the layer's terms forbid use outside the council",
+    (Category.HERITAGE_SITES, "co_lab"): _NO_LICENCE_STATED,
+    (Category.WALKING_TRACKS, "co_lab"): _NO_LICENCE_STATED,
+    (Category.PLAYGROUNDS, "taupo"): _NO_LICENCE_STATED,
+    (Category.PARKING, "taupo"): _NO_LICENCE_STATED,
+    (Category.COMMUNITY_CENTRES_HALLS, "palmerston_north"): _NO_LICENCE_STATED,
+    (Category.PARKS_AND_RESERVES, "whakatane"): _NO_LICENCE_STATED,
+    (Category.PLAYGROUNDS, "whakatane"): _NO_LICENCE_STATED,
+    (Category.SKATE_PARKS, "whakatane"): _NO_LICENCE_STATED,
+    (Category.PUBLIC_TOILETS, "whakatane"): _NO_LICENCE_STATED,
+    (Category.COMMUNITY_CENTRES_HALLS, "whakatane"): _NO_LICENCE_STATED,
+    (Category.PARKING, "porirua"): _NO_LICENCE_STATED,
+    (Category.PUBLIC_TOILETS, "south_waikato"): _NO_LICENCE_STATED,
+    (Category.LIBRARIES, "south_waikato"): _NO_LICENCE_STATED,
+    (Category.COMMUNITY_CENTRES_HALLS, "south_waikato"): _NO_LICENCE_STATED,
+    (Category.SWIMMING_POOLS, "south_waikato"): _NO_LICENCE_STATED,
+    (Category.BOAT_RAMPS, "south_waikato"): _NO_LICENCE_STATED,
     (Category.DOG_OFFLEASH, "nelson"): "dog-control layer with only prohibited and on-lead areas, no off-leash ones",
 }
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
 # can filter by region. Unknown councils fall back to "Unknown".
 COUNCIL_REGIONS: dict[str, str] = {
+    "gisborne_kaiti_hill": "Gisborne",
+    "gisborne_motu_trails": "Gisborne",
+    "taranaki_regional_pukeiti": "Taranaki",
+    "greater_wellington_regional_parks": "Wellington",
+    "hawkes_bay_regional_parks": "Hawke's Bay",
     "marlborough_parks": "Marlborough",
     "auckland_park_furniture": "Auckland",
     "marlborough_tracks": "Marlborough",
@@ -182,6 +209,13 @@ PUBLISHER_NAMES = {
     "lawa": "LAWA and regional councils",
     "marlborough": "Marlborough District Council",
     "marlborough_parks": "Marlborough District Council",
+    "manawatu": "Manawatū District Council",
+    "gisborne_kaiti_hill": "Gisborne District Council",
+    "gisborne_motu_trails": "Gisborne District Council",
+    "taranaki_regional_pukeiti": "Taranaki Regional Council",
+    "greater_wellington_regional_parks": "Greater Wellington Regional Council",
+    "hawkes_bay_regional_parks": "Hawke's Bay Regional Council",
+    "hauraki": "Hauraki District Council",
     "marlborough_tracks": "Marlborough District Council",
     "national_institute_of_water_and_atmospheric_research_limited": "NIWA",
     "nelson": "Nelson City Council",
@@ -196,6 +230,7 @@ PUBLISHER_NAMES = {
     "porirua": "Porirua City Council",
     "queenstown_lakes": "Queenstown Lakes District Council",
     "rangitikei": "Rangitīkei District Council",
+    "selwyn": "Selwyn District Council",
     "south_waikato": "South Waikato District Council",
     "tararua": "Tararua District Council",
     "tasman": "Tasman District Council",
@@ -203,6 +238,7 @@ PUBLISHER_NAMES = {
     "thames_coromandel": "Thames-Coromandel District Council",
     "upper_hutt": "Upper Hutt City Council",
     "upper_hutt_landmarks": "Upper Hutt City Council",
+    "waikato_regional": "Waikato Regional Council",
     "waimakariri": "Waimakariri District Council",
     "waimakariri_venues": "Waimakariri District Council",
     "waipa": "Waipā District Council",
