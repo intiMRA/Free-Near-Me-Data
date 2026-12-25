@@ -360,6 +360,7 @@ added. No publisher endorses the result. Those additions carry their own attribu
 
 `amenities.json.gz` contains information from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 and is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The full text is in [`LICENSE-DATA.md`](LICENSE-DATA.md).
 Anyone may reuse it, including commercially, if they credit "© OpenStreetMap contributors" and
 the sources above, and share any adapted database under the same licence. Individual photos and
 descriptions keep the licences stated on them.
