@@ -45,9 +45,13 @@ def test_park_named_only_by_its_site_column_is_named() -> None:
         (Category.BEACHES, "northland_regional"),
         (Category.SURF_BREAKS, "northland_other_surf"),
         (Category.PUBLIC_TOILETS, "thames_coromandel"),
+        (Category.PLAYGROUNDS, "whangarei"),
+        (Category.PUBLIC_TOILETS, "kaipara"),
+        (Category.HERITAGE_SITES, "rangitikei"),
+        (Category.DOG_OFFLEASH, "nelson"),
     ],
 )
-def test_sources_without_an_open_licence_are_not_loaded(category: Category, council: str) -> None:
+def test_denylisted_sources_are_not_loaded(category: Category, council: str) -> None:
     loaded = {(source.category, source.council) for source in load_sources(Path("fetch_urls.json"))}
     assert (category, council) not in loaded
 
@@ -134,6 +138,27 @@ def test_a_metered_car_park_is_paid() -> None:
 def test_a_bay_charged_without_a_meter_is_paid(kind: str, is_paid: bool) -> None:
     feature = _normalize({"class_1": kind, "meter": "No"}, Category.PARKING)
     assert (feature.paid, feature.free) == (is_paid, not is_paid)
+
+
+@pytest.mark.parametrize(
+    ("grade", "is_paid"),
+    [
+        ("Standard", True),
+        ("Serviced campsite", True),
+        ("Great Walk", True),
+        ("Scenic", True),
+        ("Basic", None),
+        ("Backcountry", None),
+        ("One Night Stay", None),
+    ],
+)
+def test_campsite_grades_with_a_nightly_fee_are_paid(grade: str, is_paid: bool | None) -> None:
+    assert _normalize({"Category": grade}, Category.CAMPING).paid is is_paid
+
+
+def test_a_park_named_in_a_description_column_is_named() -> None:
+    assert _normalize({"PHYS_DESC": "Waihola Domain"}).name == "Waihola Domain"
+    assert _normalize({"Reserves": "Kaka Point Reserve"}).name == "Kaka Point Reserve"
 
 
 @pytest.mark.parametrize(

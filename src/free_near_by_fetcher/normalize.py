@@ -34,6 +34,8 @@ _NAME_KEYS: tuple[str, ...] = (
     "assetnm",
     "sitenme",
     "locationsite",
+    "phys_desc",
+    "reserves",
     "toilet_location_display",
     "heritageresource",
     "bldg_object",
@@ -140,6 +142,8 @@ _RESERVED_BAY = re.compile(
     r"|emergency|authorised|private|clearway|pick up|drainage|no parking|wremo)\b",
     re.I,
 )
+# The Department of Conservation's campsite grades that carry a nightly fee; Basic ones are free.
+_PAID_CAMPSITE = re.compile(r"^(?:standard|scenic|serviced|great walk)\b", re.I)
 # Charged without a meter at the bay: a coupon, a number-plate payment or a weekly lease.
 _CHARGED_BAY = re.compile(r"\bcoupon\b|\bpay by plate\b|\$\d+ ?/ ?week\b|\bprice\b", re.I)
 
@@ -426,9 +430,13 @@ def _is_off_limits(category: Category, kind: str | None) -> bool:
     return category is Category.PARKING and _RESERVED_BAY.search(kind) is not None
 
 
-def _is_charged_bay(category: Category, kind: str | None) -> bool:
-    """Whether a car park's classification names a charge that isn't a meter."""
-    return category is Category.PARKING and kind is not None and _CHARGED_BAY.search(kind) is not None
+def _is_charged(category: Category, kind: str | None) -> bool:
+    """Whether the classification names a charge: a paid bay without a meter, or a paid campsite grade."""
+    if kind is None:
+        return False
+    if category is Category.CAMPING:
+        return _PAID_CAMPSITE.search(kind) is not None
+    return category is Category.PARKING and _CHARGED_BAY.search(kind) is not None
 
 
 def _is_unavailable(low: dict[str, Any], name: str | None, category: Category) -> bool:
@@ -566,7 +574,7 @@ def normalize_feature(
     if _is_off_limits(source.category, kind):
         return None
     paid, free = _guess_paid_free(low, source.category)
-    if _is_charged_bay(source.category, kind):
+    if _is_charged(source.category, kind):
         paid, free = True, False
     raw_name = _guess_name(low)
     name = clean_name(raw_name) if raw_name is not None else None

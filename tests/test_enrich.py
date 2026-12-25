@@ -827,6 +827,13 @@ def test_stations_of_one_fitness_trail_become_one_pin() -> None:
     assert kept[0].surface == "Bark"
 
 
+def test_picnic_tables_of_one_park_become_one_pin() -> None:
+    tables = [
+        _feature("Groynes", Category.PICNIC_AREAS, id=str(m), lat=LAT + m * METRE) for m in (0, 40, 250, 900)
+    ]
+    assert [f.id for f in merge_parts(tables)] == ["0", "900"]
+
+
 def test_separate_toilets_in_one_park_stay_separate() -> None:
     toilets = [
         _feature("Hagley Park", Category.PUBLIC_TOILETS, id=str(m), lat=LAT + m * METRE)

@@ -11,8 +11,8 @@ from .text import is_similar_name, match_key
 
 DEDUPE_METRES = 5.0
 
-# Councils list every exercise station and every stretch of path as its own asset.
-_LISTED_IN_PARTS = frozenset({Category.OUTDOOR_FITNESS, Category.WALKING_TRACKS})
+# Councils record each fitness station, track segment and picnic table as its own asset.
+_LISTED_IN_PARTS = frozenset({Category.OUTDOOR_FITNESS, Category.WALKING_TRACKS, Category.PICNIC_AREAS})
 _PART_METRES = 300.0
 
 
@@ -104,7 +104,7 @@ def _is_same_text(one: str | None, other: str | None) -> bool:
 
 
 def merge_parts(features: list[NormalizedFeature]) -> list[NormalizedFeature]:
-    """Keep one pin per 300 m of a named fitness trail or track, not one per asset."""
+    """Keep one pin per 300 m of a named fitness trail, track or picnic area, not one per asset."""
     kept: list[NormalizedFeature] = []
     parts: dict[tuple[str, Category, str], list[NormalizedFeature]] = {}
     for feat in features:

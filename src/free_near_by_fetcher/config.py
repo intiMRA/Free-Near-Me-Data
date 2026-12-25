@@ -21,7 +21,8 @@ DENYLISTED_CATEGORIES: set[Category] = {
 
 # Sources whose terms don't allow republishing under an open licence.
 _NON_COMMERCIAL = "Northland Regional Council's terms are non-commercial, which an open dataset can't carry"
-_UNLICENSED = "Thames-Coromandel publishes a disclaimer but no licence"
+_UNLICENSED = "the publisher gives a disclaimer but no licence"
+_BASE_MAP_LICENCE_ONLY = "Rangitīkei's only licence statement covers the LINZ base map, not its own records"
 
 # (category, council) sources the ArcGIS crawl mis-filed: the layer exists but is
 # the wrong *granularity* for the amenity — it publishes sub-features (cadastral
@@ -46,6 +47,15 @@ DENYLISTED_SOURCES: dict[tuple[Category, str], str] = {
     (Category.PUBLIC_TOILETS, "thames_coromandel"): _UNLICENSED,
     (Category.LIBRARIES, "thames_coromandel"): _UNLICENSED,
     (Category.COMMUNITY_CENTRES_HALLS, "thames_coromandel"): _UNLICENSED,
+    (Category.PLAYGROUNDS, "whangarei"): _UNLICENSED,
+    (Category.PUBLIC_TOILETS, "whangarei"): _UNLICENSED,
+    (Category.PUBLIC_TOILETS, "kaipara"): _UNLICENSED,
+    (Category.PUBLIC_TOILETS, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
+    (Category.LIBRARIES, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
+    (Category.COMMUNITY_CENTRES_HALLS, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
+    (Category.HERITAGE_SITES, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
+    (Category.DUMP_STATIONS, "rangitikei"): _BASE_MAP_LICENCE_ONLY,
+    (Category.DOG_OFFLEASH, "nelson"): "dog-control layer with only prohibited and on-lead areas, no off-leash ones",
 }
 
 # Council slug -> NZ region. Used to tag every normalized feature so the app
@@ -83,6 +93,9 @@ COUNCIL_REGIONS: dict[str, str] = {
     "horowhenua": "Manawatu-Whanganui",
     "marlborough": "Marlborough",
     "nelson": "Nelson",
+    "clutha_rural": "Otago",
+    "south_taranaki": "Taranaki",
+    "south_wairarapa": "Wellington",
     "tasman": "Tasman",
     "gisborne": "Gisborne",
     "kaikoura": "Canterbury",
@@ -172,6 +185,9 @@ PUBLISHER_NAMES = {
     "marlborough_tracks": "Marlborough District Council",
     "national_institute_of_water_and_atmospheric_research_limited": "NIWA",
     "nelson": "Nelson City Council",
+    "clutha_rural": "Clutha District Council",
+    "south_taranaki": "South Taranaki District Council",
+    "south_wairarapa": "South Wairarapa District Council",
     "new_plymouth": "New Plymouth District Council",
     "northland_national_surf": "Northland Regional Council",
     "northland_other_surf": "Northland Regional Council",
