@@ -122,7 +122,8 @@
     "far_north": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/DistrictFacilities_FNDC_public/FeatureServer/0/query?where=status%3D%27In%20service%27%20AND%20asset_owner%3C%3E%27Private%27%20AND%20category%20IN%20%28%27Drinking%20Fountain%27%29&outFields=*&f=geojson",
     "waipa": "https://services9.arcgis.com/OsxSXqmTWVTZQ9ie/arcgis/rest/services/Parks_and_Community_Assets_Points/FeatureServer/0/query?where=Status%3D%27In%20Use%27%20AND%20descriptio%20LIKE%20%27Drinking%20Fountain%25%27&outFields=*&f=geojson",
     "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_Infrastructure_Parks/FeatureServer/6/query?where=AssetStage%3D%27In%20Service%27%20AND%20AssetGroup%3D%27Drinking%20Fountain%27&outFields=ASSETID,LocationSite&f=geojson",
-    "queenstown_lakes": "https://services1.arcgis.com/9YyqaQtDdDR8tupG/arcgis/rest/services/QLDC_Parks_Assets/FeatureServer/4/query?where=SUBTYPE%3D8%20AND%20OPSTAT%3D%2701%27&outFields=Asset_ID,SITENME&f=geojson"
+    "queenstown_lakes": "https://services1.arcgis.com/9YyqaQtDdDR8tupG/arcgis/rest/services/QLDC_Parks_Assets/FeatureServer/4/query?where=SUBTYPE%3D8%20AND%20OPSTAT%3D%2701%27&outFields=Asset_ID,SITENME&f=geojson",
+    "marlborough": "https://gis.marlborough.govt.nz/server/rest/services/DataPublic/Recreation/MapServer/40/query?where=Location%20NOT%20LIKE%20%27%25%5C%25%27&outFields=*&f=geojson"
   },
   "dog_offleash": {
     "christchurch": "https://gis.ccc.govt.nz/server/rest/services/OpenData/Recreation/FeatureServer/1/query?where=1%3D1&outFields=*&f=geojson",
@@ -306,7 +307,8 @@
     "gisborne": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/Tairawhiti_Freedom_Camping_Areas/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
     "marlborough": "https://gis.marlborough.govt.nz/server/rest/services/DataPublic/Recreation/MapServer/2/query?where=1%3D1&outFields=*&f=geojson",
     "new_plymouth": "https://services2.arcgis.com/JthOmqz8HxPqljUO/arcgis/rest/services/OpenData_PolicyBylaws/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
-    "wellington": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/CMP_Assets_Points/FeatureServer/343/query?where=1%3D1&outFields=*&f=geojson"
+    "wellington": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/CMP_Assets_Points/FeatureServer/343/query?where=1%3D1&outFields=*&f=geojson",
+    "marlborough_responsible_camping": "https://gis.marlborough.govt.nz/server/rest/services/DataPublic/Recreation/MapServer/8/query?where=Status%3D%27Current%27%20AND%20PermittedTimes%3D%27All%27%20AND%20Conditions%20LIKE%20%27%25Self-Contained%20Vehicles%20Only%27%20AND%20Name%20NOT%20LIKE%20%27Wairau%20Diversion%25%27&outFields=OBJECTID,Name,Conditions,NightsAllowed,Hyperlink&f=geojson"
   },
   "ev_charging": {
     "waka_kotahi_nzta": "https://services.arcgis.com/CXBb7LAjgIIdcsPt/arcgis/rest/services/EV_Roam_charging_stations/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
@@ -345,7 +347,8 @@
     "northland_regional": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Regional_Plan_APPEALS_Coastal/FeatureServer/15/query?where=1%3D1&outFields=*&f=geojson",
     "northland_national_surf": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Regional_Plan_APPEALS_Coastal/FeatureServer/14/query?where=1%3D1&outFields=*&f=geojson",
     "northland_other_surf": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Regional_Plan_APPEALS_Coastal/FeatureServer/16/query?where=1%3D1&outFields=*&f=geojson",
-    "waikato_regional": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/REQ171876_Surfbreak_Data/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
+    "waikato_regional": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/REQ171876_Surfbreak_Data/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "nelson": "https://topofthesouthmaps.co.nz/arcgis/rest/services/ArcGISOnline_NCC/NelsonPlanCoastal/MapServer/1/query?where=1%3D1&outFields=*&f=geojson"
   },
   "free_huts": {
     "department_of_conservation": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/DOC_Huts_Open_Data/FeatureServer/0/query?where=SubObjectTypeKey%3D%27HUT-BABI%27%20AND%20CharValue2%3D%27OPEN%27%20AND%20CharValue14%3D%27Yes%27&outFields=*&f=geojson"
